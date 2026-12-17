@@ -1,11 +1,11 @@
 table dim_Calendario
-	dataCategory: Time
 	lineageTag: fbee16b0-df9c-4e88-8bfe-37b5cdb4f4f8
+	dataCategory: Time
 
 	column Data
 		dataType: dateTime
-		formatString: dd/MM/yyyy
 		isKey
+		formatString: dd/MM/yyyy
 		lineageTag: 66909b11-508e-4300-96a2-5073f3aaa999
 		summarizeBy: none
 		sourceColumn: [Data]
@@ -23,8 +23,8 @@ table dim_Calendario
 
 	column 'Mes Num'
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 7600a76b-b19f-4ab1-a023-fc48f1246560
 		summarizeBy: none
 		sourceColumn: [Mes Num]
@@ -33,17 +33,17 @@ table dim_Calendario
 
 	column Mes
 		dataType: string
-		sortByColumn: 'Ano Mes'
 		lineageTag: 29ba0cde-4005-4b90-858d-feeb74decf4c
 		summarizeBy: none
 		sourceColumn: [Mes]
+		sortByColumn: 'Ano Mes'
 
 		annotation SummarizationSetBy = Automatic
 
 	column 'Ano Mes'
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 643b506f-e105-4e8e-8ef1-0cc29f2849d2
 		summarizeBy: none
 		sourceColumn: [Ano Mes]
@@ -70,8 +70,8 @@ table dim_Calendario
 
 	column 'Dia Semana Num'
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: cb2d8e22-18a5-4ada-b168-bba18a756afc
 		summarizeBy: none
 		sourceColumn: [Dia Semana Num]
@@ -80,10 +80,10 @@ table dim_Calendario
 
 	column 'Dia Semana'
 		dataType: string
-		sortByColumn: 'Dia Semana Num'
 		lineageTag: 3f3c87b8-573b-4894-bf56-f60a86fe0c44
 		summarizeBy: none
 		sourceColumn: [Dia Semana]
+		sortByColumn: 'Dia Semana Num'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -116,10 +116,10 @@ table dim_Calendario
 
 	column Semana
 		dataType: string
-		sortByColumn: 'Inicio Semana'
 		lineageTag: b2cc2755-952e-4db1-aecf-0e7838606367
 		summarizeBy: none
 		sourceColumn: [Semana]
+		sortByColumn: 'Inicio Semana'
 
 		annotation SummarizationSetBy = Automatic
 

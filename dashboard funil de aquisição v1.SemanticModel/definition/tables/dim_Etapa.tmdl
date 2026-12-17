@@ -12,10 +12,10 @@ table dim_Etapa
 
 	column Etapa
 		dataType: string
-		sortByColumn: 'Ordem Exibicao'
 		lineageTag: ce0d486d-5c58-4f2f-bb91-ae2fa7fe2c80
 		summarizeBy: none
 		sourceColumn: [Etapa]
+		sortByColumn: 'Ordem Exibicao'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -29,8 +29,8 @@ table dim_Etapa
 
 	column 'Ordem Exibicao'
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 485f623a-89cd-4b15-aa17-3d11e29328cf
 		summarizeBy: none
 		sourceColumn: [Ordem Exibicao]
