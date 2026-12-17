@@ -1,0 +1,21 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["fato_funil"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table fato_funil
+ref table DateTableTemplate_b693d451-d4ce-4eaf-9777-df43ef37b96c
+ref table LocalDateTable_92ea2d6e-a661-4069-9ea3-8b58f7a02ef3
+
+ref cultureInfo pt-BR
+

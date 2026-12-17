@@ -1,0 +1,148 @@
+table fato_funil
+	lineageTag: 97eb925b-5cdf-4bb1-8470-b8ef6d4825ea
+
+	column event_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c92817dc-cc44-42bb-a48a-caaeae1f2566
+		summarizeBy: none
+		sourceColumn: event_date
+
+		variation Variation
+			isDefault
+			relationship: 602de4a8-59f2-40d7-b12c-13a4b09c0593
+			defaultHierarchy: LocalDateTable_92ea2d6e-a661-4069-9ea3-8b58f7a02ef3.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column granularity
+		dataType: string
+		lineageTag: 0ea23a12-2d05-4835-bf99-d2b8deea50ac
+		summarizeBy: none
+		sourceColumn: granularity
+
+		annotation SummarizationSetBy = Automatic
+
+	column hostname
+		dataType: string
+		lineageTag: 540c31c0-9fca-42c9-8ced-8075a714f8c0
+		summarizeBy: none
+		sourceColumn: hostname
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_acronym
+		dataType: string
+		lineageTag: 57017b7a-4e9d-4de7-ae2a-e61258904b5e
+		summarizeBy: none
+		sourceColumn: location_acronym
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_name
+		dataType: string
+		lineageTag: d98ce01d-ff6c-43de-bff7-4a53ccf83746
+		summarizeBy: none
+		sourceColumn: location_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_city
+		dataType: string
+		lineageTag: ef83d329-7446-4611-9fb2-087858b962be
+		summarizeBy: none
+		sourceColumn: location_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_state
+		dataType: string
+		lineageTag: d1283876-1cd5-4158-be42-4c33537782f1
+		summarizeBy: none
+		sourceColumn: location_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_tier
+		dataType: string
+		lineageTag: 0a2db071-17e0-4bb2-a92c-6a24f5bf17a7
+		summarizeBy: none
+		sourceColumn: location_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_maturity
+		dataType: string
+		lineageTag: b7bf06bc-6750-48f0-b1f7-d5e19c4bd298
+		summarizeBy: none
+		sourceColumn: location_maturity
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_property
+		dataType: string
+		lineageTag: 9d5b8353-cf1e-475b-9617-e53ed2992aea
+		summarizeBy: none
+		sourceColumn: location_property
+
+		annotation SummarizationSetBy = Automatic
+
+	column journey
+		dataType: string
+		lineageTag: f3e769a1-b548-447f-9b84-d4603ef2d012
+		summarizeBy: none
+		sourceColumn: journey
+
+		annotation SummarizationSetBy = Automatic
+
+	column validate
+		dataType: string
+		lineageTag: 88df8eee-bc1f-4e5f-9f2b-9fdb98d24204
+		summarizeBy: none
+		sourceColumn: validate
+
+		annotation SummarizationSetBy = Automatic
+
+	column pendencies
+		dataType: string
+		lineageTag: 158b4e95-d489-4be7-80fa-3e4248695f24
+		summarizeBy: none
+		sourceColumn: pendencies
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_order
+		dataType: int64
+		formatString: 0
+		lineageTag: afa7b8cc-f7f4-4a3d-bcb2-77dbdedcadaf
+		summarizeBy: sum
+		sourceColumn: event_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column users
+		dataType: int64
+		formatString: 0
+		lineageTag: a9254b3d-b9ce-4eeb-a3a6-f0affa9c7d36
+		summarizeBy: sum
+		sourceColumn: users
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fato_funil = m
+		mode: import
+		source =
+				let
+				    Origem = GoogleBigQuery.Database([BillingProject = "smart-mkt-prj"]),
+				    Projeto = Origem{[Name = "smart-mkt-prj"]}[Data],
+				    Dataset = Projeto{[Name = "database_mkt", Kind = "Schema"]}[Data],
+				    Vw = Dataset{[Name = "cm3_ga4_events_funnel_pbi", Kind = "View"]}[Data]
+				in
+				    Vw
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

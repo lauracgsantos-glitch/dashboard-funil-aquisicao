@@ -1,0 +1,5 @@
+relationship 602de4a8-59f2-40d7-b12c-13a4b09c0593
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fato_funil.event_date
+	toColumn: LocalDateTable_92ea2d6e-a661-4069-9ea3-8b58f7a02ef3.Date
+
