@@ -1,0 +1,164 @@
+table dim_Calendario
+	dataCategory: Time
+	lineageTag: fbee16b0-df9c-4e88-8bfe-37b5cdb4f4f8
+
+	column Data
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		isKey
+		lineageTag: 66909b11-508e-4300-96a2-5073f3aaa999
+		summarizeBy: none
+		sourceColumn: [Data]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: bdb2f61d-19b7-4f54-a545-47b37b93c722
+		summarizeBy: none
+		sourceColumn: [Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mes Num'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 7600a76b-b19f-4ab1-a023-fc48f1246560
+		summarizeBy: none
+		sourceColumn: [Mes Num]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: string
+		sortByColumn: 'Ano Mes'
+		lineageTag: 29ba0cde-4005-4b90-858d-feeb74decf4c
+		summarizeBy: none
+		sourceColumn: [Mes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano Mes'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 643b506f-e105-4e8e-8ef1-0cc29f2849d2
+		summarizeBy: none
+		sourceColumn: [Ano Mes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inicio Mes'
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: aae375e3-908a-4213-9e37-acbb2790881d
+		summarizeBy: none
+		sourceColumn: [Inicio Mes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fim Mes'
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 8c066c72-eeca-406f-a31d-995012b3e8c9
+		summarizeBy: none
+		sourceColumn: [Fim Mes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia Semana Num'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: cb2d8e22-18a5-4ada-b168-bba18a756afc
+		summarizeBy: none
+		sourceColumn: [Dia Semana Num]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia Semana'
+		dataType: string
+		sortByColumn: 'Dia Semana Num'
+		lineageTag: 3f3c87b8-573b-4894-bf56-f60a86fe0c44
+		summarizeBy: none
+		sourceColumn: [Dia Semana]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inicio Semana'
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: fddf4a83-9394-4dc8-925e-98923b1bd2fd
+		summarizeBy: none
+		sourceColumn: [Inicio Semana]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fim Semana'
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 81c66646-caaf-44e3-ab24-370222829fdc
+		summarizeBy: none
+		sourceColumn: [Fim Semana]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Semana ISO'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a1577da-39a9-4cde-bc5e-f4a99fa04b34
+		summarizeBy: none
+		sourceColumn: [Semana ISO]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semana
+		dataType: string
+		sortByColumn: 'Inicio Semana'
+		lineageTag: b2cc2755-952e-4db1-aecf-0e7838606367
+		summarizeBy: none
+		sourceColumn: [Semana]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_Calendario = calculated
+		mode: import
+		source =
+				VAR _inicio = DATE ( 2025, 1, 1 )
+				VAR _fim = MAX ( fato_funil[event_date] )
+				VAR _base =
+				    ADDCOLUMNS (
+				        CALENDAR ( _inicio, _fim ),
+				        "Ano", YEAR ( [Date] ),
+				        "Mes Num", MONTH ( [Date] ),
+				        "Mes", FORMAT ( [Date], "mmm/yy" ),
+				        "Ano Mes", YEAR ( [Date] ) * 100 + MONTH ( [Date] ),
+				        "Inicio Mes", DATE ( YEAR ( [Date] ), MONTH ( [Date] ), 1 ),
+				        "Fim Mes", EOMONTH ( [Date], 0 ),
+				        "Dia Semana Num", WEEKDAY ( [Date], 2 ),
+				        "Dia Semana", FORMAT ( [Date], "ddd" ),
+				        "Inicio Semana", [Date] - WEEKDAY ( [Date], 2 ) + 1,
+				        "Fim Semana", [Date] - WEEKDAY ( [Date], 2 ) + 7,
+				        "Semana ISO", WEEKNUM ( [Date], 21 ),
+				        "Semana", "Sem " & FORMAT ( [Date] - WEEKDAY ( [Date], 2 ) + 1, "dd/MM" )
+				    )
+				RETURN
+				    SELECTCOLUMNS (
+				        _base,
+				        "Data", [Date],
+				        "Ano", [Ano],
+				        "Mes Num", [Mes Num],
+				        "Mes", [Mes],
+				        "Ano Mes", [Ano Mes],
+				        "Inicio Mes", [Inicio Mes],
+				        "Fim Mes", [Fim Mes],
+				        "Dia Semana Num", [Dia Semana Num],
+				        "Dia Semana", [Dia Semana],
+				        "Inicio Semana", [Inicio Semana],
+				        "Fim Semana", [Fim Semana],
+				        "Semana ISO", [Semana ISO],
+				        "Semana", [Semana]
+				    )
+

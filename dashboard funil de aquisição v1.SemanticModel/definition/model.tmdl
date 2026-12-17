@@ -7,15 +7,16 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation __PBI_TimeIntelligenceEnabled = 1
+annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_QueryOrder = ["fato_funil"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table fato_funil
-ref table DateTableTemplate_b693d451-d4ce-4eaf-9777-df43ef37b96c
-ref table LocalDateTable_92ea2d6e-a661-4069-9ea3-8b58f7a02ef3
+ref table dim_Etapa
+ref table dim_Calendario
+ref table _Medidas
 
 ref cultureInfo pt-BR
 

@@ -8,11 +8,6 @@ table fato_funil
 		summarizeBy: none
 		sourceColumn: event_date
 
-		variation Variation
-			isDefault
-			relationship: 602de4a8-59f2-40d7-b12c-13a4b09c0593
-			defaultHierarchy: LocalDateTable_92ea2d6e-a661-4069-9ea3-8b58f7a02ef3.'Hierarquia de datas'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date

@@ -1,0 +1,58 @@
+table dim_Etapa
+	lineageTag: ba1bd865-4249-4884-8c34-92f4e550b824
+
+	column event_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 894746d6-f173-49a2-9b5a-a2903576e2d8
+		summarizeBy: none
+		sourceColumn: [event_order]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Etapa
+		dataType: string
+		sortByColumn: 'Ordem Exibicao'
+		lineageTag: ce0d486d-5c58-4f2f-bb91-ae2fa7fe2c80
+		summarizeBy: none
+		sourceColumn: [Etapa]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Evento
+		dataType: string
+		lineageTag: fa528e66-2fdc-45b0-9960-b5d9b012c0a2
+		summarizeBy: none
+		sourceColumn: [Evento]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ordem Exibicao'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 485f623a-89cd-4b15-aa17-3d11e29328cf
+		summarizeBy: none
+		sourceColumn: [Ordem Exibicao]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_Etapa = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "event_order", INTEGER,
+				    "Etapa", STRING,
+				    "Evento", STRING,
+				    "Ordem Exibicao", INTEGER,
+				    {
+				        { 1, "Visualizaram academia", "01_view_item", 1 },
+				        { 2, "Adicionaram ao carrinho", "02_add_to_cart", 2 },
+				        { 3, "Iniciaram checkout", "03_begin_checkout", 3 },
+				        { 5, "Validação de documento", "05_document_validation", 4 },
+				        { 6, "Dados pessoais (leads)", "06_add_person_info_2", 5 },
+				        { 7, "Dados de pagamento", "07_add_payment_info", 6 },
+				        { 8, "Compra", "08_purchase", 7 }
+				    }
+				)
+

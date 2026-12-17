@@ -1,0 +1,16 @@
+table _Medidas
+	lineageTag: 4e628aa8-aa1d-4e5d-82e9-8fd214250771
+
+	column Coluna
+		dataType: string
+		isHidden
+		lineageTag: ba408845-35fd-4220-8ac1-b0c66ba7cd48
+		summarizeBy: none
+		sourceColumn: [Coluna]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas = calculated
+		mode: import
+		source = ROW ( "Coluna", BLANK () )
+
