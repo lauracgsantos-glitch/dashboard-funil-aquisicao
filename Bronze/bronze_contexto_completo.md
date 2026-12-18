@@ -1,6 +1,6 @@
 BRONZE — Contexto completo: Dashboard de Funil de Aquisição (Power BI, v1)
 
-Camada bronze = registro bruto e completo do que foi levantado, decidido e verificado até 16/12/2026. A versão destilada (métricas, regras, escopo, aceite) está em silver_conhecimento_negocio.md. As regras de trabalho do dev estão em AGENTS.md.
+Camada bronze = registro bruto e completo do que foi levantado, decidido e verificado até 16/12/2026. A versão destilada (métricas, regras, escopo, aceite) está em ../Silver/silver_conhecimento_negocio.md. As regras de trabalho do dev estão em ../AGENTS.md.
 
 Legenda de status usada nos três arquivos:
 
@@ -11,7 +11,7 @@ Legenda de status usada nos três arquivos:
 Responsável: Laura, Senior BI Analyst, Growth Analytics, Smart Fit Brasil. Aprova métricas e escopo. Idioma de trabalho: português.
 Objetivo: lançar a v1 do dashboard Power BI "Funil de Aquisição" (escopo global, hoje só Brasil e site), igual ao mockup, no prazo de 3 dias (a partir de 16/12/2026).
 Princípio: não gastar tempo com o que não afeta o lançamento da v1. O que o mockup tem e a tabela não sustenta fica fora da v1 e vai para o backlog.
-Mockup de referência: HTML smartfit-funil-aquisicao-v1.html (dados fictícios, 22 unidades BR/MX/CO, dados diários ago–nov/2026 e mesmo período de 2025). O arquivo HTML NÃO acompanha este pacote (decisão da Laura em 17/12/2026). A descrição da seção 4 deste arquivo e as seções 3 e 4 do Silver são a referência de layout e de regra. Se faltar detalhe visual (cores, posição, tipo exato de gráfico), o dev deve perguntar à Laura, não supor. Todos os números do mockup eram fictícios.
+Mockup de referência: HTML smartfit-funil-aquisicao-v1.html (dados fictícios, 22 unidades BR/MX/CO, dados diários ago–nov/2026 e mesmo período de 2025). O arquivo está em Bronze/smartfit-funil-aquisicao-v1.html (liberado para uso pela Laura em 17/12/2026; antes não acompanhava o pacote). A descrição da seção 4 deste arquivo e as seções 3 e 4 do Silver são a referência de layout e de regra. Se faltar detalhe visual (cores, posição, tipo exato de gráfico), o dev deve perguntar à Laura, não supor. Todos os números do mockup eram fictícios.
 2. Fonte de dados
 2.1 Tabela de origem (BigQuery) [CONFIRMADO]
 

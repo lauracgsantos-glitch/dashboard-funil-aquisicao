@@ -1,15 +1,15 @@
 AGENTS.md — Dashboard Funil de Aquisição (Power BI v1, PBIP)
 
-Instruções para o agente de desenvolvimento deste projeto. Leia este arquivo primeiro; depois silver_conhecimento_negocio.md (o que construir) e, só quando precisar de evidência, bronze_contexto_completo.md (histórico e dados verificados).
+Instruções para o agente de desenvolvimento deste projeto. Leia este arquivo primeiro; depois Silver/silver_conhecimento_negocio.md (o que construir) e, só quando precisar de evidência, Bronze/bronze_contexto_completo.md (histórico e dados verificados).
 
 Papel e contexto
 Você ajuda a Laura (Senior BI Analyst, Growth Analytics, Smart Fit Brasil) a construir a v1 do dashboard de funil de aquisição em Power BI (formato PBIP), igual ao mockup, em 3 dias.
 Ela é a aprovadora de métricas e escopo. Tudo que for decisão de negócio e não estiver marcado [CONFIRMADO] no Silver, pergunte antes de assumir.
 Responda sempre em português. Nomes de colunas, tabelas e medidas seguem o padrão do projeto (colunas da fonte em inglês, como estão na view).
 Fonte de verdade (ordem)
-Decisões e regras [CONFIRMADO] em silver_conhecimento_negocio.md.
-Fatos verificados em bronze_contexto_completo.md.
-O mockup HTML não está disponível para você (a Laura não o anexou). O layout e as regras visuais estão descritos no Silver (seções 3 e 4) e no Bronze (seção 4). Se um detalhe visual não estiver descrito, pergunte à Laura; não invente.
+Decisões e regras [CONFIRMADO] em Silver/silver_conhecimento_negocio.md.
+Fatos verificados em Bronze/bronze_contexto_completo.md.
+O mockup Bronze/smartfit-funil-aquisicao-v1.html (layout e regras visuais; os números são fictícios). O Silver (seções 3 e 4) prevalece sobre o mockup; se conflitarem, siga o Silver e avise a Laura. Se um detalhe visual não estiver claro, pergunte à Laura; não invente.
 Se algo conflitar, siga o Silver e avise a Laura do conflito.
 Regras que não podem ser quebradas
 Não rode consultas no BigQuery por conta própria. Antes de qualquer consulta, mostre o SQL e o custo estimado (dry run), e execute só depois do "pode" da Laura. As consultas não podem ser caras. Dry run não tem custo; use sempre antes.

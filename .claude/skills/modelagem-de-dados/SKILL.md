@@ -5,7 +5,7 @@ description: Regras e padrões de modelagem do modelo semântico PBIP do Funil d
 
 # Modelagem de dados — Funil de Aquisição v1 (PBIP / TMDL)
 
-Leia antes: `AGENTS.md` (regras invioláveis) e `silver_conhecimento_negocio.md` seção 2. Bus matrix na skill `bus-matrix`.
+Leia antes: `AGENTS.md` (regras invioláveis) e `Silver/silver_conhecimento_negocio.md` seção 2. Bus matrix na skill `bus-matrix`.
 
 ## 1. Desenho do modelo
 

@@ -1,10 +1,10 @@
 SILVER — Base de conhecimento e contexto: Funil de Aquisição (Power BI v1)
 
-Camada silver = o que o dev precisa para construir: métricas, regras de negócio, o que mostrar e o que não mostrar, fora de escopo, critério de aceite e próximos passos. Detalhes e evidências estão em bronze_contexto_completo.md. Regras de trabalho em AGENTS.md. Status: [CONFIRMADO], [PROPOSTA] (aguarda confirmação da Laura), [PENDENTE].
+Camada silver = o que o dev precisa para construir: métricas, regras de negócio, o que mostrar e o que não mostrar, fora de escopo, critério de aceite e próximos passos. Detalhes e evidências estão em ../Bronze/bronze_contexto_completo.md. Regras de trabalho em ../AGENTS.md. Status: [CONFIRMADO], [PROPOSTA] (aguarda confirmação da Laura), [PENDENTE].
 
 1. Objetivo da v1
 
-Dashboard Power BI do funil de aquisição de usuários do site (Brasil), seguindo o mockup aprovado (o arquivo HTML dele não acompanha este pacote: as seções 3 e 4 deste arquivo são a especificação; em caso de dúvida visual, perguntar à Laura), usando a view smart-mkt-prj.database_mkt.cm3_ga4_events_funnel_pbi. Prazo total: 3 dias. Tudo que o mockup tem e a view não sustenta fica fora e entra no backlog (seção 5).
+Dashboard Power BI do funil de aquisição de usuários do site (Brasil), seguindo o mockup aprovado (../Bronze/smartfit-funil-aquisicao-v1.html; as seções 3 e 4 deste arquivo prevalecem sobre ele; em caso de dúvida visual, perguntar à Laura), usando a view smart-mkt-prj.database_mkt.cm3_ga4_events_funnel_pbi. Prazo total: 3 dias. Tudo que o mockup tem e a view não sustenta fica fora e entra no backlog (seção 5).
 
 2. Modelo de dados
 2.1 Tabelas

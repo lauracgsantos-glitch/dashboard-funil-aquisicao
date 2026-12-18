@@ -84,8 +84,7 @@ table _Medidas
 		displayFolder: Funil\Etapas
 		lineageTag: d44abfb9-9f9d-4783-9f03-8d451ed6d63f
 
-	measure 'Usr 05 Document Validation' =
-			IF ( [Filtro Unidade Ativo], BLANK (), CALCULATE ( [Usuarios], fato_funil[event_order] = 5 ) )
+	measure 'Usr 05 Document Validation' = IF ( [Filtro Unidade Ativo], BLANK (), CALCULATE ( [Usuarios], fato_funil[event_order] = 5 ) )
 		formatString: #,0
 		displayFolder: Funil\Etapas
 		lineageTag: 3bb2385e-56cc-41c4-9dc6-b4245cf6724b
@@ -100,38 +99,32 @@ table _Medidas
 		displayFolder: Funil\Etapas
 		lineageTag: 8fcc0b12-4ab6-40d2-a85d-2fb31fbd1048
 
-	measure 'Usr 06 Add Person Info 2' =
-			CALCULATE ( [Usuarios], fato_funil[event_order] = 6 )
+	measure 'Usr 06 Add Person Info 2' = CALCULATE ( [Usuarios], fato_funil[event_order] = 6 )
 		formatString: #,0
 		displayFolder: Funil\Etapas
 		lineageTag: bd2a320c-93e8-4069-998d-6a4d88826d11
 
-	measure 'Usr 06 Validado' =
-			CALCULATE ( [Usuarios], fato_funil[event_order] = 6, fato_funil[validate] = "true" )
+	measure 'Usr 06 Validado' = CALCULATE ( [Usuarios], fato_funil[event_order] = 6, fato_funil[validate] = "true" )
 		formatString: #,0
 		displayFolder: Funil\Etapas
 		lineageTag: 5152b4a7-53be-45c4-86e3-71750e76515d
 
-	measure 'Usr 07 Add Payment Info' =
-			CALCULATE ( [Usuarios], fato_funil[event_order] = 7 )
+	measure 'Usr 07 Add Payment Info' = CALCULATE ( [Usuarios], fato_funil[event_order] = 7 )
 		formatString: #,0
 		displayFolder: Funil\Etapas
 		lineageTag: 6427c39d-491d-4c6b-a8e5-c74053623635
 
-	measure 'Usr 07 Validado' =
-			CALCULATE ( [Usuarios], fato_funil[event_order] = 7, fato_funil[validate] = "true" )
+	measure 'Usr 07 Validado' = CALCULATE ( [Usuarios], fato_funil[event_order] = 7, fato_funil[validate] = "true" )
 		formatString: #,0
 		displayFolder: Funil\Etapas
 		lineageTag: 2fef78b1-0445-4273-b1d7-3ab798f76627
 
-	measure 'Usr 08 Purchase' =
-			CALCULATE ( [Usuarios], fato_funil[event_order] = 8 )
+	measure 'Usr 08 Purchase' = CALCULATE ( [Usuarios], fato_funil[event_order] = 8 )
 		formatString: #,0
 		displayFolder: Funil\Etapas
 		lineageTag: 5f62bdda-8e3a-4cd0-b554-c90217960b2d
 
-	measure 'Usr 08 Validado' =
-			CALCULATE ( [Usuarios], fato_funil[event_order] = 8, fato_funil[validate] = "true" )
+	measure 'Usr 08 Validado' = CALCULATE ( [Usuarios], fato_funil[event_order] = 8, fato_funil[validate] = "true" )
 		formatString: #,0
 		displayFolder: Funil\Etapas
 		lineageTag: 265d2487-ddaa-4abd-866a-85f951f06e7c
@@ -156,6 +149,204 @@ table _Medidas
 			    & SWITCH ( [Granularidade Calculo], "month", "mês", "week", "semana", "dia" )
 		displayFolder: Rótulos
 		lineageTag: c96070dd-a5ee-40e1-8093-4420b172e484
+
+	measure 'Usuarios AA' =
+			VAR _ini = MIN ( dim_Calendario[Data] )
+			VAR _fim = MAX ( dim_Calendario[Data] )
+			VAR _gran = [Granularidade Calculo]
+			VAR _iniC = IF ( _gran = "month", EDATE ( _ini, -12 ), _ini - 364 )
+			VAR _fimC = IF ( _gran = "month", EOMONTH ( _fim, -12 ), _fim - 364 )
+			RETURN
+			    CALCULATE (
+			        SUM ( fato_funil[users] ),
+			        fato_funil[granularity] = _gran,
+			        fato_funil[event_date] >= _iniC,
+			        fato_funil[event_end_date] <= _fimC
+			    )
+		formatString: #,0
+		displayFolder: Comparações
+		lineageTag: 9313b894-e190-47f8-801d-08f294852bd9
+
+	measure 'Usuarios MA' =
+			VAR _ini = MIN ( dim_Calendario[Data] )
+			VAR _fim = MAX ( dim_Calendario[Data] )
+			VAR _gran = [Granularidade Calculo]
+			VAR _iniC = EDATE ( _ini, -1 )
+			VAR _fimC = IF ( _gran = "month", EOMONTH ( _fim, -1 ), EDATE ( _fim, -1 ) )
+			RETURN
+			    CALCULATE (
+			        SUM ( fato_funil[users] ),
+			        fato_funil[granularity] = _gran,
+			        fato_funil[event_date] >= _iniC,
+			        fato_funil[event_end_date] <= _fimC
+			    )
+		formatString: #,0
+		displayFolder: Comparações
+		lineageTag: e2a7cc31-32eb-469f-8ebe-48b232e3fddf
+
+	measure 'Visualizacoes AA' = CALCULATE ( [Usuarios AA], fato_funil[event_order] = 1, REMOVEFILTERS ( fato_funil[journey], fato_funil[journey_negocio], fato_funil[validate], fato_funil[pendencies] ) )
+		formatString: #,0
+		displayFolder: Comparações
+		lineageTag: 61508839-8c33-4a2b-80fb-0969b79c3a9c
+
+	measure 'Visualizacoes MA' = CALCULATE ( [Usuarios MA], fato_funil[event_order] = 1, REMOVEFILTERS ( fato_funil[journey], fato_funil[journey_negocio], fato_funil[validate], fato_funil[pendencies] ) )
+		formatString: #,0
+		displayFolder: Comparações
+		lineageTag: 6877db36-fad3-42a2-9e55-be82c4e8588d
+
+	measure 'Compras Online AA' = CALCULATE ( [Usuarios AA], fato_funil[event_order] = 8 )
+		formatString: #,0
+		displayFolder: Comparações
+		lineageTag: 337b59ba-7039-4324-ba2c-4a3bfc35242c
+
+	measure 'Compras Online MA' = CALCULATE ( [Usuarios MA], fato_funil[event_order] = 8 )
+		formatString: #,0
+		displayFolder: Comparações
+		lineageTag: cde26b80-e62b-4297-8d19-41c7007e71df
+
+	measure 'CPF Validado AA' = CALCULATE ( [Usuarios AA], fato_funil[event_order] = 5, fato_funil[validate] = "true" )
+		formatString: #,0
+		displayFolder: Comparações
+		lineageTag: c6a38192-fd33-4499-a68a-c2e0a2041636
+
+	measure 'CPF Validado MA' = CALCULATE ( [Usuarios MA], fato_funil[event_order] = 5, fato_funil[validate] = "true" )
+		formatString: #,0
+		displayFolder: Comparações
+		lineageTag: 13742e82-2936-4b70-ab18-95bb6f06cf1a
+
+	measure 'Compras Novos AA' = CALCULATE ( [Usuarios AA], fato_funil[event_order] = 8, fato_funil[journey_negocio] = "Nova compra" )
+		formatString: #,0
+		displayFolder: Comparações
+		lineageTag: 1e930ff2-cb8c-4993-8d98-23c4670beee9
+
+	measure 'Compras Recompra AA' = CALCULATE ( [Usuarios AA], fato_funil[event_order] = 8, fato_funil[journey_negocio] = "Recompra" )
+		formatString: #,0
+		displayFolder: Comparações
+		lineageTag: d75264be-564d-4dee-8808-f2e201027035
+
+	measure 'Compras Novos MA' = CALCULATE ( [Usuarios MA], fato_funil[event_order] = 8, fato_funil[journey_negocio] = "Nova compra" )
+		formatString: #,0
+		displayFolder: Comparações
+		lineageTag: 3590e30c-5ed9-4d9c-8ceb-e3847672f0ee
+
+	measure 'Compras Recompra MA' = CALCULATE ( [Usuarios MA], fato_funil[event_order] = 8, fato_funil[journey_negocio] = "Recompra" )
+		formatString: #,0
+		displayFolder: Comparações
+		lineageTag: 03f76621-2037-43fc-9c7f-393330caa46a
+
+	measure 'Conversao Geral AA' = DIVIDE ( [Compras Novos AA] + [Compras Recompra AA], [Visualizacoes AA] )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: 0a4592ac-706c-41cf-a3bc-81b8011b313a
+
+	measure 'Conversao Geral MA' = DIVIDE ( [Compras Novos MA] + [Compras Recompra MA], [Visualizacoes MA] )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: 458da6b3-5a23-41d3-a906-d486523942c5
+
+	measure 'Share Novos AA' = DIVIDE ( [Compras Novos AA], [Compras Novos AA] + [Compras Recompra AA] )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: 56cbacec-ad4c-4f7a-8bbc-352ab4b612d2
+
+	measure 'Share Novos MA' = DIVIDE ( [Compras Novos MA], [Compras Novos MA] + [Compras Recompra MA] )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: 4261ace6-3a9b-4997-8de2-e85dc9bcd8db
+
+	measure 'Var Visualizacoes YoY' = DIVIDE ( [Usr 01 View Item] - [Visualizacoes AA], [Visualizacoes AA] )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: 1934b93b-53a2-4a0d-a34c-249632f0df99
+
+	measure 'Var Visualizacoes MoM' = DIVIDE ( [Usr 01 View Item] - [Visualizacoes MA], [Visualizacoes MA] )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: bedcbcd8-de02-49f3-977b-d95868f4ff13
+
+	measure 'Var Compras Online YoY' = DIVIDE ( [Compras Online] - [Compras Online AA], [Compras Online AA] )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: d83ef86a-6e6b-44bd-a9c4-770569334094
+
+	measure 'Var Compras Online MoM' = DIVIDE ( [Compras Online] - [Compras Online MA], [Compras Online MA] )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: 2ae307ac-f8bd-46c2-80be-a323b9d70742
+
+	measure 'Var CPF Validado YoY' = DIVIDE ( [CPF Validado] - [CPF Validado AA], [CPF Validado AA] )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: f10ff917-78d3-4ce8-a193-1eb6540f65e6
+
+	measure 'Var CPF Validado MoM' = DIVIDE ( [CPF Validado] - [CPF Validado MA], [CPF Validado MA] )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: 41261e19-5aa3-4ee3-8680-ac0ce97e21a1
+
+	measure 'Compras Online' = [Usr 08 Purchase]
+		formatString: #,0
+		displayFolder: KPIs
+		lineageTag: a6569bdd-7f82-4633-b7d1-0b6b3af799a8
+
+	measure 'CPF Validado' = [Usr 05 Validado]
+		formatString: #,0
+		displayFolder: KPIs
+		lineageTag: e31e8679-2ef9-476e-b01f-de2b9736751c
+
+	measure 'Compras Novos' = CALCULATE ( [Usr 08 Purchase], fato_funil[journey_negocio] = "Nova compra" )
+		formatString: #,0
+		displayFolder: KPIs
+		lineageTag: d39b21c6-95ae-47ab-acfc-108a0990c82e
+
+	measure 'Compras Recompra' = CALCULATE ( [Usr 08 Purchase], fato_funil[journey_negocio] = "Recompra" )
+		formatString: #,0
+		displayFolder: KPIs
+		lineageTag: d798f7ce-c9be-47aa-a849-4edfb6157c0d
+
+	measure 'Compras Sem Jornada' = CALCULATE ( [Usr 08 Purchase], fato_funil[journey_negocio] = "Não identificado" )
+		formatString: #,0
+		displayFolder: KPIs
+		lineageTag: 54fad42b-df56-47ba-90a0-07310b1742a2
+
+	measure 'Share Novos' = DIVIDE ( [Compras Novos], [Compras Novos] + [Compras Recompra] )
+		formatString: 0.0%
+		displayFolder: KPIs
+		lineageTag: 3333d0e9-6aa7-4790-96dc-e13fa6006974
+
+	measure 'Share Recompra' = DIVIDE ( [Compras Recompra], [Compras Novos] + [Compras Recompra] )
+		formatString: 0.0%
+		displayFolder: KPIs
+		lineageTag: d3be30de-7d57-4c6c-9967-18302df7ba90
+
+	measure 'Conversao Geral' = DIVIDE ( [Compras Novos] + [Compras Recompra], [Usr 01 View Item] )
+		formatString: 0.0%
+		displayFolder: KPIs
+		lineageTag: a671f1a0-0bc8-42bf-ad5d-6e9994dc547b
+
+	measure 'Compras Novos x Recompra' = FORMAT ( [Share Novos], "0%" ) & " / " & FORMAT ( [Share Recompra], "0%" )
+		displayFolder: KPIs
+		lineageTag: b9182393-90ca-4105-a38b-76a11f92394b
+
+	measure 'Var Conversao Geral YoY pp' = IF ( ISBLANK ( [Conversao Geral AA] ), BLANK (), ([Conversao Geral] - [Conversao Geral AA]) * 100 )
+		formatString: 0.0 "pp"
+		displayFolder: Comparações
+		lineageTag: 531d7f0d-6b42-4b39-a957-b8098783bf29
+
+	measure 'Var Conversao Geral MoM pp' = ([Conversao Geral] - [Conversao Geral MA]) * 100
+		formatString: 0.0 "pp"
+		displayFolder: Comparações
+		lineageTag: 13be7792-c3c6-480e-a181-a8be9aba67a2
+
+	measure 'Var Share Novos YoY pp' = IF ( ISBLANK ( [Share Novos AA] ), BLANK (), ([Share Novos] - [Share Novos AA]) * 100 )
+		formatString: 0.0 "pp"
+		displayFolder: Comparações
+		lineageTag: e40a37fe-7fdc-4df3-8e78-200de07e8c81
+
+	measure 'Var Share Novos MoM pp' = ([Share Novos] - [Share Novos MA]) * 100
+		formatString: 0.0 "pp"
+		displayFolder: Comparações
+		lineageTag: 396faea5-0943-43d7-9a67-6aca7aec5bf0
 
 	column Coluna
 		dataType: string

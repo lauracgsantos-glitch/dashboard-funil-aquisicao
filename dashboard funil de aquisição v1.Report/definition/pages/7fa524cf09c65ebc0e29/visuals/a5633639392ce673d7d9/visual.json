@@ -1,0 +1,89 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "a5633639392ce673d7d9",
+  "position": {
+    "x": 675.21531100478467,
+    "y": 103.34928229665071,
+    "z": 0,
+    "height": 482.29665071770336,
+    "width": 659.13875598086122,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "funnel",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_Etapa"
+                    }
+                  },
+                  "Property": "Etapa"
+                }
+              },
+              "queryRef": "dim_Etapa.Etapa",
+              "nativeQueryRef": "Etapa",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Usuarios"
+                }
+              },
+              "queryRef": "_Medidas.Usuarios",
+              "nativeQueryRef": "Usuarios"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "0065b34b9bc36bcea0c0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_Etapa"
+              }
+            },
+            "Property": "Etapa"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "f5d989e50bb9d5b4424a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Usuarios"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

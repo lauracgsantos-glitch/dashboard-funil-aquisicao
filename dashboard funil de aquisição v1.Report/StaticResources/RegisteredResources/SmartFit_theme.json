@@ -1,0 +1,149 @@
+{
+  "name": "Smart Fit",
+  "dataColors": [
+    "#2A78D6",
+    "#FF5400",
+    "#1BAF7A",
+    "#C98500",
+    "#E87BA4",
+    "#008300",
+    "#4A3AA7",
+    "#E34948",
+    "#3599B8",
+    "#DFBFBF",
+    "#4AC5BB",
+    "#5F6B6D",
+    "#FB8281",
+    "#F4D25A",
+    "#7F898A",
+    "#A4DDEE",
+    "#FDAB89",
+    "#B687AC",
+    "#28738A",
+    "#A78F8F",
+    "#168980",
+    "#293537",
+    "#BB4A4A",
+    "#B59525",
+    "#475052",
+    "#6A9FB0",
+    "#BD7150",
+    "#7B4F71",
+    "#1B4D5C",
+    "#706060",
+    "#0F5C55",
+    "#1C2325"
+  ],
+  "background": "#FFFFFF",
+  "backgroundLight": "#F9F9F7",
+  "backgroundNeutral": "#F2F2F0",
+  "foreground": "#000000",
+  "foregroundNeutralSecondary": "#52514E",
+  "foregroundNeutralTertiary": "#898781",
+  "tableAccent": "#FFC409",
+  "good": "#0CA30C",
+  "neutral": "#FAB219",
+  "bad": "#D03B3B",
+  "maximum": "#FF5400",
+  "center": "#FFC409",
+  "minimum": "#FFFFFF",
+  "null": "#898781",
+  "textClasses": {
+    "callout": {
+      "fontFace": "DM Sans",
+      "fontSize": 32,
+      "color": "#000000"
+    },
+    "title": {
+      "fontFace": "DM Sans",
+      "fontSize": 14,
+      "color": "#000000"
+    },
+    "header": {
+      "fontFace": "DM Sans",
+      "fontSize": 12,
+      "color": "#000000"
+    },
+    "label": {
+      "fontFace": "DM Sans",
+      "fontSize": 10,
+      "color": "#52514E"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#000000"
+              }
+            },
+            "fontSize": 28,
+            "fontFamily": "DM Sans"
+          }
+        ],
+        "categoryLabels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#52514E"
+              }
+            },
+            "fontSize": 11,
+            "fontFamily": "DM Sans"
+          }
+        ]
+      }
+    },
+    "multiRowCard": {
+      "*": {
+        "dataLabels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#000000"
+              }
+            },
+            "fontFamily": "DM Sans"
+          }
+        ]
+      }
+    },
+    "kpi": {
+      "*": {
+        "trendline": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFC409"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "baseTheme": "Fluent2-CY26SU08"
+}

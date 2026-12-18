@@ -7,7 +7,7 @@ description: Matriz de barramento (bus matrix, Kimball) do Funil de Aquisição 
 
 Objetivo: ter em um só lugar **qual dimensão vale para qual processo/etapa**, para não criar visual, filtro ou medida que a fonte não sustenta (AGENTS.md, regra 9).
 
-Fontes: `silver_conhecimento_negocio.md` (2, 3.4, 4, 5) e `bronze_contexto_completo.md` (2, 3.3, 3.4). Se esta matriz conflitar com o Silver, **siga o Silver e avise a Laura**.
+Fontes: `Silver/silver_conhecimento_negocio.md` (2, 3.4, 4, 5) e `Bronze/bronze_contexto_completo.md` (2, 3.3, 3.4). Se esta matriz conflitar com o Silver, **siga o Silver e avise a Laura**.
 
 ## 1. Processos de negócio
 
