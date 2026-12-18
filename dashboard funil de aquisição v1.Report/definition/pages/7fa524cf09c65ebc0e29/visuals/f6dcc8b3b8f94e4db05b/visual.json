@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "f6dcc8b3b8f94e4db05b",
+  "position": {
+    "x": 850,
+    "y": 1044,
+    "z": 103,
+    "height": 40,
+    "width": 540,
+    "tabOrder": 103
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Rotulo Pendencias MoM"
+                }
+              },
+              "queryRef": "_Medidas.Rotulo Pendencias MoM",
+              "nativeQueryRef": "Rotulo Pendencias MoM",
+              "displayName": "Período de comparação"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "isHidden": true
+}

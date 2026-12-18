@@ -1169,6 +1169,77 @@ table _Medidas
 		displayFolder: Rótulos\KPIs
 		lineageTag: 35a6c30d-d6b7-47aa-8999-47ee17c42e2b
 
+	measure 'Pendencias Usuarios' =
+			-- Recompra · CPF validado (05, validate = true) por pendências: block / free; no total = block + free
+			CALCULATE ( [Recompra CPF Validados], KEEPFILTERS ( fato_funil[pendencies] IN { "block", "free" } ) )
+		formatString: #,0
+		displayFolder: Funil\Pendências
+		lineageTag: 16c4c444-c630-4bec-869a-22bc0ff3ffae
+
+	measure 'Pendencias Participacao' =
+			DIVIDE ( [Pendencias Usuarios], CALCULATE ( [Pendencias Usuarios], REMOVEFILTERS ( fato_funil[pendencies] ) ) )
+		formatString: 0.0%
+		displayFolder: Funil\Pendências
+		lineageTag: 3868bf00-c4cb-423a-905c-244315b55c1c
+
+	measure 'Pendencias Usuarios MA' =
+			IF (
+			    [Filtro Unidade Ativo],
+			    BLANK (),
+			    CALCULATE (
+			        [Usuarios MA],
+			        fato_funil[event_order] = 5,
+			        fato_funil[validate] = "true",
+			        KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ),
+			        KEEPFILTERS ( fato_funil[pendencies] IN { "block", "free" } )
+			    )
+			)
+		formatString: #,0
+		displayFolder: Comparações
+		lineageTag: a05d97b9-e9e3-4c91-8d21-fe174ff66e9f
+
+	measure 'Var Pendencias Usuarios MoM' =
+			DIVIDE ( [Pendencias Usuarios] - [Pendencias Usuarios MA], [Pendencias Usuarios MA] )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: 2607635c-092d-4412-89be-4e9baf83b16d
+
+	measure 'Pendencias Tendencia' =
+			-- evolução block × free; grão vem do "Visualizar por" (fato_funil[granularity]); sem seleção = semana
+			VAR _ini = MIN ( dim_Calendario[Data] )
+			VAR _fim = MAX ( dim_Calendario[Data] )
+			VAR _g = IF ( HASONEVALUE ( fato_funil[granularity] ), VALUES ( fato_funil[granularity] ), "week" )
+			RETURN
+			    IF (
+			        [Filtro Unidade Ativo],
+			        BLANK (),
+			        CALCULATE (
+			            SUM ( fato_funil[users] ),
+			            fato_funil[granularity] = _g,
+			            fato_funil[event_order] = 5,
+			            fato_funil[validate] = "true",
+			            KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ),
+			            KEEPFILTERS ( fato_funil[pendencies] IN { "block", "free" } ),
+			            KEEPFILTERS ( fato_funil[event_date] >= _ini ),
+			            KEEPFILTERS ( fato_funil[event_end_date] <= _fim )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Funil\Pendências
+		lineageTag: 70034fc0-84d5-484a-b0ff-0c305802cfb6
+
+	measure 'Rotulo Pendencias MoM' =
+			VAR _ini = MIN ( dim_Calendario[Data] )
+			VAR _fim = MAX ( dim_Calendario[Data] )
+			VAR _gran = [Granularidade Calculo]
+			VAR _iniMA = EDATE ( _ini, -1 )
+			VAR _fimMA = IF ( _gran = "month", EOMONTH ( _fim, -1 ), EDATE ( _fim, -1 ) )
+			RETURN
+			    "Var. vol.: " & FORMAT ( _ini, "dd/MM/yy" ) & " a " & FORMAT ( _fim, "dd/MM/yy" )
+			        & " vs. " & FORMAT ( _iniMA, "dd/MM/yy" ) & " a " & FORMAT ( _fimMA, "dd/MM/yy" ) & " (mês anterior)"
+		displayFolder: Rótulos
+		lineageTag: f37701b4-0227-4304-b08d-34ecd6e80820
+
 	column Coluna
 		dataType: string
 		isHidden

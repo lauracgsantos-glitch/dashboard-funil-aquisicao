@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "dc7becfe997247f5aa8d",
+  "position": {
+    "x": 850,
+    "y": 840,
+    "z": 102,
+    "height": 200,
+    "width": 540,
+    "tabOrder": 102
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fato_funil"
+                    }
+                  },
+                  "Property": "pendencies"
+                }
+              },
+              "queryRef": "fato_funil.pendencies",
+              "nativeQueryRef": "pendencies",
+              "displayName": "Segmento"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Pendencias Usuarios"
+                }
+              },
+              "queryRef": "_Medidas.Pendencias Usuarios",
+              "nativeQueryRef": "Pendencias Usuarios",
+              "displayName": "Usuários"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Pendencias Participacao"
+                }
+              },
+              "queryRef": "_Medidas.Pendencias Participacao",
+              "nativeQueryRef": "Pendencias Participacao",
+              "displayName": "Part."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Var Pendencias Usuarios MoM"
+                }
+              },
+              "queryRef": "_Medidas.Var Pendencias Usuarios MoM",
+              "nativeQueryRef": "Var Pendencias Usuarios MoM",
+              "displayName": "Var. vol. (mês ant.)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Usuários com CPF validado por segmento'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "isHidden": true
+}
