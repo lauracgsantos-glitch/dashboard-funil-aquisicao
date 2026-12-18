@@ -1203,10 +1203,10 @@ table _Medidas
 		lineageTag: 2607635c-092d-4412-89be-4e9baf83b16d
 
 	measure 'Pendencias Tendencia' =
-			-- evolução block × free; grão vem do "Visualizar por" (fato_funil[granularity]); sem seleção = semana
+			-- evolução block × free; grão vem do "Visualizar por" (dim_Visualizacao); sem seleção = semana
 			VAR _ini = MIN ( dim_Calendario[Data] )
 			VAR _fim = MAX ( dim_Calendario[Data] )
-			VAR _g = IF ( HASONEVALUE ( fato_funil[granularity] ), VALUES ( fato_funil[granularity] ), "week" )
+			VAR _g = [Grao Visualizar]
 			RETURN
 			    IF (
 			        [Filtro Unidade Ativo],
@@ -1729,6 +1729,497 @@ table _Medidas
 			    )
 		displayFolder: Rótulos\KPIs
 		lineageTag: 0541bdcb-5416-41a5-b967-01c9b200e721
+
+	measure 'Grao Visualizar' =
+			-- parâmetro "Visualizar por" (Diária/Semanal/Mensal); sem seleção = semana (padrão do mockup)
+			IF ( HASONEVALUE ( dim_Visualizacao[granularity] ), VALUES ( dim_Visualizacao[granularity] ), "week" )
+		displayFolder: Tendência
+		lineageTag: 9e1ec7d6-9852-4f4f-8eef-3be6ab8213c6
+
+	measure 'Tend U01' =
+			-- usuários da etapa 1 no ponto do eixo (dim_Calendario[Data]), só períodos inteiros dentro do filtro
+			VAR _d = MAX ( dim_Calendario[Data] )
+			VAR _g = [Grao Visualizar]
+			VAR _fimSel = CALCULATE ( MAX ( dim_Calendario[Data] ), ALLSELECTED ( dim_Calendario ) )
+			VAR _dRef = _d
+			VAR _fimRef = _fimSel
+			RETURN
+			    IF (
+			        HASONEVALUE ( dim_Calendario[Data] ) && NOT [Filtro Jornada Ativo],
+			        CALCULATE (
+			            SUM ( fato_funil[users] ),
+			            fato_funil[granularity] = _g,
+			            fato_funil[event_order] = 1,
+			            fato_funil[event_date] = _dRef,
+			            fato_funil[event_end_date] <= _fimRef,
+			            REMOVEFILTERS ( fato_funil[journey], fato_funil[journey_negocio], fato_funil[validate], fato_funil[pendencies] )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Tendência\Base
+		lineageTag: 6aba2e90-96b3-47c8-aaff-103a34dcb9f0
+
+	measure 'Tend U01 AA' =
+			-- usuários da etapa 1 no ponto do eixo (dim_Calendario[Data]), só períodos inteiros dentro do filtro — ano anterior
+			VAR _d = MAX ( dim_Calendario[Data] )
+			VAR _g = [Grao Visualizar]
+			VAR _fimSel = CALCULATE ( MAX ( dim_Calendario[Data] ), ALLSELECTED ( dim_Calendario ) )
+			VAR _dRef = IF ( _g = "month", EDATE ( _d, -12 ), _d - 364 )
+			VAR _fimRef = IF ( _g = "month", EOMONTH ( _fimSel, -12 ), _fimSel - 364 )
+			RETURN
+			    IF (
+			        HASONEVALUE ( dim_Calendario[Data] ) && NOT [Filtro Jornada Ativo],
+			        CALCULATE (
+			            SUM ( fato_funil[users] ),
+			            fato_funil[granularity] = _g,
+			            fato_funil[event_order] = 1,
+			            fato_funil[event_date] = _dRef,
+			            fato_funil[event_end_date] <= _fimRef,
+			            REMOVEFILTERS ( fato_funil[journey], fato_funil[journey_negocio], fato_funil[validate], fato_funil[pendencies] )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Tendência\Base
+		lineageTag: b737c634-a30a-4ffa-bec0-3f0cb6bd5089
+
+	measure 'Tend U02' =
+			-- usuários da etapa 2 no ponto do eixo (dim_Calendario[Data]), só períodos inteiros dentro do filtro
+			VAR _d = MAX ( dim_Calendario[Data] )
+			VAR _g = [Grao Visualizar]
+			VAR _fimSel = CALCULATE ( MAX ( dim_Calendario[Data] ), ALLSELECTED ( dim_Calendario ) )
+			VAR _dRef = _d
+			VAR _fimRef = _fimSel
+			RETURN
+			    IF (
+			        HASONEVALUE ( dim_Calendario[Data] ) && NOT [Filtro Jornada Ativo],
+			        CALCULATE (
+			            SUM ( fato_funil[users] ),
+			            fato_funil[granularity] = _g,
+			            fato_funil[event_order] = 2,
+			            fato_funil[event_date] = _dRef,
+			            fato_funil[event_end_date] <= _fimRef,
+			            REMOVEFILTERS ( fato_funil[journey], fato_funil[journey_negocio], fato_funil[validate], fato_funil[pendencies] )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Tendência\Base
+		lineageTag: cc8edf1c-1ae5-4df6-a564-d32e65139789
+
+	measure 'Tend U02 AA' =
+			-- usuários da etapa 2 no ponto do eixo (dim_Calendario[Data]), só períodos inteiros dentro do filtro — ano anterior
+			VAR _d = MAX ( dim_Calendario[Data] )
+			VAR _g = [Grao Visualizar]
+			VAR _fimSel = CALCULATE ( MAX ( dim_Calendario[Data] ), ALLSELECTED ( dim_Calendario ) )
+			VAR _dRef = IF ( _g = "month", EDATE ( _d, -12 ), _d - 364 )
+			VAR _fimRef = IF ( _g = "month", EOMONTH ( _fimSel, -12 ), _fimSel - 364 )
+			RETURN
+			    IF (
+			        HASONEVALUE ( dim_Calendario[Data] ) && NOT [Filtro Jornada Ativo],
+			        CALCULATE (
+			            SUM ( fato_funil[users] ),
+			            fato_funil[granularity] = _g,
+			            fato_funil[event_order] = 2,
+			            fato_funil[event_date] = _dRef,
+			            fato_funil[event_end_date] <= _fimRef,
+			            REMOVEFILTERS ( fato_funil[journey], fato_funil[journey_negocio], fato_funil[validate], fato_funil[pendencies] )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Tendência\Base
+		lineageTag: ed6f9882-3218-4d1a-9298-cae44de4eb29
+
+	measure 'Tend U03' =
+			-- usuários da etapa 3 no ponto do eixo (dim_Calendario[Data]), só períodos inteiros dentro do filtro
+			VAR _d = MAX ( dim_Calendario[Data] )
+			VAR _g = [Grao Visualizar]
+			VAR _fimSel = CALCULATE ( MAX ( dim_Calendario[Data] ), ALLSELECTED ( dim_Calendario ) )
+			VAR _dRef = _d
+			VAR _fimRef = _fimSel
+			RETURN
+			    IF (
+			        HASONEVALUE ( dim_Calendario[Data] ) && NOT [Filtro Jornada Ativo],
+			        CALCULATE (
+			            SUM ( fato_funil[users] ),
+			            fato_funil[granularity] = _g,
+			            fato_funil[event_order] = 3,
+			            fato_funil[event_date] = _dRef,
+			            fato_funil[event_end_date] <= _fimRef,
+			            REMOVEFILTERS ( fato_funil[journey], fato_funil[journey_negocio], fato_funil[validate], fato_funil[pendencies] )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Tendência\Base
+		lineageTag: 2c9d7e6b-883b-460e-90f9-612e5d41a3c7
+
+	measure 'Tend U03 AA' =
+			-- usuários da etapa 3 no ponto do eixo (dim_Calendario[Data]), só períodos inteiros dentro do filtro — ano anterior
+			VAR _d = MAX ( dim_Calendario[Data] )
+			VAR _g = [Grao Visualizar]
+			VAR _fimSel = CALCULATE ( MAX ( dim_Calendario[Data] ), ALLSELECTED ( dim_Calendario ) )
+			VAR _dRef = IF ( _g = "month", EDATE ( _d, -12 ), _d - 364 )
+			VAR _fimRef = IF ( _g = "month", EOMONTH ( _fimSel, -12 ), _fimSel - 364 )
+			RETURN
+			    IF (
+			        HASONEVALUE ( dim_Calendario[Data] ) && NOT [Filtro Jornada Ativo],
+			        CALCULATE (
+			            SUM ( fato_funil[users] ),
+			            fato_funil[granularity] = _g,
+			            fato_funil[event_order] = 3,
+			            fato_funil[event_date] = _dRef,
+			            fato_funil[event_end_date] <= _fimRef,
+			            REMOVEFILTERS ( fato_funil[journey], fato_funil[journey_negocio], fato_funil[validate], fato_funil[pendencies] )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Tendência\Base
+		lineageTag: ad564501-ffbc-4e2d-ae20-04522e938821
+
+	measure 'Tend U06' =
+			-- usuários da etapa 6 no ponto do eixo (dim_Calendario[Data]), só períodos inteiros dentro do filtro
+			VAR _d = MAX ( dim_Calendario[Data] )
+			VAR _g = [Grao Visualizar]
+			VAR _fimSel = CALCULATE ( MAX ( dim_Calendario[Data] ), ALLSELECTED ( dim_Calendario ) )
+			VAR _dRef = _d
+			VAR _fimRef = _fimSel
+			RETURN
+			    IF (
+			        HASONEVALUE ( dim_Calendario[Data] ),
+			        CALCULATE (
+			            SUM ( fato_funil[users] ),
+			            fato_funil[granularity] = _g,
+			            fato_funil[event_order] = 6,
+			            fato_funil[event_date] = _dRef,
+			            fato_funil[event_end_date] <= _fimRef
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Tendência\Base
+		lineageTag: 01ce6172-3af9-4b6e-9604-0f4cdcd28d15
+
+	measure 'Tend U06 AA' =
+			-- usuários da etapa 6 no ponto do eixo (dim_Calendario[Data]), só períodos inteiros dentro do filtro — ano anterior
+			VAR _d = MAX ( dim_Calendario[Data] )
+			VAR _g = [Grao Visualizar]
+			VAR _fimSel = CALCULATE ( MAX ( dim_Calendario[Data] ), ALLSELECTED ( dim_Calendario ) )
+			VAR _dRef = IF ( _g = "month", EDATE ( _d, -12 ), _d - 364 )
+			VAR _fimRef = IF ( _g = "month", EOMONTH ( _fimSel, -12 ), _fimSel - 364 )
+			RETURN
+			    IF (
+			        HASONEVALUE ( dim_Calendario[Data] ),
+			        CALCULATE (
+			            SUM ( fato_funil[users] ),
+			            fato_funil[granularity] = _g,
+			            fato_funil[event_order] = 6,
+			            fato_funil[event_date] = _dRef,
+			            fato_funil[event_end_date] <= _fimRef
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Tendência\Base
+		lineageTag: 67041b1e-1034-48a2-b3bb-175d62b7c65e
+
+	measure 'Tend U08' =
+			-- usuários da etapa 8 no ponto do eixo (dim_Calendario[Data]), só períodos inteiros dentro do filtro
+			VAR _d = MAX ( dim_Calendario[Data] )
+			VAR _g = [Grao Visualizar]
+			VAR _fimSel = CALCULATE ( MAX ( dim_Calendario[Data] ), ALLSELECTED ( dim_Calendario ) )
+			VAR _dRef = _d
+			VAR _fimRef = _fimSel
+			RETURN
+			    IF (
+			        HASONEVALUE ( dim_Calendario[Data] ),
+			        CALCULATE (
+			            SUM ( fato_funil[users] ),
+			            fato_funil[granularity] = _g,
+			            fato_funil[event_order] = 8,
+			            fato_funil[event_date] = _dRef,
+			            fato_funil[event_end_date] <= _fimRef
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Tendência\Base
+		lineageTag: 3b560639-cae9-4364-a0b2-8a8492054108
+
+	measure 'Tend U08 AA' =
+			-- usuários da etapa 8 no ponto do eixo (dim_Calendario[Data]), só períodos inteiros dentro do filtro — ano anterior
+			VAR _d = MAX ( dim_Calendario[Data] )
+			VAR _g = [Grao Visualizar]
+			VAR _fimSel = CALCULATE ( MAX ( dim_Calendario[Data] ), ALLSELECTED ( dim_Calendario ) )
+			VAR _dRef = IF ( _g = "month", EDATE ( _d, -12 ), _d - 364 )
+			VAR _fimRef = IF ( _g = "month", EOMONTH ( _fimSel, -12 ), _fimSel - 364 )
+			RETURN
+			    IF (
+			        HASONEVALUE ( dim_Calendario[Data] ),
+			        CALCULATE (
+			            SUM ( fato_funil[users] ),
+			            fato_funil[granularity] = _g,
+			            fato_funil[event_order] = 8,
+			            fato_funil[event_date] = _dRef,
+			            fato_funil[event_end_date] <= _fimRef
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Tendência\Base
+		lineageTag: 1d7d5457-d64e-4389-8950-314f6b71285a
+
+	measure 'Tend Taxa Geral' =
+			DIVIDE ( [Tend U08], [Tend U01] )
+		formatString: 0.00%
+		displayFolder: Tendência
+		lineageTag: 81e6ae5c-61ad-4164-8142-49065f767069
+
+	measure 'Tend Taxa Geral AA' =
+			DIVIDE ( [Tend U08 AA], [Tend U01 AA] )
+		formatString: 0.00%
+		displayFolder: Tendência
+		lineageTag: 574e41c7-4570-4bdc-a92e-39868407eb2a
+
+	measure 'Tend Taxa Academia Carrinho' =
+			DIVIDE ( [Tend U02], [Tend U01] )
+		formatString: 0.00%
+		displayFolder: Tendência
+		lineageTag: 23f43b3e-b16e-45f8-ac83-2478f5a079fb
+
+	measure 'Tend Taxa Academia Carrinho AA' =
+			DIVIDE ( [Tend U02 AA], [Tend U01 AA] )
+		formatString: 0.00%
+		displayFolder: Tendência
+		lineageTag: 1d882448-bba0-44a2-bb8f-780cf29fedfa
+
+	measure 'Tend Taxa Carrinho Checkout' =
+			DIVIDE ( [Tend U03], [Tend U02] )
+		formatString: 0.00%
+		displayFolder: Tendência
+		lineageTag: e8b5690e-e37f-4835-9d33-065aa47f12fc
+
+	measure 'Tend Taxa Carrinho Checkout AA' =
+			DIVIDE ( [Tend U03 AA], [Tend U02 AA] )
+		formatString: 0.00%
+		displayFolder: Tendência
+		lineageTag: 89f15976-e248-41f8-8e34-5ec1364425d0
+
+	measure 'Tend Taxa Checkout Dados' =
+			DIVIDE ( [Tend U06], [Tend U03] )
+		formatString: 0.00%
+		displayFolder: Tendência
+		lineageTag: 7df577dc-0f8b-46d5-9f6c-879ce65015ee
+
+	measure 'Tend Taxa Checkout Dados AA' =
+			DIVIDE ( [Tend U06 AA], [Tend U03 AA] )
+		formatString: 0.00%
+		displayFolder: Tendência
+		lineageTag: 69470f07-88d2-4221-b912-aad2272db1eb
+
+	measure 'Tend Taxa Dados Compra' =
+			DIVIDE ( [Tend U08], [Tend U06] )
+		formatString: 0.00%
+		displayFolder: Tendência
+		lineageTag: 5aa891c8-b1f8-4485-a4ec-b8f69f01a404
+
+	measure 'Tend Taxa Dados Compra AA' =
+			DIVIDE ( [Tend U08 AA], [Tend U06 AA] )
+		formatString: 0.00%
+		displayFolder: Tendência
+		lineageTag: 1fbbff9c-bbb1-4a5f-aa09-1399237b1596
+
+	measure 'Taxa Academia Carrinho' =
+			DIVIDE ( [Usr 02 Add To Cart], [Usr 01 View Item] )
+		formatString: 0.0%
+		displayFolder: Taxas
+		lineageTag: 00f11552-99a6-4c9d-b493-c39f15e67839
+
+	measure 'Taxa Academia Carrinho AA' =
+			IF ( [Filtro Jornada Ativo], BLANK (),
+			DIVIDE (
+			    CALCULATE ( [Usuarios AA], fato_funil[event_order] = 2, REMOVEFILTERS ( fato_funil[journey], fato_funil[journey_negocio], fato_funil[validate], fato_funil[pendencies] ) ),
+			    CALCULATE ( [Usuarios AA], fato_funil[event_order] = 1, REMOVEFILTERS ( fato_funil[journey], fato_funil[journey_negocio], fato_funil[validate], fato_funil[pendencies] ) )
+			) )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: 9d369167-014f-49c3-beb6-4c92f560c98f
+
+	measure 'Var Taxa Academia Carrinho YoY pp' =
+			IF ( ISBLANK ( [Taxa Academia Carrinho AA] ), BLANK (), ( [Taxa Academia Carrinho] - [Taxa Academia Carrinho AA] ) * 100 )
+		formatString: 0.0 "pp"
+		displayFolder: Comparações
+		lineageTag: ef350e31-ba77-41aa-8025-a93e74f80823
+
+	measure 'Txt Taxa Academia Carrinho YoY' =
+			VAR _base = [Taxa Academia Carrinho]
+			VAR _v = [Var Taxa Academia Carrinho YoY pp]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p."
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 8e159e4a-addd-4225-80b0-c9a5d7cf97a3
+
+	measure 'Taxa Carrinho Checkout' =
+			DIVIDE ( [Usr 03 Begin Checkout], [Usr 02 Add To Cart] )
+		formatString: 0.0%
+		displayFolder: Taxas
+		lineageTag: 7e375caa-4b61-4bfb-99e8-b52913cd8dd5
+
+	measure 'Taxa Carrinho Checkout AA' =
+			IF ( [Filtro Jornada Ativo], BLANK (),
+			DIVIDE (
+			    CALCULATE ( [Usuarios AA], fato_funil[event_order] = 3, REMOVEFILTERS ( fato_funil[journey], fato_funil[journey_negocio], fato_funil[validate], fato_funil[pendencies] ) ),
+			    CALCULATE ( [Usuarios AA], fato_funil[event_order] = 2, REMOVEFILTERS ( fato_funil[journey], fato_funil[journey_negocio], fato_funil[validate], fato_funil[pendencies] ) )
+			) )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: 50f6567f-5d14-4d61-acf2-66e61e2af3fa
+
+	measure 'Var Taxa Carrinho Checkout YoY pp' =
+			IF ( ISBLANK ( [Taxa Carrinho Checkout AA] ), BLANK (), ( [Taxa Carrinho Checkout] - [Taxa Carrinho Checkout AA] ) * 100 )
+		formatString: 0.0 "pp"
+		displayFolder: Comparações
+		lineageTag: 151e5e22-20c3-4a9e-853a-0adcc149320a
+
+	measure 'Txt Taxa Carrinho Checkout YoY' =
+			VAR _base = [Taxa Carrinho Checkout]
+			VAR _v = [Var Taxa Carrinho Checkout YoY pp]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p."
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 7bf8c9c5-83ed-4725-be86-4bc16baaffb5
+
+	measure 'Taxa Checkout Dados' =
+			DIVIDE ( [Usr 06 Add Person Info 2], [Usr 03 Begin Checkout] )
+		formatString: 0.0%
+		displayFolder: Taxas
+		lineageTag: 61e55c88-c5ed-4cb1-a377-c3b0741adc86
+
+	measure 'Taxa Checkout Dados AA' =
+			IF ( [Filtro Jornada Ativo], BLANK (),
+			DIVIDE (
+			    CALCULATE ( [Usuarios AA], fato_funil[event_order] = 6, REMOVEFILTERS ( fato_funil[journey], fato_funil[journey_negocio], fato_funil[validate], fato_funil[pendencies] ) ),
+			    CALCULATE ( [Usuarios AA], fato_funil[event_order] = 3, REMOVEFILTERS ( fato_funil[journey], fato_funil[journey_negocio], fato_funil[validate], fato_funil[pendencies] ) )
+			) )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: 66e33280-2ffc-46cc-87df-1d5f172a8bd5
+
+	measure 'Var Taxa Checkout Dados YoY pp' =
+			IF ( ISBLANK ( [Taxa Checkout Dados AA] ), BLANK (), ( [Taxa Checkout Dados] - [Taxa Checkout Dados AA] ) * 100 )
+		formatString: 0.0 "pp"
+		displayFolder: Comparações
+		lineageTag: 6e7271e4-e90a-4934-a206-91be1c94786e
+
+	measure 'Txt Taxa Checkout Dados YoY' =
+			VAR _base = [Taxa Checkout Dados]
+			VAR _v = [Var Taxa Checkout Dados YoY pp]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p."
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 5c4ce7ae-f08d-4e59-85ad-25d56e1fb642
+
+	measure 'Taxa Dados Compra' =
+			DIVIDE ( [Usr 08 Purchase], [Usr 06 Add Person Info 2] )
+		formatString: 0.0%
+		displayFolder: Taxas
+		lineageTag: 5cdbd492-cc76-4fd1-9805-d16e8fa2403b
+
+	measure 'Taxa Dados Compra AA' =
+			DIVIDE (
+			    CALCULATE ( [Usuarios AA], fato_funil[event_order] = 8 ),
+			    CALCULATE ( [Usuarios AA], fato_funil[event_order] = 6 )
+			)
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: b693f197-a547-4cd8-86dd-3e6af8eb1621
+
+	measure 'Var Taxa Dados Compra YoY pp' =
+			IF ( ISBLANK ( [Taxa Dados Compra AA] ), BLANK (), ( [Taxa Dados Compra] - [Taxa Dados Compra AA] ) * 100 )
+		formatString: 0.0 "pp"
+		displayFolder: Comparações
+		lineageTag: d480fe73-aaa1-4b08-a21b-a2e97ea7a312
+
+	measure 'Txt Taxa Dados Compra YoY' =
+			VAR _base = [Taxa Dados Compra]
+			VAR _v = [Var Taxa Dados Compra YoY pp]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p."
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 67088bf1-ef70-4c5c-a16d-d7b2322797d6
+
+	measure 'Titulo Tend Geral' =
+			VAR _v = [Conversao Geral]
+			RETURN
+			    "Taxa de conversão geral   ·   " & IF ( ISBLANK ( _v ), "n/d", FORMAT ( _v, "0.00%" ) ) & "   " & [Txt Conversao Geral YoY] & " vs. ano anterior"
+		displayFolder: Rótulos
+		lineageTag: 2645157d-ab4c-424d-910e-f934fa59f51f
+
+	measure 'Titulo Tend Academia Carrinho' =
+			VAR _v = [Taxa Academia Carrinho]
+			RETURN
+			    "1  Academia → Carrinho   ·   " & IF ( ISBLANK ( _v ), "n/d", FORMAT ( _v, "0.0%" ) ) & "   " & [Txt Taxa Academia Carrinho YoY] & " vs. ano anterior"
+		displayFolder: Rótulos
+		lineageTag: 1e14da5a-c699-4cd2-9e2e-b3cb25ecdf5b
+
+	measure 'Titulo Tend Carrinho Checkout' =
+			VAR _v = [Taxa Carrinho Checkout]
+			RETURN
+			    "2  Carrinho → Início do checkout   ·   " & IF ( ISBLANK ( _v ), "n/d", FORMAT ( _v, "0.0%" ) ) & "   " & [Txt Taxa Carrinho Checkout YoY] & " vs. ano anterior"
+		displayFolder: Rótulos
+		lineageTag: 69287c2a-c1e8-48e0-934c-d14caf440e44
+
+	measure 'Titulo Tend Checkout Dados' =
+			VAR _v = [Taxa Checkout Dados]
+			RETURN
+			    "3  Início do checkout → Dados cadastrais   ·   " & IF ( ISBLANK ( _v ), "n/d", FORMAT ( _v, "0.0%" ) ) & "   " & [Txt Taxa Checkout Dados YoY] & " vs. ano anterior"
+		displayFolder: Rótulos
+		lineageTag: a6d1578e-9741-41d4-9171-9bc469009855
+
+	measure 'Titulo Tend Dados Compra' =
+			VAR _v = [Taxa Dados Compra]
+			RETURN
+			    "4  Dados cadastrais → Compra   ·   " & IF ( ISBLANK ( _v ), "n/d", FORMAT ( _v, "0.0%" ) ) & "   " & [Txt Taxa Dados Compra YoY] & " vs. ano anterior"
+		displayFolder: Rótulos
+		lineageTag: 6a6d386d-5d64-4ede-bda1-4ad0aa9070f4
+
+	measure 'Rotulo Tendencia' =
+			VAR _ini = MIN ( dim_Calendario[Data] )
+			VAR _fim = MAX ( dim_Calendario[Data] )
+			VAR _g = [Grao Visualizar]
+			VAR _cmp =
+			    IF (
+			        _g = "month",
+			        FORMAT ( EDATE ( _ini, -12 ), "dd/MM/yy" ) & " a " & FORMAT ( EOMONTH ( _fim, -12 ), "dd/MM/yy" ),
+			        FORMAT ( _ini - 364, "dd/MM/yy" ) & " a " & FORMAT ( _fim - 364, "dd/MM/yy" ) & " (mesmo dia da semana)"
+			    )
+			RETURN
+			    "Selecionado: " & FORMAT ( _ini, "dd/MM/yy" ) & " a " & FORMAT ( _fim, "dd/MM/yy" )
+			        & "   ·   Comparação: " & _cmp
+			        & "   ·   " & SWITCH ( _g, "day", "Diária", "month", "Mensal", "Semanal" ) & ": só períodos inteiros dentro do filtro"
+		displayFolder: Rótulos
+		lineageTag: e68fbe3f-b9b5-4fc3-88e2-3602ee864f73
 
 	column Coluna
 		dataType: string

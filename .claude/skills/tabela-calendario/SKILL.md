@@ -79,10 +79,10 @@ RETURN
 
 ## 6. "Visualizar por" (só tendência histórica)
 
-- Segmentador de seleção única sobre `fato_funil[granularity]` (`day`/`week`/`month`), com **interações editadas** para afetar só os gráficos de tendência (critério de aceite 9).
-- Eixo X dos gráficos de tendência: `fato_funil[event_date]` (início do período), não a calendário.
-- Os KPIs e o funil sobrescrevem `granularity` na própria medida, então esse segmentador não os afeta mesmo se a interação ficar ligada.
-- Rótulos `day/week/month` aparecem crus no segmentador; exibir "Dia/Semana/Mês" exige coluna calculada nova → **perguntar à Laura**.
+- Parâmetro = tabela desconectada `dim_Visualizacao` (`Visualizar por` = Diária/Semanal/Mensal; `granularity` = day/week/month, oculta). Aprovado pela Laura em 18/12/2026 (rótulos iguais ao mockup).
+- Medida `Grao Visualizar` lê a seleção; sem seleção = `week` (padrão do mockup). Um único segmentador na página (dois segmentadores no mesmo campo se anulariam); vale para a tendência e para a evolução block × free.
+- Eixo X dos gráficos de tendência: `dim_Calendario[Data]`; as medidas `Tend U0x` buscam a linha da fato com `event_date` = data do eixo e `granularity` = grão escolhido (só períodos inteiros até o fim do filtro). Linha do ano anterior: `Tend U0x AA` (−364 dias; −12 meses no mensal).
+- Os KPIs e o funil não leem `dim_Visualizacao`, então o parâmetro não os afeta.
 - Semanas parciais nas bordas (semana inteira com asterisco) = [PROPOSTA] Bronze, decisão 14. Até a aprovação, mostrar só semanas inteiras.
 
 ## 7. Validação

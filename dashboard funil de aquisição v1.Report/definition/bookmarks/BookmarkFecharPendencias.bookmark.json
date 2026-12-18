@@ -11,8 +11,7 @@
       "89a9aeae7d4044f791c4",
       "94cfc843d43d45b09c9f",
       "dc7becfe997247f5aa8d",
-      "f6dcc8b3b8f94e4db05b",
-      "f93306456e97444ea86b"
+      "f6dcc8b3b8f94e4db05b"
     ],
     "suppressData": true
   },
@@ -65,14 +64,6 @@
           "f6dcc8b3b8f94e4db05b": {
             "singleVisual": {
               "visualType": "cardVisual",
-              "display": {
-                "mode": "hidden"
-              }
-            }
-          },
-          "f93306456e97444ea86b": {
-            "singleVisual": {
-              "visualType": "slicer",
               "display": {
                 "mode": "hidden"
               }

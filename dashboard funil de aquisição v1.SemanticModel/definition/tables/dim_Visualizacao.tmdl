@@ -1,0 +1,45 @@
+table dim_Visualizacao
+	lineageTag: b8170813-7ad3-462b-abdf-0b7287c3a14f
+
+	column 'Visualizar por'
+		dataType: string
+		sortByColumn: Ordem
+		lineageTag: ebd2e148-d10d-4c5d-8892-79f3f9626fed
+		summarizeBy: none
+		sourceColumn: [Visualizar por]
+
+		annotation SummarizationSetBy = Automatic
+
+	column granularity
+		dataType: string
+		isHidden
+		lineageTag: 95b6cd10-d328-4081-bb83-f7f957a4bcce
+		summarizeBy: none
+		sourceColumn: [granularity]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1f713640-e4c8-4850-87c8-c978585935c5
+		summarizeBy: none
+		sourceColumn: [Ordem]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_Visualizacao = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "Visualizar por", STRING,
+				    "granularity", STRING,
+				    "Ordem", INTEGER,
+				    {
+				        { "Diária", "day", 1 },
+				        { "Semanal", "week", 2 },
+				        { "Mensal", "month", 3 }
+				    }
+				)
+

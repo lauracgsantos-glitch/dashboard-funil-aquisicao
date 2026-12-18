@@ -16,6 +16,7 @@ annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
 ref table fato_funil
 ref table dim_Etapa
 ref table dim_Calendario
+ref table dim_Visualizacao
 ref table _Medidas
 
 ref cultureInfo pt-BR

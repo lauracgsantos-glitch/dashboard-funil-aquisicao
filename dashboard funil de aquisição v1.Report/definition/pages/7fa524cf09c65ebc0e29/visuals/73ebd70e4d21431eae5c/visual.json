@@ -1,0 +1,51 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "73ebd70e4d21431eae5c",
+  "position": {
+    "x": 107,
+    "y": 1400,
+    "z": 201,
+    "height": 70,
+    "width": 1300,
+    "tabOrder": 201
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Evolução das taxas de conversão",
+                    "textStyle": {
+                      "fontFamily": "DM Sans",
+                      "fontSize": "16pt",
+                      "fontWeight": "bold",
+                      "color": "#111111"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Tendência das principais taxas entre etapas do funil. Cada gráfico compara o período selecionado com o período equivalente do ano anterior. Responde aos filtros globais e ao período escolhido.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#52514E"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
