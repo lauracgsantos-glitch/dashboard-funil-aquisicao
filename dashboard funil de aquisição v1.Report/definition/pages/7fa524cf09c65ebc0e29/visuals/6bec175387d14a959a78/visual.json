@@ -1,0 +1,51 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "6bec175387d14a959a78",
+  "position": {
+    "x": 107,
+    "y": 2400,
+    "z": 401,
+    "height": 70,
+    "width": 1300,
+    "tabOrder": 401
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Desempenho por maturidade da unidade",
+                    "textStyle": {
+                      "fontFamily": "DM Sans",
+                      "fontSize": "16pt",
+                      "fontWeight": "bold",
+                      "color": "#111111"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Aquisição e conversão consolidadas por grupo de maturidade (classificação da regra de negócio, pela antiguidade da unidade). Use (+) para abrir o detalhe das academias de cada grupo. Responde aos filtros globais.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#52514E"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

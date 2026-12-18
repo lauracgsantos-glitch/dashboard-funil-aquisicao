@@ -2303,6 +2303,155 @@ table _Medidas
 		displayFolder: Rótulos
 		lineageTag: c4089821-47b4-4547-9a95-65f3dbfdcc4d
 
+	measure 'Mat Unidades' =
+			-- nº de unidades com movimento no período (sem contar "sem unidade")
+			COUNTROWS (
+			    FILTER (
+			        VALUES ( fato_funil[location_acronym] ),
+			        fato_funil[location_acronym] <> BLANK ()
+			            && ( NOT ISBLANK ( [Un Visualizacoes] ) || NOT ISBLANK ( [Un Leads] ) || NOT ISBLANK ( [Un Compras] ) )
+			    )
+			)
+		formatString: #,0
+		displayFolder: Maturidade
+		lineageTag: ebc28599-088d-498c-b321-58da51e4af8e
+
+	measure 'Mat Nome Unidade' =
+			IF ( ISINSCOPE ( fato_funil[location_acronym] ), [Nome Unidade] )
+		displayFolder: Maturidade
+		lineageTag: 83c88072-3716-493f-8476-a76266942509
+
+	measure 'Mat Visualizacoes Part' =
+			DIVIDE ( [Un Visualizacoes], CALCULATE ( [Un Visualizacoes], ALLSELECTED ( fato_funil[location_maturity], fato_funil[location_acronym], fato_funil[location_name] ) ) )
+		formatString: 0.0%
+		displayFolder: Maturidade
+		lineageTag: 70e47273-730a-4649-812a-98ca67f51b26
+
+	measure 'Mat Visualizacoes Var YoY' =
+			VAR _a = [Un Visualizacoes]
+			VAR _c = [Visualizacoes AA]
+			RETURN IF ( ISBLANK ( _a ) || ISBLANK ( _c ), BLANK (), DIVIDE ( _a - _c, _c ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Maturidade
+		lineageTag: c711f1dd-8b84-475a-b126-0ce9e7bd9b47
+
+	measure 'Mat Visualizacoes Var MoM' =
+			VAR _a = [Un Visualizacoes]
+			VAR _c = [Visualizacoes MA]
+			RETURN IF ( ISBLANK ( _a ) || ISBLANK ( _c ), BLANK (), DIVIDE ( _a - _c, _c ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Maturidade
+		lineageTag: 88a39c2f-5907-4d9a-81a5-412309e43baf
+
+	measure 'Mat Leads Part' =
+			DIVIDE ( [Un Leads], CALCULATE ( [Un Leads], ALLSELECTED ( fato_funil[location_maturity], fato_funil[location_acronym], fato_funil[location_name] ) ) )
+		formatString: 0.0%
+		displayFolder: Maturidade
+		lineageTag: 87c59676-b589-4d18-b102-016a8cbb856c
+
+	measure 'Mat Leads Var YoY' =
+			VAR _a = [Un Leads]
+			VAR _c = CALCULATE ( [Usuarios AA], fato_funil[event_order] = 6 )
+			RETURN IF ( ISBLANK ( _a ) || ISBLANK ( _c ), BLANK (), DIVIDE ( _a - _c, _c ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Maturidade
+		lineageTag: 3ac3c2da-a06c-4d11-acfd-871d81f4d41d
+
+	measure 'Mat Leads Var MoM' =
+			VAR _a = [Un Leads]
+			VAR _c = CALCULATE ( [Usuarios MA], fato_funil[event_order] = 6 )
+			RETURN IF ( ISBLANK ( _a ) || ISBLANK ( _c ), BLANK (), DIVIDE ( _a - _c, _c ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Maturidade
+		lineageTag: cdc95203-0d42-4c6c-bb87-156653877a5f
+
+	measure 'Mat Compras Part' =
+			DIVIDE ( [Un Compras], CALCULATE ( [Un Compras], ALLSELECTED ( fato_funil[location_maturity], fato_funil[location_acronym], fato_funil[location_name] ) ) )
+		formatString: 0.0%
+		displayFolder: Maturidade
+		lineageTag: a8705291-678b-439a-8996-fa684d78ba10
+
+	measure 'Mat Compras Var YoY' =
+			VAR _a = [Un Compras]
+			VAR _c = [Compras Online AA]
+			RETURN IF ( ISBLANK ( _a ) || ISBLANK ( _c ), BLANK (), DIVIDE ( _a - _c, _c ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Maturidade
+		lineageTag: 7a930014-121d-47b6-8271-935d5aaa2348
+
+	measure 'Mat Compras Var MoM' =
+			VAR _a = [Un Compras]
+			VAR _c = [Compras Online MA]
+			RETURN IF ( ISBLANK ( _a ) || ISBLANK ( _c ), BLANK (), DIVIDE ( _a - _c, _c ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Maturidade
+		lineageTag: e103971f-d84d-42b2-8062-9a4b6edcb6b8
+
+	measure 'Mat Taxa Vis Leads Var YoY pp' =
+			VAR _a = [Un Taxa Vis Leads]
+			VAR _c = DIVIDE ( CALCULATE ( [Usuarios AA], fato_funil[event_order] = 6 ), [Visualizacoes AA] )
+			RETURN IF ( ISBLANK ( _a ) || ISBLANK ( _c ), BLANK (), ( _a - _c ) * 100 )
+		formatString: +0.0 "p.p.";-0.0 "p.p.";0.0 "p.p."
+		displayFolder: Maturidade
+		lineageTag: 68d2a98f-b68c-436d-8ce4-f341ba95c462
+
+	measure 'Mat Taxa Vis Leads Var MoM pp' =
+			VAR _a = [Un Taxa Vis Leads]
+			VAR _c = DIVIDE ( CALCULATE ( [Usuarios MA], fato_funil[event_order] = 6 ), [Visualizacoes MA] )
+			RETURN IF ( ISBLANK ( _a ) || ISBLANK ( _c ), BLANK (), ( _a - _c ) * 100 )
+		formatString: +0.0 "p.p.";-0.0 "p.p.";0.0 "p.p."
+		displayFolder: Maturidade
+		lineageTag: 812ef479-d5a6-481b-ac6c-a96b3ec42d79
+
+	measure 'Mat Taxa Leads Compras Var YoY pp' =
+			VAR _a = [Un Taxa Leads Compras]
+			VAR _c = DIVIDE ( [Compras Online AA], CALCULATE ( [Usuarios AA], fato_funil[event_order] = 6 ) )
+			RETURN IF ( ISBLANK ( _a ) || ISBLANK ( _c ), BLANK (), ( _a - _c ) * 100 )
+		formatString: +0.0 "p.p.";-0.0 "p.p.";0.0 "p.p."
+		displayFolder: Maturidade
+		lineageTag: afb61ca1-0468-4bae-af8e-63d2a53aa89e
+
+	measure 'Mat Taxa Leads Compras Var MoM pp' =
+			VAR _a = [Un Taxa Leads Compras]
+			VAR _c = DIVIDE ( [Compras Online MA], CALCULATE ( [Usuarios MA], fato_funil[event_order] = 6 ) )
+			RETURN IF ( ISBLANK ( _a ) || ISBLANK ( _c ), BLANK (), ( _a - _c ) * 100 )
+		formatString: +0.0 "p.p.";-0.0 "p.p.";0.0 "p.p."
+		displayFolder: Maturidade
+		lineageTag: 3e180d2f-0d0a-4c10-a14b-62a255e0d807
+
+	measure 'Mat Taxa Vis Compras Var YoY pp' =
+			VAR _a = [Un Taxa Vis Compras]
+			VAR _c = DIVIDE ( [Compras Online AA], [Visualizacoes AA] )
+			RETURN IF ( ISBLANK ( _a ) || ISBLANK ( _c ), BLANK (), ( _a - _c ) * 100 )
+		formatString: +0.0 "p.p.";-0.0 "p.p.";0.0 "p.p."
+		displayFolder: Maturidade
+		lineageTag: 7c7a97d7-6059-4e8b-8089-afc800e9a7e9
+
+	measure 'Mat Taxa Vis Compras Var MoM pp' =
+			VAR _a = [Un Taxa Vis Compras]
+			VAR _c = DIVIDE ( [Compras Online MA], [Visualizacoes MA] )
+			RETURN IF ( ISBLANK ( _a ) || ISBLANK ( _c ), BLANK (), ( _a - _c ) * 100 )
+		formatString: +0.0 "p.p.";-0.0 "p.p.";0.0 "p.p."
+		displayFolder: Maturidade
+		lineageTag: d356e98d-2f79-483c-b346-414d27300b88
+
+	measure 'Rotulo Maturidade' =
+			VAR _ini = MIN ( dim_Calendario[Data] )
+			VAR _fim = MAX ( dim_Calendario[Data] )
+			VAR _gran = [Granularidade Calculo]
+			VAR _f = "dd/MM/yy"
+			VAR _yIni = IF ( _gran = "month", EDATE ( _ini, -12 ), _ini - 364 )
+			VAR _yFim = IF ( _gran = "month", EOMONTH ( _fim, -12 ), _fim - 364 )
+			VAR _mIni = EDATE ( _ini, -1 )
+			VAR _mFim = IF ( _gran = "month", EOMONTH ( _fim, -1 ), EDATE ( _fim, -1 ) )
+			RETURN
+			    FORMAT ( _ini, _f ) & " a " & FORMAT ( _fim, _f )
+			        & "  ·  YoY vs. " & FORMAT ( _yIni, _f ) & " a " & FORMAT ( _yFim, _f )
+			        & "  ·  MoM vs. " & FORMAT ( _mIni, _f ) & " a " & FORMAT ( _mFim, _f )
+			        & "  ·  Share = participação no total filtrado. Volumes: variação %; taxas: diferença em p.p. Use (+) para abrir as unidades de cada grupo."
+		displayFolder: Rótulos
+		lineageTag: f44da8c0-1fc7-4a95-8263-4ecb551f766a
+
 	column Coluna
 		dataType: string
 		isHidden

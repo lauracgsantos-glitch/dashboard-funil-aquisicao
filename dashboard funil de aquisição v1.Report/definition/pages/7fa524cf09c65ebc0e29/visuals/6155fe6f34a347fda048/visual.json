@@ -1,0 +1,484 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "6155fe6f34a347fda048",
+  "position": {
+    "x": 107,
+    "y": 2480,
+    "z": 402,
+    "height": 600,
+    "width": 1771,
+    "tabOrder": 402
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fato_funil"
+                    }
+                  },
+                  "Property": "location_maturity"
+                }
+              },
+              "queryRef": "fato_funil.location_maturity",
+              "nativeQueryRef": "location_maturity",
+              "active": true,
+              "displayName": "Maturidade / unidade"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fato_funil"
+                    }
+                  },
+                  "Property": "location_acronym"
+                }
+              },
+              "queryRef": "fato_funil.location_acronym",
+              "nativeQueryRef": "location_acronym",
+              "displayName": "Sigla"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Mat Nome Unidade"
+                }
+              },
+              "queryRef": "_Medidas.Mat Nome Unidade",
+              "nativeQueryRef": "Mat Nome Unidade",
+              "displayName": "Nome"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Mat Unidades"
+                }
+              },
+              "queryRef": "_Medidas.Mat Unidades",
+              "nativeQueryRef": "Mat Unidades",
+              "displayName": "Unidades"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Un Visualizacoes"
+                }
+              },
+              "queryRef": "_Medidas.Un Visualizacoes",
+              "nativeQueryRef": "Un Visualizacoes",
+              "displayName": "Visualizações"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Mat Visualizacoes Var YoY"
+                }
+              },
+              "queryRef": "_Medidas.Mat Visualizacoes Var YoY",
+              "nativeQueryRef": "Mat Visualizacoes Var YoY",
+              "displayName": "YoY"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Mat Visualizacoes Var MoM"
+                }
+              },
+              "queryRef": "_Medidas.Mat Visualizacoes Var MoM",
+              "nativeQueryRef": "Mat Visualizacoes Var MoM",
+              "displayName": "MoM"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Mat Visualizacoes Part"
+                }
+              },
+              "queryRef": "_Medidas.Mat Visualizacoes Part",
+              "nativeQueryRef": "Mat Visualizacoes Part",
+              "displayName": "Share"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Un Leads"
+                }
+              },
+              "queryRef": "_Medidas.Un Leads",
+              "nativeQueryRef": "Un Leads",
+              "displayName": "Leads"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Mat Leads Var YoY"
+                }
+              },
+              "queryRef": "_Medidas.Mat Leads Var YoY",
+              "nativeQueryRef": "Mat Leads Var YoY",
+              "displayName": "YoY"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Mat Leads Var MoM"
+                }
+              },
+              "queryRef": "_Medidas.Mat Leads Var MoM",
+              "nativeQueryRef": "Mat Leads Var MoM",
+              "displayName": "MoM"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Mat Leads Part"
+                }
+              },
+              "queryRef": "_Medidas.Mat Leads Part",
+              "nativeQueryRef": "Mat Leads Part",
+              "displayName": "Share"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Un Compras"
+                }
+              },
+              "queryRef": "_Medidas.Un Compras",
+              "nativeQueryRef": "Un Compras",
+              "displayName": "Compras"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Mat Compras Var YoY"
+                }
+              },
+              "queryRef": "_Medidas.Mat Compras Var YoY",
+              "nativeQueryRef": "Mat Compras Var YoY",
+              "displayName": "YoY"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Mat Compras Var MoM"
+                }
+              },
+              "queryRef": "_Medidas.Mat Compras Var MoM",
+              "nativeQueryRef": "Mat Compras Var MoM",
+              "displayName": "MoM"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Mat Compras Part"
+                }
+              },
+              "queryRef": "_Medidas.Mat Compras Part",
+              "nativeQueryRef": "Mat Compras Part",
+              "displayName": "Share"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Un Taxa Vis Leads"
+                }
+              },
+              "queryRef": "_Medidas.Un Taxa Vis Leads",
+              "nativeQueryRef": "Un Taxa Vis Leads",
+              "displayName": "Vis. → Leads"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Mat Taxa Vis Leads Var YoY pp"
+                }
+              },
+              "queryRef": "_Medidas.Mat Taxa Vis Leads Var YoY pp",
+              "nativeQueryRef": "Mat Taxa Vis Leads Var YoY pp",
+              "displayName": "YoY p.p."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Mat Taxa Vis Leads Var MoM pp"
+                }
+              },
+              "queryRef": "_Medidas.Mat Taxa Vis Leads Var MoM pp",
+              "nativeQueryRef": "Mat Taxa Vis Leads Var MoM pp",
+              "displayName": "MoM p.p."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Un Taxa Leads Compras"
+                }
+              },
+              "queryRef": "_Medidas.Un Taxa Leads Compras",
+              "nativeQueryRef": "Un Taxa Leads Compras",
+              "displayName": "Leads → Compras"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Mat Taxa Leads Compras Var YoY pp"
+                }
+              },
+              "queryRef": "_Medidas.Mat Taxa Leads Compras Var YoY pp",
+              "nativeQueryRef": "Mat Taxa Leads Compras Var YoY pp",
+              "displayName": "YoY p.p."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Mat Taxa Leads Compras Var MoM pp"
+                }
+              },
+              "queryRef": "_Medidas.Mat Taxa Leads Compras Var MoM pp",
+              "nativeQueryRef": "Mat Taxa Leads Compras Var MoM pp",
+              "displayName": "MoM p.p."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Un Taxa Vis Compras"
+                }
+              },
+              "queryRef": "_Medidas.Un Taxa Vis Compras",
+              "nativeQueryRef": "Un Taxa Vis Compras",
+              "displayName": "Vis. → Compras"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Mat Taxa Vis Compras Var YoY pp"
+                }
+              },
+              "queryRef": "_Medidas.Mat Taxa Vis Compras Var YoY pp",
+              "nativeQueryRef": "Mat Taxa Vis Compras Var YoY pp",
+              "displayName": "YoY p.p."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Mat Taxa Vis Compras Var MoM pp"
+                }
+              },
+              "queryRef": "_Medidas.Mat Taxa Vis Compras Var MoM pp",
+              "nativeQueryRef": "Mat Taxa Vis Compras Var MoM pp",
+              "displayName": "MoM p.p."
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas"
+                  }
+                },
+                "Property": "Un Visualizacoes"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "rowHeaders": [
+        {
+          "properties": {
+            "showExpandCollapseButtons": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Maturidade'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Rotulo Maturidade"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
