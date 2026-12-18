@@ -1,0 +1,65 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "10aac662a41e0dac0a7d",
+  "position": {
+    "x": 1348.5714285714287,
+    "y": 438.57142857142861,
+    "z": 26006,
+    "height": 530,
+    "width": 507.14285714285717,
+    "tabOrder": 408
+  },
+  "visual": {
+    "visualType": "aiNarratives",
+    "objects": {
+      "narrativeSelection": [
+        {
+          "properties": {
+            "dismissSelectionScreen": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "userPrompt": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Oque aconteceu com o funil de clientes recompra? Com base nos dados, quais perguntas provavelmente serão feitas pela liderança? Responda estas perguntas.'"
+                }
+              }
+            },
+            "selectedVisualsJson": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"isEntireReportSelected\":false,\"sections\":{\"7fa524cf09c65ebc0e29\":{\"isEntireSectionSelected\":false,\"visuals\":{\"319b10df0052997439e8\":true,\"a5633639392ce673d7d9\":true,\"033085d545bf4f4bbb47\":true,\"84ddc7beb52e4978807c\":true,\"430c9bfb418b477cb845\":true,\"69932b44203f4892a410\":true,\"314c6cc4c06e4c0b9432\":true,\"8cd2c8d944ec425fa0b4\":true,\"7b9b83dd309946528686\":true,\"00019b84f9cf408e9cc8\":true,\"b1e39afa76d447d2b514\":true,\"e0c7478fc2444af7a375\":true,\"0d82dac1ce744d4e838e\":true,\"6155fe6f34a347fda048\":true,\"6488c5d9d7be4f04831d\":true}}},\"includeBookmarkHiddenVisuals\":false}'"
+                }
+              }
+            },
+            "useAllVisuals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "useCurrentLocale": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
