@@ -3,10 +3,10 @@ table dim_Visualizacao
 
 	column 'Visualizar por'
 		dataType: string
-		sortByColumn: Ordem
 		lineageTag: ebd2e148-d10d-4c5d-8892-79f3f9626fed
 		summarizeBy: none
 		sourceColumn: [Visualizar por]
+		sortByColumn: Ordem
 
 		annotation SummarizationSetBy = Automatic
 

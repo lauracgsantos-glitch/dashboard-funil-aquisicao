@@ -1245,14 +1245,12 @@ table _Medidas
 		displayFolder: Comparações
 		lineageTag: 9e6c4652-a9a7-4b20-bf63-eb2aa97ab1ee
 
-	measure 'Nova Compra Leads AA' =
-			CALCULATE ( [Usuarios AA], fato_funil[event_order] = 6, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Nova compra" ) )
+	measure 'Nova Compra Leads AA' = CALCULATE ( [Usuarios AA], fato_funil[event_order] = 6, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Nova compra" ) )
 		formatString: #,0
 		displayFolder: Comparações
 		lineageTag: 16db41d1-4233-4e16-a03d-cfc8f9dcfc88
 
-	measure 'Nova Compra Compras AA' =
-			CALCULATE ( [Usuarios AA], fato_funil[event_order] = 8, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Nova compra" ) )
+	measure 'Nova Compra Compras AA' = CALCULATE ( [Usuarios AA], fato_funil[event_order] = 8, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Nova compra" ) )
 		formatString: #,0
 		displayFolder: Comparações
 		lineageTag: 1ecc7bd2-48ca-4d96-834c-9e58134899d7
@@ -1264,14 +1262,12 @@ table _Medidas
 		displayFolder: Comparações
 		lineageTag: 96385015-7e38-4ad5-847c-a43ea5502fb1
 
-	measure 'Nova Compra Leads MA' =
-			CALCULATE ( [Usuarios MA], fato_funil[event_order] = 6, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Nova compra" ) )
+	measure 'Nova Compra Leads MA' = CALCULATE ( [Usuarios MA], fato_funil[event_order] = 6, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Nova compra" ) )
 		formatString: #,0
 		displayFolder: Comparações
 		lineageTag: e4d48ece-2a9a-4e73-91ea-a2ff452925a3
 
-	measure 'Nova Compra Compras MA' =
-			CALCULATE ( [Usuarios MA], fato_funil[event_order] = 8, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Nova compra" ) )
+	measure 'Nova Compra Compras MA' = CALCULATE ( [Usuarios MA], fato_funil[event_order] = 8, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Nova compra" ) )
 		formatString: #,0
 		displayFolder: Comparações
 		lineageTag: 9f7267f2-49df-49b5-88db-4b6eaf30c10b
@@ -1283,14 +1279,12 @@ table _Medidas
 		displayFolder: Comparações
 		lineageTag: 4588eae4-0f1d-430b-8ab2-086addc62d3c
 
-	measure 'Recompra Leads AA' =
-			CALCULATE ( [Usuarios AA], fato_funil[event_order] = 6, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ) )
+	measure 'Recompra Leads AA' = CALCULATE ( [Usuarios AA], fato_funil[event_order] = 6, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ) )
 		formatString: #,0
 		displayFolder: Comparações
 		lineageTag: 207f6c52-cdc3-4ac7-a8bd-0c4a40b69c2f
 
-	measure 'Recompra Compras AA' =
-			CALCULATE ( [Usuarios AA], fato_funil[event_order] = 8, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ) )
+	measure 'Recompra Compras AA' = CALCULATE ( [Usuarios AA], fato_funil[event_order] = 8, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ) )
 		formatString: #,0
 		displayFolder: Comparações
 		lineageTag: c66a751e-861d-44f6-b2ad-50a56066c543
@@ -1302,74 +1296,62 @@ table _Medidas
 		displayFolder: Comparações
 		lineageTag: 0a4f3030-fa13-47ab-a716-1da459ae2d4d
 
-	measure 'Recompra Leads MA' =
-			CALCULATE ( [Usuarios MA], fato_funil[event_order] = 6, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ) )
+	measure 'Recompra Leads MA' = CALCULATE ( [Usuarios MA], fato_funil[event_order] = 6, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ) )
 		formatString: #,0
 		displayFolder: Comparações
 		lineageTag: ff13b121-6673-4bd3-b5b2-de7ee3090c63
 
-	measure 'Recompra Compras MA' =
-			CALCULATE ( [Usuarios MA], fato_funil[event_order] = 8, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ) )
+	measure 'Recompra Compras MA' = CALCULATE ( [Usuarios MA], fato_funil[event_order] = 8, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ) )
 		formatString: #,0
 		displayFolder: Comparações
 		lineageTag: 340b40a1-f03c-4d2c-a33b-e8e6c4370af2
 
-	measure 'Nova Compra Share CPF Validados AA' =
-			DIVIDE ( [Nova Compra CPF Validados AA], [Nova Compra CPF Validados AA] + [Recompra CPF Validados AA] )
+	measure 'Nova Compra Share CPF Validados AA' = DIVIDE ( [Nova Compra CPF Validados AA], [Nova Compra CPF Validados AA] + [Recompra CPF Validados AA] )
 		formatString: 0.0%
 		displayFolder: Comparações
 		lineageTag: 7ab7206c-1add-4cda-8a54-3bf26d17ab7e
 
-	measure 'Nova Compra Conversao Digital AA' =
-			DIVIDE ( [Nova Compra Compras AA], [Nova Compra Leads AA] )
+	measure 'Nova Compra Conversao Digital AA' = DIVIDE ( [Nova Compra Compras AA], [Nova Compra Leads AA] )
 		formatString: 0.0%
 		displayFolder: Comparações
 		lineageTag: 5568020a-da7a-45f2-b5ab-0c1b440bf461
 
-	measure 'Nova Compra Share CPF Validados MA' =
-			DIVIDE ( [Nova Compra CPF Validados MA], [Nova Compra CPF Validados MA] + [Recompra CPF Validados MA] )
+	measure 'Nova Compra Share CPF Validados MA' = DIVIDE ( [Nova Compra CPF Validados MA], [Nova Compra CPF Validados MA] + [Recompra CPF Validados MA] )
 		formatString: 0.0%
 		displayFolder: Comparações
 		lineageTag: 67d70c3e-ae2f-46b5-b009-00b660a3e995
 
-	measure 'Nova Compra Conversao Digital MA' =
-			DIVIDE ( [Nova Compra Compras MA], [Nova Compra Leads MA] )
+	measure 'Nova Compra Conversao Digital MA' = DIVIDE ( [Nova Compra Compras MA], [Nova Compra Leads MA] )
 		formatString: 0.0%
 		displayFolder: Comparações
 		lineageTag: 30487bb3-9afa-4c3c-8535-b2ce95805a3e
 
-	measure 'Var Nova Compra Leads YoY' =
-			DIVIDE ( [Nova Compra Leads] - [Nova Compra Leads AA], [Nova Compra Leads AA] )
+	measure 'Var Nova Compra Leads YoY' = DIVIDE ( [Nova Compra Leads] - [Nova Compra Leads AA], [Nova Compra Leads AA] )
 		formatString: 0.0%
 		displayFolder: Comparações
 		lineageTag: a6930a85-47f8-40a0-b661-c0f27f8be5ff
 
-	measure 'Var Nova Compra Share CPF Validados YoY pp' =
-			IF ( ISBLANK ( [Nova Compra Share CPF Validados AA] ), BLANK (), ( [Nova Compra Share CPF Validados] - [Nova Compra Share CPF Validados AA] ) * 100 )
+	measure 'Var Nova Compra Share CPF Validados YoY pp' = IF ( ISBLANK ( [Nova Compra Share CPF Validados AA] ), BLANK (), ( [Nova Compra Share CPF Validados] - [Nova Compra Share CPF Validados AA] ) * 100 )
 		formatString: 0.0 "pp"
 		displayFolder: Comparações
 		lineageTag: dea149b5-0173-4edb-945e-c6c3f6c27fcb
 
-	measure 'Var Nova Compra Conversao Digital YoY pp' =
-			IF ( ISBLANK ( [Nova Compra Conversao Digital AA] ), BLANK (), ( [Nova Compra Conversao Digital] - [Nova Compra Conversao Digital AA] ) * 100 )
+	measure 'Var Nova Compra Conversao Digital YoY pp' = IF ( ISBLANK ( [Nova Compra Conversao Digital AA] ), BLANK (), ( [Nova Compra Conversao Digital] - [Nova Compra Conversao Digital AA] ) * 100 )
 		formatString: 0.0 "pp"
 		displayFolder: Comparações
 		lineageTag: 0684cead-9c41-4bc6-a637-5cf95cc7bdf9
 
-	measure 'Var Nova Compra Leads MoM' =
-			DIVIDE ( [Nova Compra Leads] - [Nova Compra Leads MA], [Nova Compra Leads MA] )
+	measure 'Var Nova Compra Leads MoM' = DIVIDE ( [Nova Compra Leads] - [Nova Compra Leads MA], [Nova Compra Leads MA] )
 		formatString: 0.0%
 		displayFolder: Comparações
 		lineageTag: 8c868cc5-7a36-492d-8298-2ffa25c06f77
 
-	measure 'Var Nova Compra Share CPF Validados MoM pp' =
-			IF ( ISBLANK ( [Nova Compra Share CPF Validados MA] ), BLANK (), ( [Nova Compra Share CPF Validados] - [Nova Compra Share CPF Validados MA] ) * 100 )
+	measure 'Var Nova Compra Share CPF Validados MoM pp' = IF ( ISBLANK ( [Nova Compra Share CPF Validados MA] ), BLANK (), ( [Nova Compra Share CPF Validados] - [Nova Compra Share CPF Validados MA] ) * 100 )
 		formatString: 0.0 "pp"
 		displayFolder: Comparações
 		lineageTag: 6331a253-788d-41c8-ac2a-70a8ded9e181
 
-	measure 'Var Nova Compra Conversao Digital MoM pp' =
-			IF ( ISBLANK ( [Nova Compra Conversao Digital MA] ), BLANK (), ( [Nova Compra Conversao Digital] - [Nova Compra Conversao Digital MA] ) * 100 )
+	measure 'Var Nova Compra Conversao Digital MoM pp' = IF ( ISBLANK ( [Nova Compra Conversao Digital MA] ), BLANK (), ( [Nova Compra Conversao Digital] - [Nova Compra Conversao Digital MA] ) * 100 )
 		formatString: 0.0 "pp"
 		displayFolder: Comparações
 		lineageTag: 6ed10ad9-75a9-4385-98d2-ac83ba71b493
@@ -1389,8 +1371,7 @@ table _Medidas
 		displayFolder: Rótulos\KPIs
 		lineageTag: 7390d799-bc48-4215-977a-8e93f8dbf567
 
-	measure 'Cor Nova Compra Share CPF Validados YoY' =
-			"#898781"   -- participação: sem leitura de bom/ruim (cinza)
+	measure 'Cor Nova Compra Share CPF Validados YoY' = "#898781"   -- participação: sem leitura de bom/ruim (cinza)
 		displayFolder: Rótulos\KPIs
 		lineageTag: cc559a0d-175f-430d-8e0f-561cec7af076
 
@@ -1409,8 +1390,7 @@ table _Medidas
 		displayFolder: Rótulos\KPIs
 		lineageTag: 489c8e63-214f-42c0-a7c0-699fd909033e
 
-	measure 'Cor Nova Compra Share CPF Validados MoM' =
-			"#898781"   -- participação: sem leitura de bom/ruim (cinza)
+	measure 'Cor Nova Compra Share CPF Validados MoM' = "#898781"   -- participação: sem leitura de bom/ruim (cinza)
 		displayFolder: Rótulos\KPIs
 		lineageTag: 6c1d1cda-e984-4424-a957-3c4372c9eb3f
 
@@ -1522,62 +1502,52 @@ table _Medidas
 		displayFolder: Rótulos\KPIs
 		lineageTag: 628aef88-db52-47d9-9d8f-bf1c403fe4c8
 
-	measure 'Recompra Share CPF Validados AA' =
-			DIVIDE ( [Recompra CPF Validados AA], [Nova Compra CPF Validados AA] + [Recompra CPF Validados AA] )
+	measure 'Recompra Share CPF Validados AA' = DIVIDE ( [Recompra CPF Validados AA], [Nova Compra CPF Validados AA] + [Recompra CPF Validados AA] )
 		formatString: 0.0%
 		displayFolder: Comparações
 		lineageTag: d8a8f3e1-a6db-4260-afa5-6659679a0338
 
-	measure 'Recompra Conversao Digital AA' =
-			DIVIDE ( [Recompra Compras AA], [Recompra Leads AA] )
+	measure 'Recompra Conversao Digital AA' = DIVIDE ( [Recompra Compras AA], [Recompra Leads AA] )
 		formatString: 0.0%
 		displayFolder: Comparações
 		lineageTag: f205570a-f5f6-46b5-b160-fda34574fa9a
 
-	measure 'Recompra Share CPF Validados MA' =
-			DIVIDE ( [Recompra CPF Validados MA], [Nova Compra CPF Validados MA] + [Recompra CPF Validados MA] )
+	measure 'Recompra Share CPF Validados MA' = DIVIDE ( [Recompra CPF Validados MA], [Nova Compra CPF Validados MA] + [Recompra CPF Validados MA] )
 		formatString: 0.0%
 		displayFolder: Comparações
 		lineageTag: 53f52368-674d-44e3-b9ff-05f9271bee38
 
-	measure 'Recompra Conversao Digital MA' =
-			DIVIDE ( [Recompra Compras MA], [Recompra Leads MA] )
+	measure 'Recompra Conversao Digital MA' = DIVIDE ( [Recompra Compras MA], [Recompra Leads MA] )
 		formatString: 0.0%
 		displayFolder: Comparações
 		lineageTag: 8f5f85f8-f1ce-4c9d-8478-727a79224066
 
-	measure 'Var Recompra Leads YoY' =
-			DIVIDE ( [Recompra Leads] - [Recompra Leads AA], [Recompra Leads AA] )
+	measure 'Var Recompra Leads YoY' = DIVIDE ( [Recompra Leads] - [Recompra Leads AA], [Recompra Leads AA] )
 		formatString: 0.0%
 		displayFolder: Comparações
 		lineageTag: 36fa0bf6-af63-4786-b28a-7ee2a0151fb7
 
-	measure 'Var Recompra Share CPF Validados YoY pp' =
-			IF ( ISBLANK ( [Recompra Share CPF Validados AA] ), BLANK (), ( [Recompra Share CPF Validados] - [Recompra Share CPF Validados AA] ) * 100 )
+	measure 'Var Recompra Share CPF Validados YoY pp' = IF ( ISBLANK ( [Recompra Share CPF Validados AA] ), BLANK (), ( [Recompra Share CPF Validados] - [Recompra Share CPF Validados AA] ) * 100 )
 		formatString: 0.0 "pp"
 		displayFolder: Comparações
 		lineageTag: 9af923df-c190-4907-b0ff-e60a82376b6a
 
-	measure 'Var Recompra Conversao Digital YoY pp' =
-			IF ( ISBLANK ( [Recompra Conversao Digital AA] ), BLANK (), ( [Recompra Conversao Digital] - [Recompra Conversao Digital AA] ) * 100 )
+	measure 'Var Recompra Conversao Digital YoY pp' = IF ( ISBLANK ( [Recompra Conversao Digital AA] ), BLANK (), ( [Recompra Conversao Digital] - [Recompra Conversao Digital AA] ) * 100 )
 		formatString: 0.0 "pp"
 		displayFolder: Comparações
 		lineageTag: 3f12106f-8422-4378-a9a0-cf98f029d5e8
 
-	measure 'Var Recompra Leads MoM' =
-			DIVIDE ( [Recompra Leads] - [Recompra Leads MA], [Recompra Leads MA] )
+	measure 'Var Recompra Leads MoM' = DIVIDE ( [Recompra Leads] - [Recompra Leads MA], [Recompra Leads MA] )
 		formatString: 0.0%
 		displayFolder: Comparações
 		lineageTag: 6175b8d2-ac04-4e30-8d51-7cd5aab862ad
 
-	measure 'Var Recompra Share CPF Validados MoM pp' =
-			IF ( ISBLANK ( [Recompra Share CPF Validados MA] ), BLANK (), ( [Recompra Share CPF Validados] - [Recompra Share CPF Validados MA] ) * 100 )
+	measure 'Var Recompra Share CPF Validados MoM pp' = IF ( ISBLANK ( [Recompra Share CPF Validados MA] ), BLANK (), ( [Recompra Share CPF Validados] - [Recompra Share CPF Validados MA] ) * 100 )
 		formatString: 0.0 "pp"
 		displayFolder: Comparações
 		lineageTag: 5a7a2121-bda4-45a5-8ab7-21ecaa0db810
 
-	measure 'Var Recompra Conversao Digital MoM pp' =
-			IF ( ISBLANK ( [Recompra Conversao Digital MA] ), BLANK (), ( [Recompra Conversao Digital] - [Recompra Conversao Digital MA] ) * 100 )
+	measure 'Var Recompra Conversao Digital MoM pp' = IF ( ISBLANK ( [Recompra Conversao Digital MA] ), BLANK (), ( [Recompra Conversao Digital] - [Recompra Conversao Digital MA] ) * 100 )
 		formatString: 0.0 "pp"
 		displayFolder: Comparações
 		lineageTag: 103c2d36-bea7-4143-9983-58005fac6d2d
@@ -1597,8 +1567,7 @@ table _Medidas
 		displayFolder: Rótulos\KPIs
 		lineageTag: 5b7d0ff0-e0c9-40cd-9eb5-861221fe9bc4
 
-	measure 'Cor Recompra Share CPF Validados YoY' =
-			"#898781"   -- participação: sem leitura de bom/ruim (cinza)
+	measure 'Cor Recompra Share CPF Validados YoY' = "#898781"   -- participação: sem leitura de bom/ruim (cinza)
 		displayFolder: Rótulos\KPIs
 		lineageTag: 10e3629b-74a2-499a-a483-49263fe17bb3
 
@@ -1617,8 +1586,7 @@ table _Medidas
 		displayFolder: Rótulos\KPIs
 		lineageTag: 9baecc64-9e28-4f51-a88b-963c3a2be2a5
 
-	measure 'Cor Recompra Share CPF Validados MoM' =
-			"#898781"   -- participação: sem leitura de bom/ruim (cinza)
+	measure 'Cor Recompra Share CPF Validados MoM' = "#898781"   -- participação: sem leitura de bom/ruim (cinza)
 		displayFolder: Rótulos\KPIs
 		lineageTag: 486eb564-572b-40c6-8606-0482f188fb27
 
@@ -1962,68 +1930,57 @@ table _Medidas
 		displayFolder: Tendência\Base
 		lineageTag: 1d7d5457-d64e-4389-8950-314f6b71285a
 
-	measure 'Tend Taxa Geral' =
-			DIVIDE ( [Tend U08], [Tend U01] )
+	measure 'Tend Taxa Geral' = DIVIDE ( [Tend U08], [Tend U01] )
 		formatString: 0.00%
 		displayFolder: Tendência
 		lineageTag: 81e6ae5c-61ad-4164-8142-49065f767069
 
-	measure 'Tend Taxa Geral AA' =
-			DIVIDE ( [Tend U08 AA], [Tend U01 AA] )
+	measure 'Tend Taxa Geral AA' = DIVIDE ( [Tend U08 AA], [Tend U01 AA] )
 		formatString: 0.00%
 		displayFolder: Tendência
 		lineageTag: 574e41c7-4570-4bdc-a92e-39868407eb2a
 
-	measure 'Tend Taxa Academia Carrinho' =
-			DIVIDE ( [Tend U02], [Tend U01] )
+	measure 'Tend Taxa Academia Carrinho' = DIVIDE ( [Tend U02], [Tend U01] )
 		formatString: 0.00%
 		displayFolder: Tendência
 		lineageTag: 23f43b3e-b16e-45f8-ac83-2478f5a079fb
 
-	measure 'Tend Taxa Academia Carrinho AA' =
-			DIVIDE ( [Tend U02 AA], [Tend U01 AA] )
+	measure 'Tend Taxa Academia Carrinho AA' = DIVIDE ( [Tend U02 AA], [Tend U01 AA] )
 		formatString: 0.00%
 		displayFolder: Tendência
 		lineageTag: 1d882448-bba0-44a2-bb8f-780cf29fedfa
 
-	measure 'Tend Taxa Carrinho Checkout' =
-			DIVIDE ( [Tend U03], [Tend U02] )
+	measure 'Tend Taxa Carrinho Checkout' = DIVIDE ( [Tend U03], [Tend U02] )
 		formatString: 0.00%
 		displayFolder: Tendência
 		lineageTag: e8b5690e-e37f-4835-9d33-065aa47f12fc
 
-	measure 'Tend Taxa Carrinho Checkout AA' =
-			DIVIDE ( [Tend U03 AA], [Tend U02 AA] )
+	measure 'Tend Taxa Carrinho Checkout AA' = DIVIDE ( [Tend U03 AA], [Tend U02 AA] )
 		formatString: 0.00%
 		displayFolder: Tendência
 		lineageTag: 89f15976-e248-41f8-8e34-5ec1364425d0
 
-	measure 'Tend Taxa Checkout Dados' =
-			DIVIDE ( [Tend U06], [Tend U03] )
+	measure 'Tend Taxa Checkout Dados' = DIVIDE ( [Tend U06], [Tend U03] )
 		formatString: 0.00%
 		displayFolder: Tendência
 		lineageTag: 7df577dc-0f8b-46d5-9f6c-879ce65015ee
 
-	measure 'Tend Taxa Checkout Dados AA' =
-			DIVIDE ( [Tend U06 AA], [Tend U03 AA] )
+	measure 'Tend Taxa Checkout Dados AA' = DIVIDE ( [Tend U06 AA], [Tend U03 AA] )
 		formatString: 0.00%
 		displayFolder: Tendência
 		lineageTag: 69470f07-88d2-4221-b912-aad2272db1eb
 
-	measure 'Tend Taxa Dados Compra' =
-			DIVIDE ( [Tend U08], [Tend U06] )
+	measure 'Tend Taxa Dados Compra' = DIVIDE ( [Tend U08], [Tend U06] )
 		formatString: 0.00%
 		displayFolder: Tendência
 		lineageTag: 5aa891c8-b1f8-4485-a4ec-b8f69f01a404
 
-	measure 'Tend Taxa Dados Compra AA' =
-			DIVIDE ( [Tend U08 AA], [Tend U06 AA] )
+	measure 'Tend Taxa Dados Compra AA' = DIVIDE ( [Tend U08 AA], [Tend U06 AA] )
 		formatString: 0.00%
 		displayFolder: Tendência
 		lineageTag: 1fbbff9c-bbb1-4a5f-aa09-1399237b1596
 
-	measure 'Taxa Academia Carrinho' =
-			DIVIDE ( [Usr 02 Add To Cart], [Usr 01 View Item] )
+	measure 'Taxa Academia Carrinho' = DIVIDE ( [Usr 02 Add To Cart], [Usr 01 View Item] )
 		formatString: 0.0%
 		displayFolder: Taxas
 		lineageTag: 00f11552-99a6-4c9d-b493-c39f15e67839
@@ -2038,8 +1995,7 @@ table _Medidas
 		displayFolder: Comparações
 		lineageTag: 9d369167-014f-49c3-beb6-4c92f560c98f
 
-	measure 'Var Taxa Academia Carrinho YoY pp' =
-			IF ( ISBLANK ( [Taxa Academia Carrinho AA] ), BLANK (), ( [Taxa Academia Carrinho] - [Taxa Academia Carrinho AA] ) * 100 )
+	measure 'Var Taxa Academia Carrinho YoY pp' = IF ( ISBLANK ( [Taxa Academia Carrinho AA] ), BLANK (), ( [Taxa Academia Carrinho] - [Taxa Academia Carrinho AA] ) * 100 )
 		formatString: 0.0 "pp"
 		displayFolder: Comparações
 		lineageTag: ef350e31-ba77-41aa-8025-a93e74f80823
@@ -2059,8 +2015,7 @@ table _Medidas
 		displayFolder: Rótulos\KPIs
 		lineageTag: 8e159e4a-addd-4225-80b0-c9a5d7cf97a3
 
-	measure 'Taxa Carrinho Checkout' =
-			DIVIDE ( [Usr 03 Begin Checkout], [Usr 02 Add To Cart] )
+	measure 'Taxa Carrinho Checkout' = DIVIDE ( [Usr 03 Begin Checkout], [Usr 02 Add To Cart] )
 		formatString: 0.0%
 		displayFolder: Taxas
 		lineageTag: 7e375caa-4b61-4bfb-99e8-b52913cd8dd5
@@ -2075,8 +2030,7 @@ table _Medidas
 		displayFolder: Comparações
 		lineageTag: 50f6567f-5d14-4d61-acf2-66e61e2af3fa
 
-	measure 'Var Taxa Carrinho Checkout YoY pp' =
-			IF ( ISBLANK ( [Taxa Carrinho Checkout AA] ), BLANK (), ( [Taxa Carrinho Checkout] - [Taxa Carrinho Checkout AA] ) * 100 )
+	measure 'Var Taxa Carrinho Checkout YoY pp' = IF ( ISBLANK ( [Taxa Carrinho Checkout AA] ), BLANK (), ( [Taxa Carrinho Checkout] - [Taxa Carrinho Checkout AA] ) * 100 )
 		formatString: 0.0 "pp"
 		displayFolder: Comparações
 		lineageTag: 151e5e22-20c3-4a9e-853a-0adcc149320a
@@ -2096,8 +2050,7 @@ table _Medidas
 		displayFolder: Rótulos\KPIs
 		lineageTag: 7bf8c9c5-83ed-4725-be86-4bc16baaffb5
 
-	measure 'Taxa Checkout Dados' =
-			DIVIDE ( [Usr 06 Add Person Info 2], [Usr 03 Begin Checkout] )
+	measure 'Taxa Checkout Dados' = DIVIDE ( [Usr 06 Add Person Info 2], [Usr 03 Begin Checkout] )
 		formatString: 0.0%
 		displayFolder: Taxas
 		lineageTag: 61e55c88-c5ed-4cb1-a377-c3b0741adc86
@@ -2112,8 +2065,7 @@ table _Medidas
 		displayFolder: Comparações
 		lineageTag: 66e33280-2ffc-46cc-87df-1d5f172a8bd5
 
-	measure 'Var Taxa Checkout Dados YoY pp' =
-			IF ( ISBLANK ( [Taxa Checkout Dados AA] ), BLANK (), ( [Taxa Checkout Dados] - [Taxa Checkout Dados AA] ) * 100 )
+	measure 'Var Taxa Checkout Dados YoY pp' = IF ( ISBLANK ( [Taxa Checkout Dados AA] ), BLANK (), ( [Taxa Checkout Dados] - [Taxa Checkout Dados AA] ) * 100 )
 		formatString: 0.0 "pp"
 		displayFolder: Comparações
 		lineageTag: 6e7271e4-e90a-4934-a206-91be1c94786e
@@ -2133,8 +2085,7 @@ table _Medidas
 		displayFolder: Rótulos\KPIs
 		lineageTag: 5c4ce7ae-f08d-4e59-85ad-25d56e1fb642
 
-	measure 'Taxa Dados Compra' =
-			DIVIDE ( [Usr 08 Purchase], [Usr 06 Add Person Info 2] )
+	measure 'Taxa Dados Compra' = DIVIDE ( [Usr 08 Purchase], [Usr 06 Add Person Info 2] )
 		formatString: 0.0%
 		displayFolder: Taxas
 		lineageTag: 5cdbd492-cc76-4fd1-9805-d16e8fa2403b
@@ -2148,8 +2099,7 @@ table _Medidas
 		displayFolder: Comparações
 		lineageTag: b693f197-a547-4cd8-86dd-3e6af8eb1621
 
-	measure 'Var Taxa Dados Compra YoY pp' =
-			IF ( ISBLANK ( [Taxa Dados Compra AA] ), BLANK (), ( [Taxa Dados Compra] - [Taxa Dados Compra AA] ) * 100 )
+	measure 'Var Taxa Dados Compra YoY pp' = IF ( ISBLANK ( [Taxa Dados Compra AA] ), BLANK (), ( [Taxa Dados Compra] - [Taxa Dados Compra AA] ) * 100 )
 		formatString: 0.0 "pp"
 		displayFolder: Comparações
 		lineageTag: d480fe73-aaa1-4b08-a21b-a2e97ea7a312
