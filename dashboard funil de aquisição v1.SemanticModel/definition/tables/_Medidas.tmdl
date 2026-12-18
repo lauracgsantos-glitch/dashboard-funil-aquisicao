@@ -595,8 +595,7 @@ table _Medidas
 		displayFolder: Rótulos\KPIs
 		lineageTag: b5e3679a-f598-4234-a12f-bde9b86212f6
 
-	measure 'Cor Share Novos YoY' =
-			"#898781"   -- participação: sem leitura de bom/ruim (cinza)
+	measure 'Cor Share Novos YoY' = "#898781"   -- participação: sem leitura de bom/ruim (cinza)
 		displayFolder: Rótulos\KPIs
 		lineageTag: 9b099ba1-629e-4cc7-b427-4dfa76402eee
 
@@ -615,8 +614,7 @@ table _Medidas
 		displayFolder: Rótulos\KPIs
 		lineageTag: de61f102-2afd-461a-b8e6-9a585b5d89dd
 
-	measure 'Cor Share Novos MoM' =
-			"#898781"   -- participação: sem leitura de bom/ruim (cinza)
+	measure 'Cor Share Novos MoM' = "#898781"   -- participação: sem leitura de bom/ruim (cinza)
 		displayFolder: Rótulos\KPIs
 		lineageTag: fa9ecb0f-710d-417e-9a9b-709e3d5f14e2
 
