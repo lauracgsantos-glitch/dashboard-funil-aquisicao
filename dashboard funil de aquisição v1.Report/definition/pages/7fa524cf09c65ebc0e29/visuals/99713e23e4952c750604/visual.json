@@ -1,0 +1,72 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "99713e23e4952c750604",
+  "position": {
+    "x": 1514.2857142857144,
+    "y": 22.857142857142858,
+    "z": 8,
+    "height": 64.285714285714292,
+    "width": 212.85714285714286,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fato_funil"
+                    }
+                  },
+                  "Property": "journey_negocio"
+                }
+              },
+              "queryRef": "fato_funil.journey_negocio",
+              "nativeQueryRef": "journey_negocio",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "d859d4dfb1565129b4ab",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fato_funil"
+              }
+            },
+            "Property": "journey_negocio"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

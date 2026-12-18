@@ -9,13 +9,6 @@
     "background": [
       {
         "properties": {
-          "color": {
-            "expr": {
-              "Literal": {
-                "Value": "'#F9F9F7'"
-              }
-            }
-          },
           "transparency": {
             "expr": {
               "Literal": {
@@ -29,13 +22,6 @@
     "outspace": [
       {
         "properties": {
-          "color": {
-            "expr": {
-              "Literal": {
-                "Value": "'#F9F9F7'"
-              }
-            }
-          },
           "transparency": {
             "expr": {
               "Literal": {

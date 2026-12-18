@@ -1,0 +1,72 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "7817fc879014320742d6",
+  "position": {
+    "x": 387.14285714285717,
+    "y": 21.428571428571431,
+    "z": 3,
+    "height": 64.285714285714292,
+    "width": 212.85714285714286,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fato_funil"
+                    }
+                  },
+                  "Property": "location_state"
+                }
+              },
+              "queryRef": "fato_funil.location_state",
+              "nativeQueryRef": "location_state",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "ab46213ad33632c8b6e6",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fato_funil"
+              }
+            },
+            "Property": "location_state"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}
