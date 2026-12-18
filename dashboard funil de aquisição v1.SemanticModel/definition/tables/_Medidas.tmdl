@@ -631,74 +631,62 @@ table _Medidas
 		displayFolder: Rótulos
 		lineageTag: 70b701a1-85be-4c2b-8d05-0c470978e7ff
 
-	measure 'Compras Sem Jornada AA' =
-			CALCULATE ( [Usuarios AA], fato_funil[event_order] = 8, fato_funil[journey_negocio] = "Não identificado" )
+	measure 'Compras Sem Jornada AA' = CALCULATE ( [Usuarios AA], fato_funil[event_order] = 8, fato_funil[journey_negocio] = "Não identificado" )
 		formatString: #,0
 		displayFolder: Comparações
 		lineageTag: 4fd3ce5f-158b-488d-a4df-d8816948fb59
 
-	measure 'Share Recompra AA' =
-			DIVIDE ( [Compras Recompra AA], [Compras Novos AA] + [Compras Recompra AA] )
+	measure 'Share Recompra AA' = DIVIDE ( [Compras Recompra AA], [Compras Novos AA] + [Compras Recompra AA] )
 		formatString: 0.0%
 		displayFolder: Comparações
 		lineageTag: f79a4431-15d6-4c6d-bb3f-c77a4401985d
 
-	measure 'Compras Sem Jornada MA' =
-			CALCULATE ( [Usuarios MA], fato_funil[event_order] = 8, fato_funil[journey_negocio] = "Não identificado" )
+	measure 'Compras Sem Jornada MA' = CALCULATE ( [Usuarios MA], fato_funil[event_order] = 8, fato_funil[journey_negocio] = "Não identificado" )
 		formatString: #,0
 		displayFolder: Comparações
 		lineageTag: d5faaef3-b467-4deb-b846-3c670d1a9907
 
-	measure 'Share Recompra MA' =
-			DIVIDE ( [Compras Recompra MA], [Compras Novos MA] + [Compras Recompra MA] )
+	measure 'Share Recompra MA' = DIVIDE ( [Compras Recompra MA], [Compras Novos MA] + [Compras Recompra MA] )
 		formatString: 0.0%
 		displayFolder: Comparações
 		lineageTag: 20b379e4-a5d2-40ab-ae31-06a14e213ea1
 
-	measure 'Var Compras Novos YoY' =
-			DIVIDE ( [Compras Novos] - [Compras Novos AA], [Compras Novos AA] )
+	measure 'Var Compras Novos YoY' = DIVIDE ( [Compras Novos] - [Compras Novos AA], [Compras Novos AA] )
 		formatString: 0.0%
 		displayFolder: Comparações
 		lineageTag: c7c88bf0-70d4-407c-bb8a-c8c3312eb34f
 
-	measure 'Var Compras Novos MoM' =
-			DIVIDE ( [Compras Novos] - [Compras Novos MA], [Compras Novos MA] )
+	measure 'Var Compras Novos MoM' = DIVIDE ( [Compras Novos] - [Compras Novos MA], [Compras Novos MA] )
 		formatString: 0.0%
 		displayFolder: Comparações
 		lineageTag: f6ff93a8-7307-4383-9e66-afa9ff942aab
 
-	measure 'Var Compras Recompra YoY' =
-			DIVIDE ( [Compras Recompra] - [Compras Recompra AA], [Compras Recompra AA] )
+	measure 'Var Compras Recompra YoY' = DIVIDE ( [Compras Recompra] - [Compras Recompra AA], [Compras Recompra AA] )
 		formatString: 0.0%
 		displayFolder: Comparações
 		lineageTag: 2e73ad07-01f2-4558-ab74-303edd1311bf
 
-	measure 'Var Compras Recompra MoM' =
-			DIVIDE ( [Compras Recompra] - [Compras Recompra MA], [Compras Recompra MA] )
+	measure 'Var Compras Recompra MoM' = DIVIDE ( [Compras Recompra] - [Compras Recompra MA], [Compras Recompra MA] )
 		formatString: 0.0%
 		displayFolder: Comparações
 		lineageTag: 9de3d668-5ca0-4c85-a6e9-8e3db2706d7d
 
-	measure 'Var Compras Sem Jornada YoY' =
-			DIVIDE ( [Compras Sem Jornada] - [Compras Sem Jornada AA], [Compras Sem Jornada AA] )
+	measure 'Var Compras Sem Jornada YoY' = DIVIDE ( [Compras Sem Jornada] - [Compras Sem Jornada AA], [Compras Sem Jornada AA] )
 		formatString: 0.0%
 		displayFolder: Comparações
 		lineageTag: 3efb35b1-e414-4807-831b-e60d49907f57
 
-	measure 'Var Compras Sem Jornada MoM' =
-			DIVIDE ( [Compras Sem Jornada] - [Compras Sem Jornada MA], [Compras Sem Jornada MA] )
+	measure 'Var Compras Sem Jornada MoM' = DIVIDE ( [Compras Sem Jornada] - [Compras Sem Jornada MA], [Compras Sem Jornada MA] )
 		formatString: 0.0%
 		displayFolder: Comparações
 		lineageTag: 701771f0-c828-463d-af43-d56e789ed880
 
-	measure 'Var Share Recompra YoY pp' =
-			IF ( ISBLANK ( [Share Recompra AA] ), BLANK (), ( [Share Recompra] - [Share Recompra AA] ) * 100 )
+	measure 'Var Share Recompra YoY pp' = IF ( ISBLANK ( [Share Recompra AA] ), BLANK (), ( [Share Recompra] - [Share Recompra AA] ) * 100 )
 		formatString: 0.0 "pp"
 		displayFolder: Comparações
 		lineageTag: 6e6b022f-cd6e-4fbd-86fb-10faa4e5ba70
 
-	measure 'Var Share Recompra MoM pp' =
-			IF ( ISBLANK ( [Share Recompra MA] ), BLANK (), ( [Share Recompra] - [Share Recompra MA] ) * 100 )
+	measure 'Var Share Recompra MoM pp' = IF ( ISBLANK ( [Share Recompra MA] ), BLANK (), ( [Share Recompra] - [Share Recompra MA] ) * 100 )
 		formatString: 0.0 "pp"
 		displayFolder: Comparações
 		lineageTag: a3e2ce7c-453a-496d-8f14-1456b1c2778b
@@ -826,8 +814,7 @@ table _Medidas
 		displayFolder: Rótulos\KPIs
 		lineageTag: b8175380-a2b3-4de7-b48e-3c9052965f0e
 
-	measure 'Cor Compras Sem Jornada YoY' =
-			"#898781"   -- sem leitura de bom/ruim (cinza)
+	measure 'Cor Compras Sem Jornada YoY' = "#898781"   -- sem leitura de bom/ruim (cinza)
 		displayFolder: Rótulos\KPIs
 		lineageTag: 895cd2da-fbe1-42e8-87cd-982dab88371b
 
@@ -846,8 +833,7 @@ table _Medidas
 		displayFolder: Rótulos\KPIs
 		lineageTag: 0db26cb0-8b12-4234-a313-ed2546191576
 
-	measure 'Cor Compras Sem Jornada MoM' =
-			"#898781"   -- sem leitura de bom/ruim (cinza)
+	measure 'Cor Compras Sem Jornada MoM' = "#898781"   -- sem leitura de bom/ruim (cinza)
 		displayFolder: Rótulos\KPIs
 		lineageTag: ae0d3390-1207-440f-b9f6-ec7a35cb4a6b
 
@@ -866,8 +852,7 @@ table _Medidas
 		displayFolder: Rótulos\KPIs
 		lineageTag: 10feacbf-63f8-40c7-9e3b-462281b7176b
 
-	measure 'Cor Share Recompra YoY' =
-			"#898781"   -- sem leitura de bom/ruim (cinza)
+	measure 'Cor Share Recompra YoY' = "#898781"   -- sem leitura de bom/ruim (cinza)
 		displayFolder: Rótulos\KPIs
 		lineageTag: 90080337-e2d0-4811-aaab-16e7cad2520b
 
@@ -886,8 +871,7 @@ table _Medidas
 		displayFolder: Rótulos\KPIs
 		lineageTag: bdc675f9-3bbc-46f5-b099-df04d3042fe1
 
-	measure 'Cor Share Recompra MoM' =
-			"#898781"   -- sem leitura de bom/ruim (cinza)
+	measure 'Cor Share Recompra MoM' = "#898781"   -- sem leitura de bom/ruim (cinza)
 		displayFolder: Rótulos\KPIs
 		lineageTag: 51a4a9b1-d805-4997-847f-81301d1edb75
 
@@ -915,56 +899,47 @@ table _Medidas
 		displayFolder: Funil\Jornadas
 		lineageTag: 59397526-ebc5-4173-8086-e01923da6ffc
 
-	measure 'Nova Compra Usuarios' =
-			CALCULATE ( [Usuarios Jornada Etapa], KEEPFILTERS ( fato_funil[journey_negocio] = "Nova compra" ) )
+	measure 'Nova Compra Usuarios' = CALCULATE ( [Usuarios Jornada Etapa], KEEPFILTERS ( fato_funil[journey_negocio] = "Nova compra" ) )
 		formatString: #,0
 		displayFolder: Funil\Jornadas
 		lineageTag: 68ff386c-36bb-42d2-989a-fccb830c4ab2
 
-	measure 'Nova Compra Conversao Etapa' =
-			DIVIDE ( [Nova Compra Usuarios], CALCULATE ( [Usuarios Jornada Etapa Anterior], KEEPFILTERS ( fato_funil[journey_negocio] = "Nova compra" ) ) )
+	measure 'Nova Compra Conversao Etapa' = DIVIDE ( [Nova Compra Usuarios], CALCULATE ( [Usuarios Jornada Etapa Anterior], KEEPFILTERS ( fato_funil[journey_negocio] = "Nova compra" ) ) )
 		formatString: 0.0%
 		displayFolder: Funil\Jornadas
 		lineageTag: e1d6ac47-881f-4673-919d-6f8880f920c9
 
-	measure 'Nova Compra Abandono Etapa' =
-			VAR _c = [Nova Compra Conversao Etapa] RETURN IF ( ISBLANK ( _c ), BLANK (), 1 - _c )
+	measure 'Nova Compra Abandono Etapa' = VAR _c = [Nova Compra Conversao Etapa] RETURN IF ( ISBLANK ( _c ), BLANK (), 1 - _c )
 		formatString: 0.0%
 		displayFolder: Funil\Jornadas
 		lineageTag: 32612a76-c9c9-4c44-84d3-678b16d84628
 
-	measure 'Nova Compra CPF Validados' =
-			CALCULATE ( [Usr 05 Validado], KEEPFILTERS ( fato_funil[journey_negocio] = "Nova compra" ) )
+	measure 'Nova Compra CPF Validados' = CALCULATE ( [Usr 05 Validado], KEEPFILTERS ( fato_funil[journey_negocio] = "Nova compra" ) )
 		formatString: #,0
 		displayFolder: Funil\Jornadas
 		lineageTag: 6e4e8aa7-0024-49b7-88ca-9f957155323c
 
-	measure 'Nova Compra Leads' =
-			CALCULATE ( [Usr 06 Validado], KEEPFILTERS ( fato_funil[journey_negocio] = "Nova compra" ) )
+	measure 'Nova Compra Leads' = CALCULATE ( [Usr 06 Validado], KEEPFILTERS ( fato_funil[journey_negocio] = "Nova compra" ) )
 		formatString: #,0
 		displayFolder: Funil\Jornadas
 		lineageTag: eb972282-02ef-45f4-a790-fefa3094679b
 
-	measure 'Nova Compra Compras' =
-			CALCULATE ( [Usr 08 Validado], KEEPFILTERS ( fato_funil[journey_negocio] = "Nova compra" ) )
+	measure 'Nova Compra Compras' = CALCULATE ( [Usr 08 Validado], KEEPFILTERS ( fato_funil[journey_negocio] = "Nova compra" ) )
 		formatString: #,0
 		displayFolder: Funil\Jornadas
 		lineageTag: 4d939ebb-77ea-4394-9555-11c4184a6676
 
-	measure 'Nova Compra Conversao Jornada' =
-			DIVIDE ( [Nova Compra Compras], [Nova Compra CPF Validados] )
+	measure 'Nova Compra Conversao Jornada' = DIVIDE ( [Nova Compra Compras], [Nova Compra CPF Validados] )
 		formatString: 0.0%
 		displayFolder: Funil\Jornadas
 		lineageTag: 06c0083d-5a67-40a1-b4c4-7528bd806776
 
-	measure 'Nova Compra Conversao Digital' =
-			DIVIDE ( [Nova Compra Compras], [Nova Compra Leads] )   -- compra ÷ leads (Dados pessoais)
+	measure 'Nova Compra Conversao Digital' = DIVIDE ( [Nova Compra Compras], [Nova Compra Leads] )   -- compra ÷ leads (Dados pessoais)
 		formatString: 0.0%
 		displayFolder: Funil\Jornadas
 		lineageTag: 0df51755-1ce9-42d9-8018-d3da4d0df3ba
 
-	measure 'Nova Compra Share CPF Validados' =
-			DIVIDE ( [Nova Compra CPF Validados], [Nova Compra CPF Validados] + [Recompra CPF Validados] )
+	measure 'Nova Compra Share CPF Validados' = DIVIDE ( [Nova Compra CPF Validados], [Nova Compra CPF Validados] + [Recompra CPF Validados] )
 		formatString: 0.0%
 		displayFolder: Funil\Jornadas
 		lineageTag: e6a1a0c6-971e-49b6-8eaf-4a0ae7cdb75b
@@ -995,8 +970,7 @@ table _Medidas
 		displayFolder: Comparações
 		lineageTag: 7e246897-de8c-4eca-862f-b9d36d5d5774
 
-	measure 'Var Nova Compra Conversao Jornada YoY pp' =
-			IF ( ISBLANK ( [Nova Compra Conversao Jornada AA] ), BLANK (), ( [Nova Compra Conversao Jornada] - [Nova Compra Conversao Jornada AA] ) * 100 )
+	measure 'Var Nova Compra Conversao Jornada YoY pp' = IF ( ISBLANK ( [Nova Compra Conversao Jornada AA] ), BLANK (), ( [Nova Compra Conversao Jornada] - [Nova Compra Conversao Jornada AA] ) * 100 )
 		formatString: 0.0 "pp"
 		displayFolder: Comparações
 		lineageTag: c776f4c8-3787-44a9-adc7-f8f4dfbfbdff
@@ -1028,8 +1002,7 @@ table _Medidas
 		displayFolder: Rótulos\KPIs
 		lineageTag: 97cd3e64-f9c2-440f-b0b9-b715f770bcf6
 
-	measure 'Var Nova Compra Conversao Jornada MoM pp' =
-			IF ( ISBLANK ( [Nova Compra Conversao Jornada MA] ), BLANK (), ( [Nova Compra Conversao Jornada] - [Nova Compra Conversao Jornada MA] ) * 100 )
+	measure 'Var Nova Compra Conversao Jornada MoM pp' = IF ( ISBLANK ( [Nova Compra Conversao Jornada MA] ), BLANK (), ( [Nova Compra Conversao Jornada] - [Nova Compra Conversao Jornada MA] ) * 100 )
 		formatString: 0.0 "pp"
 		displayFolder: Comparações
 		lineageTag: bcf47737-4822-438c-b0b9-fd576bfd061d
@@ -1061,56 +1034,47 @@ table _Medidas
 		displayFolder: Rótulos\KPIs
 		lineageTag: 1bee684c-31e3-469b-87c2-0b24b9450876
 
-	measure 'Recompra Usuarios' =
-			CALCULATE ( [Usuarios Jornada Etapa], KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ) )
+	measure 'Recompra Usuarios' = CALCULATE ( [Usuarios Jornada Etapa], KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ) )
 		formatString: #,0
 		displayFolder: Funil\Jornadas
 		lineageTag: e5e9a611-3834-4bb1-97f2-8b77090a5d11
 
-	measure 'Recompra Conversao Etapa' =
-			DIVIDE ( [Recompra Usuarios], CALCULATE ( [Usuarios Jornada Etapa Anterior], KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ) ) )
+	measure 'Recompra Conversao Etapa' = DIVIDE ( [Recompra Usuarios], CALCULATE ( [Usuarios Jornada Etapa Anterior], KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ) ) )
 		formatString: 0.0%
 		displayFolder: Funil\Jornadas
 		lineageTag: 93eef437-3b6b-49e4-9859-9baab0726e6a
 
-	measure 'Recompra Abandono Etapa' =
-			VAR _c = [Recompra Conversao Etapa] RETURN IF ( ISBLANK ( _c ), BLANK (), 1 - _c )
+	measure 'Recompra Abandono Etapa' = VAR _c = [Recompra Conversao Etapa] RETURN IF ( ISBLANK ( _c ), BLANK (), 1 - _c )
 		formatString: 0.0%
 		displayFolder: Funil\Jornadas
 		lineageTag: 08452bd4-2bb4-4010-be70-cc920fdc98fb
 
-	measure 'Recompra CPF Validados' =
-			CALCULATE ( [Usr 05 Validado], KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ) )
+	measure 'Recompra CPF Validados' = CALCULATE ( [Usr 05 Validado], KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ) )
 		formatString: #,0
 		displayFolder: Funil\Jornadas
 		lineageTag: 8f84097a-ecf7-48d7-ad1a-96334b8d49a4
 
-	measure 'Recompra Leads' =
-			CALCULATE ( [Usr 06 Validado], KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ) )
+	measure 'Recompra Leads' = CALCULATE ( [Usr 06 Validado], KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ) )
 		formatString: #,0
 		displayFolder: Funil\Jornadas
 		lineageTag: 3677db55-c573-4685-9c03-5f8dd04bc106
 
-	measure 'Recompra Compras' =
-			CALCULATE ( [Usr 08 Validado], KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ) )
+	measure 'Recompra Compras' = CALCULATE ( [Usr 08 Validado], KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ) )
 		formatString: #,0
 		displayFolder: Funil\Jornadas
 		lineageTag: 42530c7c-c238-408c-87dd-9f684969954c
 
-	measure 'Recompra Conversao Jornada' =
-			DIVIDE ( [Recompra Compras], [Recompra CPF Validados] )
+	measure 'Recompra Conversao Jornada' = DIVIDE ( [Recompra Compras], [Recompra CPF Validados] )
 		formatString: 0.0%
 		displayFolder: Funil\Jornadas
 		lineageTag: 1ae9c667-e6af-4838-a8d8-cf57acf23a84
 
-	measure 'Recompra Conversao Digital' =
-			DIVIDE ( [Recompra Compras], [Recompra Leads] )   -- compra ÷ leads (Dados pessoais)
+	measure 'Recompra Conversao Digital' = DIVIDE ( [Recompra Compras], [Recompra Leads] )   -- compra ÷ leads (Dados pessoais)
 		formatString: 0.0%
 		displayFolder: Funil\Jornadas
 		lineageTag: 20316622-7409-4e2a-bec4-6c0c705e3270
 
-	measure 'Recompra Share CPF Validados' =
-			DIVIDE ( [Recompra CPF Validados], [Nova Compra CPF Validados] + [Recompra CPF Validados] )
+	measure 'Recompra Share CPF Validados' = DIVIDE ( [Recompra CPF Validados], [Nova Compra CPF Validados] + [Recompra CPF Validados] )
 		formatString: 0.0%
 		displayFolder: Funil\Jornadas
 		lineageTag: 2bf69829-0ff6-4cfe-8a2d-eeb5476a0813
@@ -1141,8 +1105,7 @@ table _Medidas
 		displayFolder: Comparações
 		lineageTag: 872f14a8-6e88-4278-a2fe-bbad823d79c2
 
-	measure 'Var Recompra Conversao Jornada YoY pp' =
-			IF ( ISBLANK ( [Recompra Conversao Jornada AA] ), BLANK (), ( [Recompra Conversao Jornada] - [Recompra Conversao Jornada AA] ) * 100 )
+	measure 'Var Recompra Conversao Jornada YoY pp' = IF ( ISBLANK ( [Recompra Conversao Jornada AA] ), BLANK (), ( [Recompra Conversao Jornada] - [Recompra Conversao Jornada AA] ) * 100 )
 		formatString: 0.0 "pp"
 		displayFolder: Comparações
 		lineageTag: 1b721bd7-b7c6-4265-b6cf-36cc47998c57
@@ -1174,8 +1137,7 @@ table _Medidas
 		displayFolder: Rótulos\KPIs
 		lineageTag: 89a01195-983f-4327-86d3-e5349bc545f2
 
-	measure 'Var Recompra Conversao Jornada MoM pp' =
-			IF ( ISBLANK ( [Recompra Conversao Jornada MA] ), BLANK (), ( [Recompra Conversao Jornada] - [Recompra Conversao Jornada MA] ) * 100 )
+	measure 'Var Recompra Conversao Jornada MoM pp' = IF ( ISBLANK ( [Recompra Conversao Jornada MA] ), BLANK (), ( [Recompra Conversao Jornada] - [Recompra Conversao Jornada MA] ) * 100 )
 		formatString: 0.0 "pp"
 		displayFolder: Comparações
 		lineageTag: 5c1a86d1-2216-45d2-81f2-3772d877f8ff
