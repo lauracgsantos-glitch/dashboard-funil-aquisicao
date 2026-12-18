@@ -1,6 +1,162 @@
 table _Medidas
 	lineageTag: 4e628aa8-aa1d-4e5d-82e9-8fd214250771
 
+	measure 'Granularidade Calculo' =
+			VAR _ini = MIN ( dim_Calendario[Data] )
+			VAR _fim = MAX ( dim_Calendario[Data] )
+			VAR _mesesInteiros =
+			    _ini = DATE ( YEAR ( _ini ), MONTH ( _ini ), 1 ) && _fim = EOMONTH ( _fim, 0 )
+			VAR _semanasInteiras =
+			    WEEKDAY ( _ini, 2 ) = 1 && WEEKDAY ( _fim, 2 ) = 7
+			RETURN
+			    SWITCH ( TRUE (), _mesesInteiros, "month", _semanasInteiras, "week", "day" )
+		displayFolder: Funil
+		lineageTag: cbe27832-2221-46da-9a68-7bd48e612dba
+
+	measure Usuarios =
+			VAR _ini = MIN ( dim_Calendario[Data] )
+			VAR _fim = MAX ( dim_Calendario[Data] )
+			VAR _gran = [Granularidade Calculo]
+			RETURN
+			    CALCULATE (
+			        SUM ( fato_funil[users] ),
+			        fato_funil[granularity] = _gran,
+			        fato_funil[event_date] >= _ini,
+			        fato_funil[event_end_date] <= _fim
+			    )
+		formatString: #,0
+		displayFolder: Funil
+		lineageTag: 50a4a1c4-94db-4855-9850-3b403722da06
+
+	measure 'Filtro Unidade Ativo' =
+			ISFILTERED ( fato_funil[location_acronym] ) || ISFILTERED ( fato_funil[location_name] )
+			    || ISFILTERED ( fato_funil[location_city] ) || ISFILTERED ( fato_funil[location_state] )
+			    || ISFILTERED ( fato_funil[location_tier] ) || ISFILTERED ( fato_funil[location_maturity] )
+			    || ISFILTERED ( fato_funil[location_property] )
+		displayFolder: Funil\Filtros
+		lineageTag: d0859dfc-34b3-4f49-a5fb-c730011caf4a
+
+	measure 'Filtro Jornada Ativo' =
+			ISFILTERED ( fato_funil[journey] ) || ISFILTERED ( fato_funil[journey_negocio] )
+			    || ISFILTERED ( fato_funil[validate] ) || ISFILTERED ( fato_funil[pendencies] )
+		displayFolder: Funil\Filtros
+		lineageTag: f4c81745-4861-49a9-851f-1b1d0d126bf0
+
+	measure 'Usr 01 View Item' =
+			IF (
+			    [Filtro Jornada Ativo],
+			    BLANK (),
+			    CALCULATE (
+			        [Usuarios],
+			        fato_funil[event_order] = 1,
+			        REMOVEFILTERS ( fato_funil[journey], fato_funil[journey_negocio], fato_funil[validate], fato_funil[pendencies] )
+			    )
+			)
+		formatString: #,0
+		displayFolder: Funil\Etapas
+		lineageTag: 79864ba3-bd13-4f54-bdd1-4aaaaccbcb7f
+
+	measure 'Usr 02 Add To Cart' =
+			IF (
+			    [Filtro Jornada Ativo],
+			    BLANK (),
+			    CALCULATE (
+			        [Usuarios],
+			        fato_funil[event_order] = 2,
+			        REMOVEFILTERS ( fato_funil[journey], fato_funil[journey_negocio], fato_funil[validate], fato_funil[pendencies] )
+			    )
+			)
+		formatString: #,0
+		displayFolder: Funil\Etapas
+		lineageTag: f4a84c60-2ba1-41af-817b-57ceab65b0da
+
+	measure 'Usr 03 Begin Checkout' =
+			IF (
+			    [Filtro Jornada Ativo],
+			    BLANK (),
+			    CALCULATE (
+			        [Usuarios],
+			        fato_funil[event_order] = 3,
+			        REMOVEFILTERS ( fato_funil[journey], fato_funil[journey_negocio], fato_funil[validate], fato_funil[pendencies] )
+			    )
+			)
+		formatString: #,0
+		displayFolder: Funil\Etapas
+		lineageTag: d44abfb9-9f9d-4783-9f03-8d451ed6d63f
+
+	measure 'Usr 05 Document Validation' =
+			IF ( [Filtro Unidade Ativo], BLANK (), CALCULATE ( [Usuarios], fato_funil[event_order] = 5 ) )
+		formatString: #,0
+		displayFolder: Funil\Etapas
+		lineageTag: 3bb2385e-56cc-41c4-9dc6-b4245cf6724b
+
+	measure 'Usr 05 Validado' =
+			IF (
+			    [Filtro Unidade Ativo],
+			    BLANK (),
+			    CALCULATE ( [Usuarios], fato_funil[event_order] = 5, fato_funil[validate] = "true" )
+			)
+		formatString: #,0
+		displayFolder: Funil\Etapas
+		lineageTag: 8fcc0b12-4ab6-40d2-a85d-2fb31fbd1048
+
+	measure 'Usr 06 Add Person Info 2' =
+			CALCULATE ( [Usuarios], fato_funil[event_order] = 6 )
+		formatString: #,0
+		displayFolder: Funil\Etapas
+		lineageTag: bd2a320c-93e8-4069-998d-6a4d88826d11
+
+	measure 'Usr 06 Validado' =
+			CALCULATE ( [Usuarios], fato_funil[event_order] = 6, fato_funil[validate] = "true" )
+		formatString: #,0
+		displayFolder: Funil\Etapas
+		lineageTag: 5152b4a7-53be-45c4-86e3-71750e76515d
+
+	measure 'Usr 07 Add Payment Info' =
+			CALCULATE ( [Usuarios], fato_funil[event_order] = 7 )
+		formatString: #,0
+		displayFolder: Funil\Etapas
+		lineageTag: 6427c39d-491d-4c6b-a8e5-c74053623635
+
+	measure 'Usr 07 Validado' =
+			CALCULATE ( [Usuarios], fato_funil[event_order] = 7, fato_funil[validate] = "true" )
+		formatString: #,0
+		displayFolder: Funil\Etapas
+		lineageTag: 2fef78b1-0445-4273-b1d7-3ab798f76627
+
+	measure 'Usr 08 Purchase' =
+			CALCULATE ( [Usuarios], fato_funil[event_order] = 8 )
+		formatString: #,0
+		displayFolder: Funil\Etapas
+		lineageTag: 5f62bdda-8e3a-4cd0-b554-c90217960b2d
+
+	measure 'Usr 08 Validado' =
+			CALCULATE ( [Usuarios], fato_funil[event_order] = 8, fato_funil[validate] = "true" )
+		formatString: #,0
+		displayFolder: Funil\Etapas
+		lineageTag: 265d2487-ddaa-4abd-866a-85f951f06e7c
+
+	measure 'Usuarios Etapa' =
+			SWITCH (
+			    SELECTEDVALUE ( dim_Etapa[event_order] ),
+			    1, [Usr 01 View Item],
+			    2, [Usr 02 Add To Cart],
+			    3, [Usr 03 Begin Checkout],
+			    5, [Usr 05 Validado],
+			    6, [Usr 06 Validado],
+			    7, [Usr 07 Validado],
+			    8, [Usr 08 Validado]
+			)
+		formatString: #,0
+		displayFolder: Funil
+		lineageTag: 24271155-d603-4ea4-b619-333f9a7db887
+
+	measure 'Rotulo Granularidade' =
+			"totais calculados por: "
+			    & SWITCH ( [Granularidade Calculo], "month", "mês", "week", "semana", "dia" )
+		displayFolder: Rótulos
+		lineageTag: c96070dd-a5ee-40e1-8093-4420b172e484
+
 	column Coluna
 		dataType: string
 		isHidden

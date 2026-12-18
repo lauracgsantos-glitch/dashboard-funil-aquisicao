@@ -120,9 +120,38 @@ table fato_funil
 	column users
 		dataType: int64
 		formatString: 0
+		isHidden
 		lineageTag: a9254b3d-b9ce-4eeb-a3a6-f0affa9c7d36
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: users
+
+		annotation SummarizationSetBy = User
+
+	column event_end_date =
+			SWITCH (
+			    fato_funil[granularity],
+			    "week",  fato_funil[event_date] + 6,
+			    "month", EOMONTH ( fato_funil[event_date], 0 ),
+			    fato_funil[event_date]
+			)
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 70b3030b-91f7-4b3a-b5b0-009c932691a3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column journey_negocio =
+			SWITCH (
+			    fato_funil[journey],
+			    "site", "Nova compra",
+			    "rebuy", "Recompra",
+			    "fast-rebuy", "Recompra",
+			    "Não identificado"
+			)
+		dataType: string
+		lineageTag: 5f2c38a3-eaf3-4b0d-94fe-ad085a47180e
+		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic
 
