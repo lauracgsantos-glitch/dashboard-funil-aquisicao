@@ -111,9 +111,12 @@ Etapa 05 (sem unidade):
 Usr 05 Document Validation =            -- total, reconciliação = 156.310
 IF ( [Filtro Unidade Ativo], BLANK (), CALCULATE ( [Usuarios], fato_funil[event_order] = 5 ) )
 
-Usr 05 Validado =                       -- KPI "CPF validado (match TRUE)" e funil por jornada
+Usr 05 Validado =                       -- validados da etapa 05 (base dos blocos de jornada)
 IF ( [Filtro Unidade Ativo], BLANK (),
      CALCULATE ( [Usuarios], fato_funil[event_order] = 5, fato_funil[validate] = "true" ) )
+
+CPF Validado =                          -- KPI "CPF validado match TRUE" (taxa; variação em p.p.)
+DIVIDE ( [Usr 05 Validado], [Usr 05 Document Validation] )
 ```
 
 Etapas 06–08: `Usr 0X` (total) = `CALCULATE ( [Usuarios], fato_funil[event_order] = X )` e `Usr 0X Validado` = idem + `fato_funil[validate] = "true"`.

@@ -204,13 +204,29 @@ table _Medidas
 		displayFolder: Comparações
 		lineageTag: cde26b80-e62b-4297-8d19-41c7007e71df
 
-	measure 'CPF Validado AA' = CALCULATE ( [Usuarios AA], fato_funil[event_order] = 5, fato_funil[validate] = "true" )
-		formatString: #,0
+	measure 'CPF Validado AA' =
+			IF (
+			    [Filtro Unidade Ativo],
+			    BLANK (),
+			    DIVIDE (
+			        CALCULATE ( [Usuarios AA], fato_funil[event_order] = 5, fato_funil[validate] = "true" ),
+			        CALCULATE ( [Usuarios AA], fato_funil[event_order] = 5 )
+			    )
+			)
+		formatString: 0.0%
 		displayFolder: Comparações
 		lineageTag: c6a38192-fd33-4499-a68a-c2e0a2041636
 
-	measure 'CPF Validado MA' = CALCULATE ( [Usuarios MA], fato_funil[event_order] = 5, fato_funil[validate] = "true" )
-		formatString: #,0
+	measure 'CPF Validado MA' =
+			IF (
+			    [Filtro Unidade Ativo],
+			    BLANK (),
+			    DIVIDE (
+			        CALCULATE ( [Usuarios MA], fato_funil[event_order] = 5, fato_funil[validate] = "true" ),
+			        CALCULATE ( [Usuarios MA], fato_funil[event_order] = 5 )
+			    )
+			)
+		formatString: 0.0%
 		displayFolder: Comparações
 		lineageTag: 13742e82-2936-4b70-ab18-95bb6f06cf1a
 
@@ -274,13 +290,13 @@ table _Medidas
 		displayFolder: Comparações
 		lineageTag: 2ae307ac-f8bd-46c2-80be-a323b9d70742
 
-	measure 'Var CPF Validado YoY' = DIVIDE ( [CPF Validado] - [CPF Validado AA], [CPF Validado AA] )
-		formatString: 0.0%
+	measure 'Var CPF Validado YoY pp' = IF ( ISBLANK ( [CPF Validado AA] ), BLANK (), ( [CPF Validado] - [CPF Validado AA] ) * 100 )
+		formatString: 0.0 "pp"
 		displayFolder: Comparações
 		lineageTag: f10ff917-78d3-4ce8-a193-1eb6540f65e6
 
-	measure 'Var CPF Validado MoM' = DIVIDE ( [CPF Validado] - [CPF Validado MA], [CPF Validado MA] )
-		formatString: 0.0%
+	measure 'Var CPF Validado MoM pp' = IF ( ISBLANK ( [CPF Validado MA] ), BLANK (), ( [CPF Validado] - [CPF Validado MA] ) * 100 )
+		formatString: 0.0 "pp"
 		displayFolder: Comparações
 		lineageTag: 41261e19-5aa3-4ee3-8680-ac0ce97e21a1
 
@@ -289,8 +305,8 @@ table _Medidas
 		displayFolder: KPIs
 		lineageTag: a6569bdd-7f82-4633-b7d1-0b6b3af799a8
 
-	measure 'CPF Validado' = [Usr 05 Validado]
-		formatString: #,0
+	measure 'CPF Validado' = DIVIDE ( [Usr 05 Validado], [Usr 05 Document Validation] )
+		formatString: 0.0%
 		displayFolder: KPIs
 		lineageTag: e31e8679-2ef9-476e-b01f-de2b9736751c
 
