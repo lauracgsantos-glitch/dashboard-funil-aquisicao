@@ -46,11 +46,11 @@ table dim_Etapa
 				    "Evento", STRING,
 				    "Ordem Exibicao", INTEGER,
 				    {
-				        { 1, "Visualizaram academia", "01_view_item", 1 },
-				        { 2, "Adicionaram ao carrinho", "02_add_to_cart", 2 },
-				        { 3, "Iniciaram checkout", "03_begin_checkout", 3 },
-				        { 5, "Validação de documento", "05_document_validation", 4 },
-				        { 6, "Dados pessoais (leads)", "06_add_person_info_2", 5 },
+				        { 1, "Visualizou academia", "01_view_item", 1 },
+				        { 2, "Adicionou ao carrinho", "02_add_to_cart", 2 },
+				        { 3, "Iniciou checkout", "03_begin_checkout", 3 },
+				        { 5, "CPF validado", "05_document_validation", 4 },
+				        { 6, "Dados pessoais", "06_add_person_info_2", 5 },
 				        { 7, "Dados de pagamento", "07_add_payment_info", 6 },
 				        { 8, "Compra", "08_purchase", 7 }
 				    }
