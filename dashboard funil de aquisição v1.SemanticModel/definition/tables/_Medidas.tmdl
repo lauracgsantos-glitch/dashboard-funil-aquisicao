@@ -2860,6 +2860,36 @@ table _Medidas
 		displayFolder: Funil
 		lineageTag: 8a6544b6-24cb-40ee-bf89-73cb2d01863b
 
+	/// Técnica, só para exibição: cor das barras do funil geral; a etapa com maior abandono % do trecho fica em vermelho. Não usar para responder perguntas.
+	measure 'Cor Funil Etapa' =
+			VAR _ab = [Abandono Etapa %]
+			VAR _max =
+			    CALCULATE (
+			        MAXX ( ADDCOLUMNS ( VALUES ( dim_Etapa[event_order] ), "@ab", [Abandono Etapa %] ), [@ab] ),
+			        REMOVEFILTERS ( dim_Etapa )
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( _ab ) && _ab = _max, "#BF3F00", "#FFC409" )
+		displayFolder: Rótulos
+		lineageTag: bdb574df-b446-4318-8a27-4e12007170fc
+
+	/// Técnica, texto de rótulo do funil geral: etapa com maior abandono e o percentual. Não usar para responder perguntas.
+	measure 'Rotulo Maior Abandono' =
+			VAR _t =
+			    CALCULATE (
+			        ADDCOLUMNS ( VALUES ( dim_Etapa[Etapa] ), "@ab", [Abandono Etapa %] ),
+			        REMOVEFILTERS ( dim_Etapa )
+			    )
+			VAR _top = TOPN ( 1, FILTER ( _t, NOT ISBLANK ( [@ab] ) ), [@ab], DESC )
+			RETURN
+			    IF (
+			        ISEMPTY ( _top ),
+			        "Conversão e abandono: passe o mouse nas barras",
+			        "Em vermelho, o maior abandono do trecho: " & MAXX ( _top, dim_Etapa[Etapa] ) & " (" & FORMAT ( MAXX ( _top, [@ab] ), "0.0%" ) & " de abandono). Conversão e abandono: passe o mouse nas barras"
+			    )
+		displayFolder: Rótulos
+		lineageTag: d598e451-43d3-4301-a8c7-5db7e538ea89
+
 	column Coluna
 		dataType: string
 		isHidden
