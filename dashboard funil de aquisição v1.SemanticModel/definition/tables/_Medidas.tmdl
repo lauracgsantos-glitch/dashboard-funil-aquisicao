@@ -2838,8 +2838,7 @@ table _Medidas
 		lineageTag: 15b45e44-1d99-4ed0-9f2c-bdf9424de4df
 
 	/// Conversão de cada etapa do funil geral sobre a anterior: usuários da etapa ÷ usuários da etapa anterior (01→02→03→05). Em branco na primeira etapa.
-	measure 'Conversao Etapa' =
-			DIVIDE ( [Usuarios Etapa], [Usuarios Etapa Anterior] )
+	measure 'Conversao Etapa' = DIVIDE ( [Usuarios Etapa], [Usuarios Etapa Anterior] )
 		formatString: 0.0%
 		displayFolder: Funil
 		lineageTag: 48773e63-f669-41f7-937e-2732f01324b6
