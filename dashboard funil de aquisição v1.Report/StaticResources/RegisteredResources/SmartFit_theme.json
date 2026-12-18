@@ -50,22 +50,22 @@
   "null": "#898781",
   "textClasses": {
     "callout": {
-      "fontFace": "DM Sans",
+      "fontFace": "Segoe UI Bold",
       "fontSize": 32,
       "color": "#111111"
     },
     "title": {
-      "fontFace": "DM Sans",
+      "fontFace": "Segoe UI Semibold",
       "fontSize": 14,
       "color": "#111111"
     },
     "header": {
-      "fontFace": "DM Sans",
+      "fontFace": "Segoe UI Semibold",
       "fontSize": 12,
       "color": "#111111"
     },
     "label": {
-      "fontFace": "DM Sans",
+      "fontFace": "Segoe UI",
       "fontSize": 10,
       "color": "#52514E"
     }
@@ -88,6 +88,28 @@
           {
             "show": false
           }
+        ],
+        "title": [
+          {
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 14,
+            "fontColor": {
+              "solid": {
+                "color": "#111111"
+              }
+            }
+          }
+        ],
+        "subTitle": [
+          {
+            "fontFamily": "Segoe UI",
+            "fontSize": 10,
+            "fontColor": {
+              "solid": {
+                "color": "#52514E"
+              }
+            }
+          }
         ]
       }
     },
@@ -101,7 +123,7 @@
               }
             },
             "fontSize": 28,
-            "fontFamily": "DM Sans"
+            "fontFamily": "Segoe UI Bold"
           }
         ],
         "categoryLabels": [
@@ -112,7 +134,7 @@
               }
             },
             "fontSize": 11,
-            "fontFamily": "DM Sans"
+            "fontFamily": "Segoe UI"
           }
         ]
       }
@@ -126,7 +148,17 @@
                 "color": "#111111"
               }
             },
-            "fontFamily": "DM Sans"
+            "fontFamily": "Segoe UI Bold"
+          }
+        ],
+        "categoryLabels": [
+          {
+            "fontFamily": "Segoe UI",
+            "color": {
+              "solid": {
+                "color": "#52514E"
+              }
+            }
           }
         ]
       }
@@ -138,6 +170,69 @@
             "color": {
               "solid": {
                 "color": "#FFC409"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "cardVisual": {
+      "*": {
+        "value": [
+          {
+            "fontFamily": "Segoe UI Bold",
+            "fontSize": 28,
+            "fontColor": {
+              "solid": {
+                "color": "#111111"
+              }
+            }
+          }
+        ],
+        "label": [
+          {
+            "fontFamily": "Segoe UI",
+            "fontSize": 11,
+            "fontColor": {
+              "solid": {
+                "color": "#52514E"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "header": [
+          {
+            "fontFamily": "DM Sans",
+            "textSize": 12,
+            "fontColor": {
+              "solid": {
+                "color": "#111111"
+              }
+            }
+          }
+        ],
+        "items": [
+          {
+            "fontFamily": "DM Sans",
+            "textSize": 11,
+            "fontColor": {
+              "solid": {
+                "color": "#111111"
+              }
+            }
+          }
+        ],
+        "date": [
+          {
+            "fontFamily": "DM Sans",
+            "textSize": 11,
+            "fontColor": {
+              "solid": {
+                "color": "#111111"
               }
             }
           }

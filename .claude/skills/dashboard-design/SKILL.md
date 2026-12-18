@@ -55,13 +55,19 @@ Valores principais:
 | Vermelho negativo | `#D03B3B` |
 | Neutro | `#FAB219` |
 
-Tipografia:
+Tipografia (Segoe UI nos visuais; DM Sans só em título/subtítulo da página e filtros):
 
-- Fonte: `DM Sans`
-- Callout: 32 px
-- Título: 14 px
-- Cabeçalho: 12 px
-- Rótulo: 10 px
+| Elemento | Fonte | Tamanho |
+|---|---|---|
+| Título de gráficos e cards | Segoe UI Semibold | 14 |
+| Valor principal do card (callout) | Segoe UI Bold | 28–32 |
+| Rótulo do card (nome do KPI) | Segoe UI | 11, `#52514E` |
+| Cabeçalhos de tabela/matriz | Segoe UI Semibold | 12 |
+| Rótulos de dados, eixos, legendas | Segoe UI | 10 |
+| Segmentadores (cabeçalho, itens, datas) | DM Sans | 12 / 11 |
+| Título e subtítulo da página | DM Sans | definido na caixa de texto do cabeçalho (o tema não alcança caixa de texto) |
+
+- DM Sans não é fonte padrão do Power BI: só aparece onde estiver instalada; no Service cai para fonte substituta.
 
 ## Estrutura da página
 
@@ -108,7 +114,7 @@ Use uma grade consistente:
 - Valor principal em destaque.
 - Rótulo em caixa alta ou texto curto.
 - YoY e MoM abaixo do valor.
-- Use `DM Sans`.
+- Título do card em Segoe UI Semibold; valor em Segoe UI Bold; rótulo em Segoe UI.
 - Evite ícones decorativos sem função.
 
 Cards da v1:
@@ -176,7 +182,7 @@ O JSON do tema deve ser UTF-8 sem BOM.
 2. Página usa `1920 x 1080` ou altura maior para rolagem.
 3. O fundo da página é `#F9F9F7`.
 4. O tema Smart Fit está aplicado.
-5. Os visuais usam `DM Sans`.
+5. Visuais em Segoe UI (Semibold/Bold conforme a tabela); DM Sans só no título/subtítulo da página e nos filtros.
 6. Os cards têm fundo branco e destaque amarelo.
 7. O segmentador usa `dim_Calendario[Data]`.
 8. O funil usa `dim_Etapa[Etapa]` e `Usuarios Etapa`.
