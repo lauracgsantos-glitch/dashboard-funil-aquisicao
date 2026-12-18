@@ -436,9 +436,7 @@ table _Medidas
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781",
-			        _v > 0, "#0CA30C",
-			        "#D03B3B"
+			        ISBLANK ( _v ), "#494949", _v >= 0.02, "#81B463", _v >= 0, "#494949", "#BF3F00"
 			    )
 		displayFolder: Rótulos\KPIs
 		lineageTag: e1394e5c-ffca-4caf-afd0-9bb6d48f5eb9
@@ -465,9 +463,7 @@ table _Medidas
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781",
-			        _v > 0, "#0CA30C",
-			        "#D03B3B"
+			        ISBLANK ( _v ), "#494949", _v >= 0.02, "#81B463", _v >= 0, "#494949", "#BF3F00"
 			    )
 		displayFolder: Rótulos\KPIs
 		lineageTag: 4f904b9c-860e-4bae-9318-cace39bfda7e
@@ -494,9 +490,7 @@ table _Medidas
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781",
-			        _v > 0, "#0CA30C",
-			        "#D03B3B"
+			        ISBLANK ( _v ), "#494949", _v >= 0.02, "#81B463", _v >= 0, "#494949", "#BF3F00"
 			    )
 		displayFolder: Rótulos\KPIs
 		lineageTag: 2e4504ea-f9e5-4c82-b425-1dd4dc4165d2
@@ -523,9 +517,7 @@ table _Medidas
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781",
-			        _v > 0, "#0CA30C",
-			        "#D03B3B"
+			        ISBLANK ( _v ), "#494949", _v >= 0.02, "#81B463", _v >= 0, "#494949", "#BF3F00"
 			    )
 		displayFolder: Rótulos\KPIs
 		lineageTag: e37c5c57-427b-4b34-902d-ad8c0705bb00
@@ -552,9 +544,7 @@ table _Medidas
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781",
-			        _v > 0, "#0CA30C",
-			        "#D03B3B"
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#494949", _v > 0, "#81B463", "#BF3F00"
 			    )
 		displayFolder: Rótulos\KPIs
 		lineageTag: 051a8f78-7349-4ba0-9e7a-03bcdcfa602e
@@ -581,9 +571,7 @@ table _Medidas
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781",
-			        _v > 0, "#0CA30C",
-			        "#D03B3B"
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#494949", _v > 0, "#81B463", "#BF3F00"
 			    )
 		displayFolder: Rótulos\KPIs
 		lineageTag: 8e51a39a-65fd-44a7-a5bf-2f805551a7ae
@@ -610,9 +598,7 @@ table _Medidas
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781",
-			        _v > 0, "#0CA30C",
-			        "#D03B3B"
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#494949", _v > 0, "#81B463", "#BF3F00"
 			    )
 		displayFolder: Rótulos\KPIs
 		lineageTag: 5c2d22a5-3ce3-44b0-ba1d-2a2538fd7844
@@ -639,9 +625,7 @@ table _Medidas
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781",
-			        _v > 0, "#0CA30C",
-			        "#D03B3B"
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#494949", _v > 0, "#81B463", "#BF3F00"
 			    )
 		displayFolder: Rótulos\KPIs
 		lineageTag: 3c42971c-3800-406e-a625-28e70fcfa75d
@@ -663,7 +647,7 @@ table _Medidas
 		lineageTag: b5e3679a-f598-4234-a12f-bde9b86212f6
 
 	/// Técnica, só para exibição (cor da variação YoY de Share Novos). Não usar para responder perguntas.
-	measure 'Cor Share Novos YoY' = "#898781"   -- participação: sem leitura de bom/ruim (cinza)
+	measure 'Cor Share Novos YoY' = "#494949"   -- participação: sem leitura de bom/ruim (cinza)
 		displayFolder: Rótulos\KPIs
 		lineageTag: 9b099ba1-629e-4cc7-b427-4dfa76402eee
 
@@ -684,7 +668,7 @@ table _Medidas
 		lineageTag: de61f102-2afd-461a-b8e6-9a585b5d89dd
 
 	/// Técnica, só para exibição (cor da variação MoM de Share Novos). Não usar para responder perguntas.
-	measure 'Cor Share Novos MoM' = "#898781"   -- participação: sem leitura de bom/ruim (cinza)
+	measure 'Cor Share Novos MoM' = "#494949"   -- participação: sem leitura de bom/ruim (cinza)
 		displayFolder: Rótulos\KPIs
 		lineageTag: fa9ecb0f-710d-417e-9a9b-709e3d5f14e2
 
@@ -798,9 +782,7 @@ table _Medidas
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781",
-			        _v > 0, "#0CA30C",
-			        "#D03B3B"
+			        ISBLANK ( _v ), "#494949", _v >= 0.02, "#81B463", _v >= 0, "#494949", "#BF3F00"
 			    )
 		displayFolder: Rótulos\KPIs
 		lineageTag: 9da3da5c-b2a9-449e-800b-f166b4b9e51a
@@ -827,9 +809,7 @@ table _Medidas
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781",
-			        _v > 0, "#0CA30C",
-			        "#D03B3B"
+			        ISBLANK ( _v ), "#494949", _v >= 0.02, "#81B463", _v >= 0, "#494949", "#BF3F00"
 			    )
 		displayFolder: Rótulos\KPIs
 		lineageTag: e0351186-6de8-457b-8013-4d9cc080ceb1
@@ -856,9 +836,7 @@ table _Medidas
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781",
-			        _v > 0, "#0CA30C",
-			        "#D03B3B"
+			        ISBLANK ( _v ), "#494949", _v >= 0.02, "#81B463", _v >= 0, "#494949", "#BF3F00"
 			    )
 		displayFolder: Rótulos\KPIs
 		lineageTag: 07668cea-75ba-4ff6-a3c8-e0c7a775f208
@@ -885,9 +863,7 @@ table _Medidas
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781",
-			        _v > 0, "#0CA30C",
-			        "#D03B3B"
+			        ISBLANK ( _v ), "#494949", _v >= 0.02, "#81B463", _v >= 0, "#494949", "#BF3F00"
 			    )
 		displayFolder: Rótulos\KPIs
 		lineageTag: 1420496f-6c25-4ad3-94f0-4e097a578bd6
@@ -909,7 +885,7 @@ table _Medidas
 		lineageTag: b8175380-a2b3-4de7-b48e-3c9052965f0e
 
 	/// Técnica, só para exibição (cor da variação YoY de Compras Sem Jornada). Não usar para responder perguntas.
-	measure 'Cor Compras Sem Jornada YoY' = "#898781"   -- sem leitura de bom/ruim (cinza)
+	measure 'Cor Compras Sem Jornada YoY' = "#494949"   -- sem leitura de bom/ruim (cinza)
 		displayFolder: Rótulos\KPIs
 		lineageTag: 895cd2da-fbe1-42e8-87cd-982dab88371b
 
@@ -930,7 +906,7 @@ table _Medidas
 		lineageTag: 0db26cb0-8b12-4234-a313-ed2546191576
 
 	/// Técnica, só para exibição (cor da variação MoM de Compras Sem Jornada). Não usar para responder perguntas.
-	measure 'Cor Compras Sem Jornada MoM' = "#898781"   -- sem leitura de bom/ruim (cinza)
+	measure 'Cor Compras Sem Jornada MoM' = "#494949"   -- sem leitura de bom/ruim (cinza)
 		displayFolder: Rótulos\KPIs
 		lineageTag: ae0d3390-1207-440f-b9f6-ec7a35cb4a6b
 
@@ -951,7 +927,7 @@ table _Medidas
 		lineageTag: 10feacbf-63f8-40c7-9e3b-462281b7176b
 
 	/// Técnica, só para exibição (cor da variação YoY de Share Recompra). Não usar para responder perguntas.
-	measure 'Cor Share Recompra YoY' = "#898781"   -- sem leitura de bom/ruim (cinza)
+	measure 'Cor Share Recompra YoY' = "#494949"   -- sem leitura de bom/ruim (cinza)
 		displayFolder: Rótulos\KPIs
 		lineageTag: 90080337-e2d0-4811-aaab-16e7cad2520b
 
@@ -972,7 +948,7 @@ table _Medidas
 		lineageTag: bdc675f9-3bbc-46f5-b099-df04d3042fe1
 
 	/// Técnica, só para exibição (cor da variação MoM de Share Recompra). Não usar para responder perguntas.
-	measure 'Cor Share Recompra MoM' = "#898781"   -- sem leitura de bom/ruim (cinza)
+	measure 'Cor Share Recompra MoM' = "#494949"   -- sem leitura de bom/ruim (cinza)
 		displayFolder: Rótulos\KPIs
 		lineageTag: 51a4a9b1-d805-4997-847f-81301d1edb75
 
@@ -1112,9 +1088,7 @@ table _Medidas
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781",
-			        _v > 0, "#0CA30C",
-			        "#D03B3B"
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#494949", _v > 0, "#81B463", "#BF3F00"
 			    )
 		displayFolder: Rótulos\KPIs
 		lineageTag: 97cd3e64-f9c2-440f-b0b9-b715f770bcf6
@@ -1147,9 +1121,7 @@ table _Medidas
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781",
-			        _v > 0, "#0CA30C",
-			        "#D03B3B"
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#494949", _v > 0, "#81B463", "#BF3F00"
 			    )
 		displayFolder: Rótulos\KPIs
 		lineageTag: 1bee684c-31e3-469b-87c2-0b24b9450876
@@ -1264,9 +1236,7 @@ table _Medidas
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781",
-			        _v > 0, "#0CA30C",
-			        "#D03B3B"
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#494949", _v > 0, "#81B463", "#BF3F00"
 			    )
 		displayFolder: Rótulos\KPIs
 		lineageTag: 89a01195-983f-4327-86d3-e5349bc545f2
@@ -1299,9 +1269,7 @@ table _Medidas
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781",
-			        _v > 0, "#0CA30C",
-			        "#D03B3B"
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#494949", _v > 0, "#81B463", "#BF3F00"
 			    )
 		displayFolder: Rótulos\KPIs
 		lineageTag: 35a6c30d-d6b7-47aa-8999-47ee17c42e2b
@@ -1538,7 +1506,7 @@ table _Medidas
 		lineageTag: 7390d799-bc48-4215-977a-8e93f8dbf567
 
 	/// Técnica, só para exibição (cor da variação YoY de Nova Compra Share CPF Validados). Não usar para responder perguntas.
-	measure 'Cor Nova Compra Share CPF Validados YoY' = "#898781"   -- participação: sem leitura de bom/ruim (cinza)
+	measure 'Cor Nova Compra Share CPF Validados YoY' = "#494949"   -- participação: sem leitura de bom/ruim (cinza)
 		displayFolder: Rótulos\KPIs
 		lineageTag: cc559a0d-175f-430d-8e0f-561cec7af076
 
@@ -1559,7 +1527,7 @@ table _Medidas
 		lineageTag: 489c8e63-214f-42c0-a7c0-699fd909033e
 
 	/// Técnica, só para exibição (cor da variação MoM de Nova Compra Share CPF Validados). Não usar para responder perguntas.
-	measure 'Cor Nova Compra Share CPF Validados MoM' = "#898781"   -- participação: sem leitura de bom/ruim (cinza)
+	measure 'Cor Nova Compra Share CPF Validados MoM' = "#494949"   -- participação: sem leitura de bom/ruim (cinza)
 		displayFolder: Rótulos\KPIs
 		lineageTag: 6c1d1cda-e984-4424-a957-3c4372c9eb3f
 
@@ -1585,9 +1553,7 @@ table _Medidas
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781",
-			        _v > 0, "#0CA30C",
-			        "#D03B3B"
+			        ISBLANK ( _v ), "#494949", _v >= 0.02, "#81B463", _v >= 0, "#494949", "#BF3F00"
 			    )
 		displayFolder: Rótulos\KPIs
 		lineageTag: cc6fe25b-b31e-4f2e-9f5e-1264a6c44acc
@@ -1614,9 +1580,7 @@ table _Medidas
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781",
-			        _v > 0, "#0CA30C",
-			        "#D03B3B"
+			        ISBLANK ( _v ), "#494949", _v >= 0.02, "#81B463", _v >= 0, "#494949", "#BF3F00"
 			    )
 		displayFolder: Rótulos\KPIs
 		lineageTag: 5ddfb077-9924-4d2b-b078-48fccfeb863a
@@ -1643,9 +1607,7 @@ table _Medidas
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781",
-			        _v > 0, "#0CA30C",
-			        "#D03B3B"
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#494949", _v > 0, "#81B463", "#BF3F00"
 			    )
 		displayFolder: Rótulos\KPIs
 		lineageTag: 313b718b-1e3e-402a-87ee-f039c5917e38
@@ -1672,9 +1634,7 @@ table _Medidas
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781",
-			        _v > 0, "#0CA30C",
-			        "#D03B3B"
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#494949", _v > 0, "#81B463", "#BF3F00"
 			    )
 		displayFolder: Rótulos\KPIs
 		lineageTag: 628aef88-db52-47d9-9d8f-bf1c403fe4c8
@@ -1756,7 +1716,7 @@ table _Medidas
 		lineageTag: 5b7d0ff0-e0c9-40cd-9eb5-861221fe9bc4
 
 	/// Técnica, só para exibição (cor da variação YoY de Recompra Share CPF Validados). Não usar para responder perguntas.
-	measure 'Cor Recompra Share CPF Validados YoY' = "#898781"   -- participação: sem leitura de bom/ruim (cinza)
+	measure 'Cor Recompra Share CPF Validados YoY' = "#494949"   -- participação: sem leitura de bom/ruim (cinza)
 		displayFolder: Rótulos\KPIs
 		lineageTag: 10e3629b-74a2-499a-a483-49263fe17bb3
 
@@ -1777,7 +1737,7 @@ table _Medidas
 		lineageTag: 9baecc64-9e28-4f51-a88b-963c3a2be2a5
 
 	/// Técnica, só para exibição (cor da variação MoM de Recompra Share CPF Validados). Não usar para responder perguntas.
-	measure 'Cor Recompra Share CPF Validados MoM' = "#898781"   -- participação: sem leitura de bom/ruim (cinza)
+	measure 'Cor Recompra Share CPF Validados MoM' = "#494949"   -- participação: sem leitura de bom/ruim (cinza)
 		displayFolder: Rótulos\KPIs
 		lineageTag: 486eb564-572b-40c6-8606-0482f188fb27
 
@@ -1803,9 +1763,7 @@ table _Medidas
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781",
-			        _v > 0, "#0CA30C",
-			        "#D03B3B"
+			        ISBLANK ( _v ), "#494949", _v >= 0.02, "#81B463", _v >= 0, "#494949", "#BF3F00"
 			    )
 		displayFolder: Rótulos\KPIs
 		lineageTag: 56538454-327d-4157-8abe-eb826e4fe54d
@@ -1832,9 +1790,7 @@ table _Medidas
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781",
-			        _v > 0, "#0CA30C",
-			        "#D03B3B"
+			        ISBLANK ( _v ), "#494949", _v >= 0.02, "#81B463", _v >= 0, "#494949", "#BF3F00"
 			    )
 		displayFolder: Rótulos\KPIs
 		lineageTag: 054bd345-8997-4474-9dd4-6f28505de96b
@@ -1861,9 +1817,7 @@ table _Medidas
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781",
-			        _v > 0, "#0CA30C",
-			        "#D03B3B"
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#494949", _v > 0, "#81B463", "#BF3F00"
 			    )
 		displayFolder: Rótulos\KPIs
 		lineageTag: 04b1441e-ff35-4409-bdfe-3835b1235bfb
@@ -1890,9 +1844,7 @@ table _Medidas
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781",
-			        _v > 0, "#0CA30C",
-			        "#D03B3B"
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#494949", _v > 0, "#81B463", "#BF3F00"
 			    )
 		displayFolder: Rótulos\KPIs
 		lineageTag: 0541bdcb-5416-41a5-b967-01c9b200e721
@@ -2733,7 +2685,7 @@ table _Medidas
 	measure 'Cor Mat Visualizacoes Var YoY' =
 			VAR _v = [Mat Visualizacoes Var YoY]
 			RETURN
-			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+			    SWITCH ( TRUE (), ISBLANK ( _v ), "#494949", _v >= 0.02, "#81B463", _v >= 0, "#494949", "#BF3F00" )
 		displayFolder: Rótulos\Cores Maturidade
 		lineageTag: 9664c80e-4780-42b6-be9c-53e0cda25467
 
@@ -2741,7 +2693,7 @@ table _Medidas
 	measure 'Cor Mat Visualizacoes Var MoM' =
 			VAR _v = [Mat Visualizacoes Var MoM]
 			RETURN
-			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+			    SWITCH ( TRUE (), ISBLANK ( _v ), "#494949", _v >= 0.02, "#81B463", _v >= 0, "#494949", "#BF3F00" )
 		displayFolder: Rótulos\Cores Maturidade
 		lineageTag: 94ccb4d8-33e0-435a-9192-e9777dd5a028
 
@@ -2749,7 +2701,7 @@ table _Medidas
 	measure 'Cor Mat Leads Var YoY' =
 			VAR _v = [Mat Leads Var YoY]
 			RETURN
-			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+			    SWITCH ( TRUE (), ISBLANK ( _v ), "#494949", _v >= 0.02, "#81B463", _v >= 0, "#494949", "#BF3F00" )
 		displayFolder: Rótulos\Cores Maturidade
 		lineageTag: f3c92771-48f6-4d47-9f02-7841b9dbf258
 
@@ -2757,7 +2709,7 @@ table _Medidas
 	measure 'Cor Mat Leads Var MoM' =
 			VAR _v = [Mat Leads Var MoM]
 			RETURN
-			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+			    SWITCH ( TRUE (), ISBLANK ( _v ), "#494949", _v >= 0.02, "#81B463", _v >= 0, "#494949", "#BF3F00" )
 		displayFolder: Rótulos\Cores Maturidade
 		lineageTag: d15a4812-dcb6-4c23-867e-3430ceb10ade
 
@@ -2765,7 +2717,7 @@ table _Medidas
 	measure 'Cor Mat Compras Var YoY' =
 			VAR _v = [Mat Compras Var YoY]
 			RETURN
-			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+			    SWITCH ( TRUE (), ISBLANK ( _v ), "#494949", _v >= 0.02, "#81B463", _v >= 0, "#494949", "#BF3F00" )
 		displayFolder: Rótulos\Cores Maturidade
 		lineageTag: bd472bb3-3bb2-4856-a88c-6b30fb0687ec
 
@@ -2773,7 +2725,7 @@ table _Medidas
 	measure 'Cor Mat Compras Var MoM' =
 			VAR _v = [Mat Compras Var MoM]
 			RETURN
-			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+			    SWITCH ( TRUE (), ISBLANK ( _v ), "#494949", _v >= 0.02, "#81B463", _v >= 0, "#494949", "#BF3F00" )
 		displayFolder: Rótulos\Cores Maturidade
 		lineageTag: 4aded3a0-155b-46f4-93d4-3001e15239db
 
@@ -2781,7 +2733,7 @@ table _Medidas
 	measure 'Cor Mat Taxa Vis Leads Var YoY pp' =
 			VAR _v = [Mat Taxa Vis Leads Var YoY pp]
 			RETURN
-			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#494949", _v > 0, "#81B463", "#BF3F00" )
 		displayFolder: Rótulos\Cores Maturidade
 		lineageTag: 08417751-e6e7-4a88-9faf-17c2b9bafb84
 
@@ -2789,7 +2741,7 @@ table _Medidas
 	measure 'Cor Mat Taxa Vis Leads Var MoM pp' =
 			VAR _v = [Mat Taxa Vis Leads Var MoM pp]
 			RETURN
-			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#494949", _v > 0, "#81B463", "#BF3F00" )
 		displayFolder: Rótulos\Cores Maturidade
 		lineageTag: 20d4a8a8-6487-4dee-88b6-17dda9b8419d
 
@@ -2797,7 +2749,7 @@ table _Medidas
 	measure 'Cor Mat Taxa Leads Compras Var YoY pp' =
 			VAR _v = [Mat Taxa Leads Compras Var YoY pp]
 			RETURN
-			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#494949", _v > 0, "#81B463", "#BF3F00" )
 		displayFolder: Rótulos\Cores Maturidade
 		lineageTag: 687db498-0719-4f60-8cb3-943e484110cb
 
@@ -2805,7 +2757,7 @@ table _Medidas
 	measure 'Cor Mat Taxa Leads Compras Var MoM pp' =
 			VAR _v = [Mat Taxa Leads Compras Var MoM pp]
 			RETURN
-			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#494949", _v > 0, "#81B463", "#BF3F00" )
 		displayFolder: Rótulos\Cores Maturidade
 		lineageTag: 25b0c289-db17-48d0-b884-0eb9b4cf02af
 
@@ -2813,7 +2765,7 @@ table _Medidas
 	measure 'Cor Mat Taxa Vis Compras Var YoY pp' =
 			VAR _v = [Mat Taxa Vis Compras Var YoY pp]
 			RETURN
-			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#494949", _v > 0, "#81B463", "#BF3F00" )
 		displayFolder: Rótulos\Cores Maturidade
 		lineageTag: aaf8a6be-1358-49fc-afc4-ad12d1560bae
 
@@ -2821,31 +2773,31 @@ table _Medidas
 	measure 'Cor Mat Taxa Vis Compras Var MoM pp' =
 			VAR _v = [Mat Taxa Vis Compras Var MoM pp]
 			RETURN
-			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#494949", _v > 0, "#81B463", "#BF3F00" )
 		displayFolder: Rótulos\Cores Maturidade
 		lineageTag: 7cf36331-9746-4a5f-8678-5ede13d47c20
 
 	/// Técnica, só para exibição (cor da variação na tabela de unidades). Não usar para responder perguntas.
 	measure 'Cor Un Visualizacoes Var' =
-			VAR _v = [Un Visualizacoes Var]
+			VAR _v = DIVIDE ( [Un Visualizacoes Var], [Un Visualizacoes Comp] )
 			RETURN
-			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.5, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+			    SWITCH ( TRUE (), ISBLANK ( _v ), "#494949", _v >= 0.02, "#81B463", _v >= 0, "#494949", "#BF3F00" )
 		displayFolder: Rótulos\Cores Unidades
 		lineageTag: cda94fb7-48b5-4040-a0d7-1d8dd1cdd1ae
 
 	/// Técnica, só para exibição (cor da variação na tabela de unidades). Não usar para responder perguntas.
 	measure 'Cor Un Leads Var' =
-			VAR _v = [Un Leads Var]
+			VAR _v = DIVIDE ( [Un Leads Var], [Un Leads Comp] )
 			RETURN
-			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.5, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+			    SWITCH ( TRUE (), ISBLANK ( _v ), "#494949", _v >= 0.02, "#81B463", _v >= 0, "#494949", "#BF3F00" )
 		displayFolder: Rótulos\Cores Unidades
 		lineageTag: 7bd3d70b-0f33-4594-94a4-e80f15c9e73a
 
 	/// Técnica, só para exibição (cor da variação na tabela de unidades). Não usar para responder perguntas.
 	measure 'Cor Un Compras Var' =
-			VAR _v = [Un Compras Var]
+			VAR _v = DIVIDE ( [Un Compras Var], [Un Compras Comp] )
 			RETURN
-			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.5, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+			    SWITCH ( TRUE (), ISBLANK ( _v ), "#494949", _v >= 0.02, "#81B463", _v >= 0, "#494949", "#BF3F00" )
 		displayFolder: Rótulos\Cores Unidades
 		lineageTag: 01069b11-6977-4567-91fb-24d8e2a6a18f
 
@@ -2853,7 +2805,7 @@ table _Medidas
 	measure 'Cor Un Taxa Vis Leads Var pp' =
 			VAR _v = [Un Taxa Vis Leads Var pp]
 			RETURN
-			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#494949", _v > 0, "#81B463", "#BF3F00" )
 		displayFolder: Rótulos\Cores Unidades
 		lineageTag: 8bc9bf95-fd91-4f60-995a-7536bbcb22a9
 
@@ -2861,7 +2813,7 @@ table _Medidas
 	measure 'Cor Un Taxa Leads Compras Var pp' =
 			VAR _v = [Un Taxa Leads Compras Var pp]
 			RETURN
-			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#494949", _v > 0, "#81B463", "#BF3F00" )
 		displayFolder: Rótulos\Cores Unidades
 		lineageTag: a784ddb4-126f-43a2-98f6-97cb6ea8b688
 
@@ -2869,7 +2821,7 @@ table _Medidas
 	measure 'Cor Un Taxa Vis Compras Var pp' =
 			VAR _v = [Un Taxa Vis Compras Var pp]
 			RETURN
-			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#494949", _v > 0, "#81B463", "#BF3F00" )
 		displayFolder: Rótulos\Cores Unidades
 		lineageTag: 5ce89870-cb3d-4d0f-b295-85d215da2130
 
