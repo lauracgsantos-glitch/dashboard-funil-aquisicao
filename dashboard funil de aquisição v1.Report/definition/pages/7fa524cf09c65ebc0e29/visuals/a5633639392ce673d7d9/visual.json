@@ -10,29 +10,10 @@
     "tabOrder": 0
   },
   "visual": {
-    "visualType": "funnel",
+    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
     "query": {
       "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_Etapa"
-                    }
-                  },
-                  "Property": "Etapa"
-                }
-              },
-              "queryRef": "dim_Etapa.Etapa",
-              "nativeQueryRef": "Etapa",
-              "active": true
-            }
-          ]
-        },
-        "Y": {
+        "content": {
           "projections": [
             {
               "field": {
@@ -42,102 +23,46 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Usuarios Etapa"
+                  "Property": "HTML Funil Comum"
                 }
               },
-              "queryRef": "_Medidas.Usuarios Etapa",
-              "nativeQueryRef": "Usuarios Etapa",
-              "displayName": "Usuários"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Conversao Etapa"
-                }
-              },
-              "queryRef": "_Medidas.Conversao Etapa",
-              "nativeQueryRef": "Conversao Etapa",
-              "displayName": "Conversão da etapa anterior"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Abandono Etapa %"
-                }
-              },
-              "queryRef": "_Medidas.Abandono Etapa %",
-              "nativeQueryRef": "Abandono Etapa %",
-              "displayName": "Abandono %"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Abandono Etapa"
-                }
-              },
-              "queryRef": "_Medidas.Abandono Etapa",
-              "nativeQueryRef": "Abandono Etapa",
-              "displayName": "Abandono (usuários)"
+              "queryRef": "_Medidas.HTML Funil Comum",
+              "nativeQueryRef": "HTML Funil Comum"
             }
           ]
         }
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
-      "dataPoint": [
+      "contentFormatting": [
         {
           "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "_Medidas"
-                        }
-                      },
-                      "Property": "Cor Funil Etapa"
-                    }
-                  }
+            "showRawHtml": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ]
           }
         }
       ]
     },
     "visualContainerObjects": {
-      "subTitle": [
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
         {
           "properties": {
             "show": {
@@ -147,22 +72,56 @@
                 }
               }
             },
-            "text": {
-              "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
                     }
-                  },
-                  "Property": "Rotulo Maior Abandono"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
                 }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [
