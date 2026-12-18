@@ -2,9 +2,9 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "5d9b62161c8a426d80a7",
   "position": {
-    "x": 1354,
-    "y": 772,
-    "z": 110,
+    "x": 844,
+    "y": 12,
+    "z": 6000,
     "height": 36,
     "width": 40,
     "tabOrder": 110
@@ -52,8 +52,37 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "visualLink": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bookmark'"
+                }
+              }
+            },
+            "bookmark": {
+              "expr": {
+                "Literal": {
+                  "Value": "'BookmarkFecharPendencias'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   },
-  "howCreated": "InsertVisualButton",
-  "isHidden": true
+  "parentGroupName": "3397a4a763e2992a04c5",
+  "howCreated": "InsertVisualButton"
 }

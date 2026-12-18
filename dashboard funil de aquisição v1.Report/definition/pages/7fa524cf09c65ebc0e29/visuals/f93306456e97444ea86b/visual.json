@@ -2,9 +2,9 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "f93306456e97444ea86b",
   "position": {
-    "x": 530,
-    "y": 1096,
-    "z": 104,
+    "x": 20,
+    "y": 336,
+    "z": 4000,
     "height": 60,
     "width": 260,
     "tabOrder": 104
@@ -28,8 +28,8 @@
               },
               "queryRef": "fato_funil.granularity",
               "nativeQueryRef": "granularity",
-              "displayName": "Visualizar por",
-              "active": true
+              "active": true,
+              "displayName": "Visualizar por"
             }
           ]
         }
@@ -61,9 +61,56 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {
+            "filter": {
+              "filter": {
+                "Version": 2,
+                "From": [
+                  {
+                    "Name": "f",
+                    "Entity": "fato_funil",
+                    "Type": 0
+                  }
+                ],
+                "Where": [
+                  {
+                    "Condition": {
+                      "In": {
+                        "Expressions": [
+                          {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "f"
+                                }
+                              },
+                              "Property": "granularity"
+                            }
+                          }
+                        ],
+                        "Values": [
+                          [
+                            {
+                              "Literal": {
+                                "Value": "'day'"
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
   },
-  "isHidden": true
+  "parentGroupName": "3397a4a763e2992a04c5"
 }

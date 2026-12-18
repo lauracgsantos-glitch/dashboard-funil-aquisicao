@@ -1,0 +1,69 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "name": "BookmarkAbrirPendencias",
+  "displayName": "Abrir pendências",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "3397a4a763e2992a04c5",
+      "5d9b62161c8a426d80a7",
+      "8789186c8d7f4a98a720",
+      "89a9aeae7d4044f791c4",
+      "94cfc843d43d45b09c9f",
+      "dc7becfe997247f5aa8d",
+      "f6dcc8b3b8f94e4db05b",
+      "f93306456e97444ea86b"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "7fa524cf09c65ebc0e29",
+    "sections": {
+      "7fa524cf09c65ebc0e29": {
+        "visualContainers": {
+          "5d9b62161c8a426d80a7": {
+            "singleVisual": {
+              "visualType": "actionButton"
+            }
+          },
+          "8789186c8d7f4a98a720": {
+            "singleVisual": {
+              "visualType": "textbox"
+            }
+          },
+          "89a9aeae7d4044f791c4": {
+            "singleVisual": {
+              "visualType": "lineChart"
+            }
+          },
+          "94cfc843d43d45b09c9f": {
+            "singleVisual": {
+              "visualType": "pieChart"
+            }
+          },
+          "dc7becfe997247f5aa8d": {
+            "singleVisual": {
+              "visualType": "tableEx"
+            }
+          },
+          "f6dcc8b3b8f94e4db05b": {
+            "singleVisual": {
+              "visualType": "cardVisual"
+            }
+          },
+          "f93306456e97444ea86b": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          }
+        },
+        "visualContainerGroups": {
+          "3397a4a763e2992a04c5": {
+            "isHidden": false
+          }
+        }
+      }
+    }
+  }
+}

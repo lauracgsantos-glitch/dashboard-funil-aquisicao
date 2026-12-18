@@ -1176,8 +1176,7 @@ table _Medidas
 		displayFolder: Funil\Pendências
 		lineageTag: 16c4c444-c630-4bec-869a-22bc0ff3ffae
 
-	measure 'Pendencias Participacao' =
-			DIVIDE ( [Pendencias Usuarios], CALCULATE ( [Pendencias Usuarios], REMOVEFILTERS ( fato_funil[pendencies] ) ) )
+	measure 'Pendencias Participacao' = DIVIDE ( [Pendencias Usuarios], CALCULATE ( [Pendencias Usuarios], REMOVEFILTERS ( fato_funil[pendencies] ) ) )
 		formatString: 0.0%
 		displayFolder: Funil\Pendências
 		lineageTag: 3868bf00-c4cb-423a-905c-244315b55c1c
@@ -1198,8 +1197,7 @@ table _Medidas
 		displayFolder: Comparações
 		lineageTag: a05d97b9-e9e3-4c91-8d21-fe174ff66e9f
 
-	measure 'Var Pendencias Usuarios MoM' =
-			DIVIDE ( [Pendencias Usuarios] - [Pendencias Usuarios MA], [Pendencias Usuarios MA] )
+	measure 'Var Pendencias Usuarios MoM' = DIVIDE ( [Pendencias Usuarios] - [Pendencias Usuarios MA], [Pendencias Usuarios MA] )
 		formatString: 0.0%
 		displayFolder: Comparações
 		lineageTag: 2607635c-092d-4412-89be-4e9baf83b16d
