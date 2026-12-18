@@ -349,7 +349,7 @@ table _Medidas
 		displayFolder: Comparações
 		lineageTag: 531d7f0d-6b42-4b39-a957-b8098783bf29
 
-	measure 'Var Conversao Geral MoM pp' = ([Conversao Geral] - [Conversao Geral MA]) * 100
+	measure 'Var Conversao Geral MoM pp' = IF ( ISBLANK ( [Conversao Geral MA] ), BLANK (), ([Conversao Geral] - [Conversao Geral MA]) * 100 )
 		formatString: 0.0 "pp"
 		displayFolder: Comparações
 		lineageTag: 13be7792-c3c6-480e-a181-a8be9aba67a2
@@ -359,10 +359,281 @@ table _Medidas
 		displayFolder: Comparações
 		lineageTag: e40a37fe-7fdc-4df3-8e78-200de07e8c81
 
-	measure 'Var Share Novos MoM pp' = ([Share Novos] - [Share Novos MA]) * 100
+	measure 'Var Share Novos MoM pp' = IF ( ISBLANK ( [Share Novos MA] ), BLANK (), ([Share Novos] - [Share Novos MA]) * 100 )
 		formatString: 0.0 "pp"
 		displayFolder: Comparações
 		lineageTag: 396faea5-0943-43d7-9a67-6aca7aec5bf0
+
+	measure 'Txt Visualizacoes YoY' =
+			VAR _base = [Usr 01 View Item]
+			VAR _v = [Var Visualizacoes YoY]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0%" ),
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0%" ),
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0%" )
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: f8f51576-8d81-4d55-8588-cd867be0d029
+
+	measure 'Cor Visualizacoes YoY' =
+			VAR _v = IF ( ISBLANK ( [Usr 01 View Item] ), BLANK (), [Var Visualizacoes YoY] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781",
+			        _v > 0, "#0CA30C",
+			        "#D03B3B"
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: e1394e5c-ffca-4caf-afd0-9bb6d48f5eb9
+
+	measure 'Txt Visualizacoes MoM' =
+			VAR _base = [Usr 01 View Item]
+			VAR _v = [Var Visualizacoes MoM]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0%" ),
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0%" ),
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0%" )
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: bf371485-3e45-4673-9454-babae49cf63a
+
+	measure 'Cor Visualizacoes MoM' =
+			VAR _v = IF ( ISBLANK ( [Usr 01 View Item] ), BLANK (), [Var Visualizacoes MoM] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781",
+			        _v > 0, "#0CA30C",
+			        "#D03B3B"
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 4f904b9c-860e-4bae-9318-cace39bfda7e
+
+	measure 'Txt Compras Online YoY' =
+			VAR _base = [Compras Online]
+			VAR _v = [Var Compras Online YoY]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0%" ),
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0%" ),
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0%" )
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 4420cf02-9b8e-4c52-82bf-53db13af7db3
+
+	measure 'Cor Compras Online YoY' =
+			VAR _v = IF ( ISBLANK ( [Compras Online] ), BLANK (), [Var Compras Online YoY] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781",
+			        _v > 0, "#0CA30C",
+			        "#D03B3B"
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 2e4504ea-f9e5-4c82-b425-1dd4dc4165d2
+
+	measure 'Txt Compras Online MoM' =
+			VAR _base = [Compras Online]
+			VAR _v = [Var Compras Online MoM]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0%" ),
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0%" ),
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0%" )
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 62cc6dc4-8ca3-4e12-bc91-d1e3814d4d8a
+
+	measure 'Cor Compras Online MoM' =
+			VAR _v = IF ( ISBLANK ( [Compras Online] ), BLANK (), [Var Compras Online MoM] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781",
+			        _v > 0, "#0CA30C",
+			        "#D03B3B"
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: e37c5c57-427b-4b34-902d-ad8c0705bb00
+
+	measure 'Txt Conversao Geral YoY' =
+			VAR _base = [Conversao Geral]
+			VAR _v = [Var Conversao Geral YoY pp]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p."
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: e2fa57c9-6f73-4d1f-915f-ea04fd1bb622
+
+	measure 'Cor Conversao Geral YoY' =
+			VAR _v = IF ( ISBLANK ( [Conversao Geral] ), BLANK (), [Var Conversao Geral YoY pp] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781",
+			        _v > 0, "#0CA30C",
+			        "#D03B3B"
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 051a8f78-7349-4ba0-9e7a-03bcdcfa602e
+
+	measure 'Txt Conversao Geral MoM' =
+			VAR _base = [Conversao Geral]
+			VAR _v = [Var Conversao Geral MoM pp]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p."
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 5899941e-7dc6-4f41-8075-f888a6bffdc8
+
+	measure 'Cor Conversao Geral MoM' =
+			VAR _v = IF ( ISBLANK ( [Conversao Geral] ), BLANK (), [Var Conversao Geral MoM pp] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781",
+			        _v > 0, "#0CA30C",
+			        "#D03B3B"
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 8e51a39a-65fd-44a7-a5bf-2f805551a7ae
+
+	measure 'Txt CPF Validado YoY' =
+			VAR _base = [CPF Validado]
+			VAR _v = [Var CPF Validado YoY pp]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p."
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 09e012b4-d26b-4cc4-b0b9-afb57012813e
+
+	measure 'Cor CPF Validado YoY' =
+			VAR _v = IF ( ISBLANK ( [CPF Validado] ), BLANK (), [Var CPF Validado YoY pp] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781",
+			        _v > 0, "#0CA30C",
+			        "#D03B3B"
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 5c2d22a5-3ce3-44b0-ba1d-2a2538fd7844
+
+	measure 'Txt CPF Validado MoM' =
+			VAR _base = [CPF Validado]
+			VAR _v = [Var CPF Validado MoM pp]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p."
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: f1561803-5462-43f8-9ef4-ce86c6f9be84
+
+	measure 'Cor CPF Validado MoM' =
+			VAR _v = IF ( ISBLANK ( [CPF Validado] ), BLANK (), [Var CPF Validado MoM pp] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781",
+			        _v > 0, "#0CA30C",
+			        "#D03B3B"
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 3c42971c-3800-406e-a625-28e70fcfa75d
+
+	measure 'Txt Share Novos YoY' =
+			VAR _base = [Share Novos]
+			VAR _v = [Var Share Novos YoY pp]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p."
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: b5e3679a-f598-4234-a12f-bde9b86212f6
+
+	measure 'Cor Share Novos YoY' =
+			"#898781"   -- participação: sem leitura de bom/ruim (cinza)
+		displayFolder: Rótulos\KPIs
+		lineageTag: 9b099ba1-629e-4cc7-b427-4dfa76402eee
+
+	measure 'Txt Share Novos MoM' =
+			VAR _base = [Share Novos]
+			VAR _v = [Var Share Novos MoM pp]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p."
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: de61f102-2afd-461a-b8e6-9a585b5d89dd
+
+	measure 'Cor Share Novos MoM' =
+			"#898781"   -- participação: sem leitura de bom/ruim (cinza)
+		displayFolder: Rótulos\KPIs
+		lineageTag: fa9ecb0f-710d-417e-9a9b-709e3d5f14e2
+
+	measure 'Rotulo Comparacao' =
+			VAR _ini = MIN ( dim_Calendario[Data] )
+			VAR _fim = MAX ( dim_Calendario[Data] )
+			VAR _gran = [Granularidade Calculo]
+			VAR _iniAA = IF ( _gran = "month", EDATE ( _ini, -12 ), _ini - 364 )
+			VAR _fimAA = IF ( _gran = "month", EOMONTH ( _fim, -12 ), _fim - 364 )
+			VAR _iniMA = EDATE ( _ini, -1 )
+			VAR _fimMA = IF ( _gran = "month", EOMONTH ( _fim, -1 ), EDATE ( _fim, -1 ) )
+			RETURN
+			    "YoY: vs. " & FORMAT ( _iniAA, "dd/MM/yy" ) & " a " & FORMAT ( _fimAA, "dd/MM/yy" )
+			        & "  ·  MoM: vs. " & FORMAT ( _iniMA, "dd/MM/yy" ) & " a " & FORMAT ( _fimMA, "dd/MM/yy" )
+			        & "  ·  volumes em %, taxas em p.p."
+		displayFolder: Rótulos
+		lineageTag: 70b701a1-85be-4c2b-8d05-0c470978e7ff
 
 	column Coluna
 		dataType: string
