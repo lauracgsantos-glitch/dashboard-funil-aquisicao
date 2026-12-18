@@ -2825,6 +2825,54 @@ table _Medidas
 		displayFolder: Rótulos\Cores Maturidade
 		lineageTag: 7cf36331-9746-4a5f-8678-5ede13d47c20
 
+	/// Técnica, só para exibição (cor da variação na tabela de unidades). Não usar para responder perguntas.
+	measure 'Cor Un Visualizacoes Var' =
+			VAR _v = [Un Visualizacoes Var]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.5, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+		displayFolder: Rótulos\Cores Unidades
+		lineageTag: cda94fb7-48b5-4040-a0d7-1d8dd1cdd1ae
+
+	/// Técnica, só para exibição (cor da variação na tabela de unidades). Não usar para responder perguntas.
+	measure 'Cor Un Leads Var' =
+			VAR _v = [Un Leads Var]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.5, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+		displayFolder: Rótulos\Cores Unidades
+		lineageTag: 7bd3d70b-0f33-4594-94a4-e80f15c9e73a
+
+	/// Técnica, só para exibição (cor da variação na tabela de unidades). Não usar para responder perguntas.
+	measure 'Cor Un Compras Var' =
+			VAR _v = [Un Compras Var]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.5, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+		displayFolder: Rótulos\Cores Unidades
+		lineageTag: 01069b11-6977-4567-91fb-24d8e2a6a18f
+
+	/// Técnica, só para exibição (cor da variação na tabela de unidades). Não usar para responder perguntas.
+	measure 'Cor Un Taxa Vis Leads Var pp' =
+			VAR _v = [Un Taxa Vis Leads Var pp]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+		displayFolder: Rótulos\Cores Unidades
+		lineageTag: 8bc9bf95-fd91-4f60-995a-7536bbcb22a9
+
+	/// Técnica, só para exibição (cor da variação na tabela de unidades). Não usar para responder perguntas.
+	measure 'Cor Un Taxa Leads Compras Var pp' =
+			VAR _v = [Un Taxa Leads Compras Var pp]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+		displayFolder: Rótulos\Cores Unidades
+		lineageTag: a784ddb4-126f-43a2-98f6-97cb6ea8b688
+
+	/// Técnica, só para exibição (cor da variação na tabela de unidades). Não usar para responder perguntas.
+	measure 'Cor Un Taxa Vis Compras Var pp' =
+			VAR _v = [Un Taxa Vis Compras Var pp]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+		displayFolder: Rótulos\Cores Unidades
+		lineageTag: 5ce89870-cb3d-4d0f-b295-85d215da2130
+
 	column Coluna
 		dataType: string
 		isHidden
