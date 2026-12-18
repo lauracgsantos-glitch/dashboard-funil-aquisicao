@@ -1,0 +1,51 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "0d4ec6868f014ebe9129",
+  "position": {
+    "x": 107,
+    "y": 2390,
+    "z": 301,
+    "height": 70,
+    "width": 1300,
+    "tabOrder": 301
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Desempenho por unidade",
+                    "textStyle": {
+                      "fontFamily": "DM Sans",
+                      "fontSize": "16pt",
+                      "fontWeight": "bold",
+                      "color": "#111111"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Resultado individual de cada academia no período escolhido: volumes, participação sobre o total filtrado, variação e taxas de conversão. Responde aos filtros globais.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#52514E"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

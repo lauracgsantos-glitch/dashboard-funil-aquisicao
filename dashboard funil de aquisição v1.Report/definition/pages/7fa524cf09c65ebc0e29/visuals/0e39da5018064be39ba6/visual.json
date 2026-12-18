@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "0e39da5018064be39ba6",
+  "position": {
+    "x": 107,
+    "y": 2468,
+    "z": 303,
+    "height": 44,
+    "width": 1771,
+    "tabOrder": 303
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Rotulo Comparacao Unidades"
+                }
+              },
+              "queryRef": "_Medidas.Rotulo Comparacao Unidades",
+              "nativeQueryRef": "Rotulo Comparacao Unidades",
+              "displayName": "Período vs. comparação"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

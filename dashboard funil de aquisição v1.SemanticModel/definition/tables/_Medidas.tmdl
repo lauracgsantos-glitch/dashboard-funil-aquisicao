@@ -2171,6 +2171,148 @@ table _Medidas
 		displayFolder: Rótulos
 		lineageTag: e68fbe3f-b9b5-4fc3-88e2-3602ee864f73
 
+	measure 'Comparacao Unidades' =
+			SELECTEDVALUE ( dim_Comparacao[Comparação], "Ano anterior" )   -- sem seleção = ano anterior (padrão do mockup)
+		displayFolder: Unidades
+		lineageTag: d7d50fcd-e547-41b3-83cd-23c7a33c8b70
+
+	measure 'Nome Unidade' =
+			-- nome exibido ao lado da sigla (a chave é a sigla; SBRSCISJS01 tem 2 nomes)
+			IF ( HASONEVALUE ( fato_funil[location_acronym] ), IF ( ISBLANK ( SELECTEDVALUE ( fato_funil[location_acronym] ) ), "Sem unidade", MAX ( fato_funil[location_name] ) ) )
+		displayFolder: Unidades
+		lineageTag: 7b028e62-1e33-4db1-8778-368119fb849e
+
+	measure 'Un Visualizacoes' =
+			[Usr 01 View Item]
+		formatString: #,0
+		displayFolder: Unidades
+		lineageTag: d79ec5a6-38ec-44ce-9bbb-8522bed108e8
+
+	measure 'Un Visualizacoes Part' =
+			DIVIDE ( [Un Visualizacoes], CALCULATE ( [Un Visualizacoes], ALLSELECTED ( fato_funil[location_acronym], fato_funil[location_name] ) ) )
+		formatString: 0.0%
+		displayFolder: Unidades
+		lineageTag: 9da9cd3e-ba73-410b-84f4-eecb5671878a
+
+	measure 'Un Visualizacoes Comp' =
+			IF ( ISBLANK ( [Un Visualizacoes] ), BLANK (),
+			     IF ( [Comparacao Unidades] = "Mês anterior", [Visualizacoes MA], [Visualizacoes AA] ) )
+		formatString: #,0
+		displayFolder: Unidades
+		lineageTag: 80576849-9341-42b9-a941-ec2549fe38e4
+
+	measure 'Un Visualizacoes Var' =
+			VAR _c = [Un Visualizacoes Comp]
+			RETURN IF ( ISBLANK ( [Un Visualizacoes] ) || ISBLANK ( _c ), BLANK (), [Un Visualizacoes] - _c )
+		formatString: +#,0;-#,0;0
+		displayFolder: Unidades
+		lineageTag: 2fb90cf0-f3ab-4174-9ead-8c989062b99c
+
+	measure 'Un Leads' =
+			[Usr 06 Add Person Info 2]
+		formatString: #,0
+		displayFolder: Unidades
+		lineageTag: 057a47fe-18d6-4ddc-83d7-131ed295c550
+
+	measure 'Un Leads Part' =
+			DIVIDE ( [Un Leads], CALCULATE ( [Un Leads], ALLSELECTED ( fato_funil[location_acronym], fato_funil[location_name] ) ) )
+		formatString: 0.0%
+		displayFolder: Unidades
+		lineageTag: e05890ac-c9fe-4234-b468-6b5a9d5e940a
+
+	measure 'Un Leads Comp' =
+			IF ( ISBLANK ( [Un Leads] ), BLANK (),
+			     IF ( [Comparacao Unidades] = "Mês anterior", CALCULATE ( [Usuarios MA], fato_funil[event_order] = 6 ), CALCULATE ( [Usuarios AA], fato_funil[event_order] = 6 ) ) )
+		formatString: #,0
+		displayFolder: Unidades
+		lineageTag: 7da1b347-ae73-4399-a688-7b3cd13f468b
+
+	measure 'Un Leads Var' =
+			VAR _c = [Un Leads Comp]
+			RETURN IF ( ISBLANK ( [Un Leads] ) || ISBLANK ( _c ), BLANK (), [Un Leads] - _c )
+		formatString: +#,0;-#,0;0
+		displayFolder: Unidades
+		lineageTag: ed46dcfb-523e-4dcf-9e0d-bc98abb419c1
+
+	measure 'Un Compras' =
+			[Usr 08 Purchase]
+		formatString: #,0
+		displayFolder: Unidades
+		lineageTag: 14930329-62f7-4763-9bbe-3ccfbfb16819
+
+	measure 'Un Compras Part' =
+			DIVIDE ( [Un Compras], CALCULATE ( [Un Compras], ALLSELECTED ( fato_funil[location_acronym], fato_funil[location_name] ) ) )
+		formatString: 0.0%
+		displayFolder: Unidades
+		lineageTag: 61d873e2-a54b-4e6c-938e-fc74d78500fe
+
+	measure 'Un Compras Comp' =
+			IF ( ISBLANK ( [Un Compras] ), BLANK (),
+			     IF ( [Comparacao Unidades] = "Mês anterior", [Compras Online MA], [Compras Online AA] ) )
+		formatString: #,0
+		displayFolder: Unidades
+		lineageTag: 2d981374-ba3e-4f6c-935f-08f55efed144
+
+	measure 'Un Compras Var' =
+			VAR _c = [Un Compras Comp]
+			RETURN IF ( ISBLANK ( [Un Compras] ) || ISBLANK ( _c ), BLANK (), [Un Compras] - _c )
+		formatString: +#,0;-#,0;0
+		displayFolder: Unidades
+		lineageTag: 80477949-908f-4cd2-9c93-2588e9cd34a1
+
+	measure 'Un Taxa Vis Leads' =
+			DIVIDE ( [Un Leads], [Un Visualizacoes] )
+		formatString: 0.0%
+		displayFolder: Unidades
+		lineageTag: 2ed9840d-63b8-4d49-9511-7ee02b0c9907
+
+	measure 'Un Taxa Vis Leads Var pp' =
+			VAR _c = DIVIDE ( [Un Leads Comp], [Un Visualizacoes Comp] )
+			RETURN IF ( ISBLANK ( [Un Taxa Vis Leads] ) || ISBLANK ( _c ), BLANK (), ( [Un Taxa Vis Leads] - _c ) * 100 )
+		formatString: +0.0 "p.p.";-0.0 "p.p.";0.0 "p.p."
+		displayFolder: Unidades
+		lineageTag: e2753bf9-4d91-4506-a0ba-bef31889211f
+
+	measure 'Un Taxa Leads Compras' =
+			DIVIDE ( [Un Compras], [Un Leads] )
+		formatString: 0.0%
+		displayFolder: Unidades
+		lineageTag: 0a5c3326-d923-4731-a2d6-1f8b7ce198f7
+
+	measure 'Un Taxa Leads Compras Var pp' =
+			VAR _c = DIVIDE ( [Un Compras Comp], [Un Leads Comp] )
+			RETURN IF ( ISBLANK ( [Un Taxa Leads Compras] ) || ISBLANK ( _c ), BLANK (), ( [Un Taxa Leads Compras] - _c ) * 100 )
+		formatString: +0.0 "p.p.";-0.0 "p.p.";0.0 "p.p."
+		displayFolder: Unidades
+		lineageTag: 92d33487-d76b-45bd-9c4f-850056a05f92
+
+	measure 'Un Taxa Vis Compras' =
+			DIVIDE ( [Un Compras], [Un Visualizacoes] )
+		formatString: 0.0%
+		displayFolder: Unidades
+		lineageTag: 600dcac9-eb93-49d8-a428-0c1594cc3291
+
+	measure 'Un Taxa Vis Compras Var pp' =
+			VAR _c = DIVIDE ( [Un Compras Comp], [Un Visualizacoes Comp] )
+			RETURN IF ( ISBLANK ( [Un Taxa Vis Compras] ) || ISBLANK ( _c ), BLANK (), ( [Un Taxa Vis Compras] - _c ) * 100 )
+		formatString: +0.0 "p.p.";-0.0 "p.p.";0.0 "p.p."
+		displayFolder: Unidades
+		lineageTag: 5a8698a4-5d72-4a6a-923d-52ea7947765e
+
+	measure 'Rotulo Comparacao Unidades' =
+			VAR _ini = MIN ( dim_Calendario[Data] )
+			VAR _fim = MAX ( dim_Calendario[Data] )
+			VAR _gran = [Granularidade Calculo]
+			VAR _mom = [Comparacao Unidades] = "Mês anterior"
+			VAR _iniC = IF ( _mom, EDATE ( _ini, -1 ), IF ( _gran = "month", EDATE ( _ini, -12 ), _ini - 364 ) )
+			VAR _fimC = IF ( _mom, IF ( _gran = "month", EOMONTH ( _fim, -1 ), EDATE ( _fim, -1 ) ), IF ( _gran = "month", EOMONTH ( _fim, -12 ), _fim - 364 ) )
+			RETURN
+			    FORMAT ( _ini, "dd/MM/yy" ) & " a " & FORMAT ( _fim, "dd/MM/yy" ) & " vs. "
+			        & FORMAT ( _iniC, "dd/MM/yy" ) & " a " & FORMAT ( _fimC, "dd/MM/yy" )
+			        & "  ·  variação absoluta nos volumes e em p.p. nas taxas"
+		displayFolder: Rótulos
+		lineageTag: c4089821-47b4-4547-9a95-65f3dbfdcc4d
+
 	column Coluna
 		dataType: string
 		isHidden

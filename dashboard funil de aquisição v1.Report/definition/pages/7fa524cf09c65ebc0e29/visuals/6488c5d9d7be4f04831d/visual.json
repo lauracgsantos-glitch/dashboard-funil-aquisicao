@@ -1,0 +1,339 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "6488c5d9d7be4f04831d",
+  "position": {
+    "x": 107,
+    "y": 2520,
+    "z": 304,
+    "height": 560,
+    "width": 1771,
+    "tabOrder": 304
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fato_funil"
+                    }
+                  },
+                  "Property": "location_acronym"
+                }
+              },
+              "queryRef": "fato_funil.location_acronym",
+              "nativeQueryRef": "location_acronym",
+              "displayName": "Sigla"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Nome Unidade"
+                }
+              },
+              "queryRef": "_Medidas.Nome Unidade",
+              "nativeQueryRef": "Nome Unidade",
+              "displayName": "Nome"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Un Visualizacoes"
+                }
+              },
+              "queryRef": "_Medidas.Un Visualizacoes",
+              "nativeQueryRef": "Un Visualizacoes",
+              "displayName": "Visualizações"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Un Visualizacoes Part"
+                }
+              },
+              "queryRef": "_Medidas.Un Visualizacoes Part",
+              "nativeQueryRef": "Un Visualizacoes Part",
+              "displayName": "Part."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Un Visualizacoes Var"
+                }
+              },
+              "queryRef": "_Medidas.Un Visualizacoes Var",
+              "nativeQueryRef": "Un Visualizacoes Var",
+              "displayName": "Var."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Un Leads"
+                }
+              },
+              "queryRef": "_Medidas.Un Leads",
+              "nativeQueryRef": "Un Leads",
+              "displayName": "Leads"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Un Leads Part"
+                }
+              },
+              "queryRef": "_Medidas.Un Leads Part",
+              "nativeQueryRef": "Un Leads Part",
+              "displayName": "Part."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Un Leads Var"
+                }
+              },
+              "queryRef": "_Medidas.Un Leads Var",
+              "nativeQueryRef": "Un Leads Var",
+              "displayName": "Var."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Un Compras"
+                }
+              },
+              "queryRef": "_Medidas.Un Compras",
+              "nativeQueryRef": "Un Compras",
+              "displayName": "Compras"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Un Compras Part"
+                }
+              },
+              "queryRef": "_Medidas.Un Compras Part",
+              "nativeQueryRef": "Un Compras Part",
+              "displayName": "Part."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Un Compras Var"
+                }
+              },
+              "queryRef": "_Medidas.Un Compras Var",
+              "nativeQueryRef": "Un Compras Var",
+              "displayName": "Var."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Un Taxa Vis Leads"
+                }
+              },
+              "queryRef": "_Medidas.Un Taxa Vis Leads",
+              "nativeQueryRef": "Un Taxa Vis Leads",
+              "displayName": "Vis. → Leads"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Un Taxa Vis Leads Var pp"
+                }
+              },
+              "queryRef": "_Medidas.Un Taxa Vis Leads Var pp",
+              "nativeQueryRef": "Un Taxa Vis Leads Var pp",
+              "displayName": "Δ p.p."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Un Taxa Leads Compras"
+                }
+              },
+              "queryRef": "_Medidas.Un Taxa Leads Compras",
+              "nativeQueryRef": "Un Taxa Leads Compras",
+              "displayName": "Leads → Compras"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Un Taxa Leads Compras Var pp"
+                }
+              },
+              "queryRef": "_Medidas.Un Taxa Leads Compras Var pp",
+              "nativeQueryRef": "Un Taxa Leads Compras Var pp",
+              "displayName": "Δ p.p."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Un Taxa Vis Compras"
+                }
+              },
+              "queryRef": "_Medidas.Un Taxa Vis Compras",
+              "nativeQueryRef": "Un Taxa Vis Compras",
+              "displayName": "Vis. → Compras"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Un Taxa Vis Compras Var pp"
+                }
+              },
+              "queryRef": "_Medidas.Un Taxa Vis Compras Var pp",
+              "nativeQueryRef": "Un Taxa Vis Compras Var pp",
+              "displayName": "Δ p.p."
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas"
+                  }
+                },
+                "Property": "Un Visualizacoes"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Unidades'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Part. = unidade ÷ total das unidades filtradas. Var. = diferença absoluta; Δ p.p. = diferença da taxa, ambas vs. o período de comparação. Vis. → só views com unidade (~30% do total): taxas que partem de Visualizações não são comparáveis com as gerais. Leads = Dados pessoais; compras = compra online.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

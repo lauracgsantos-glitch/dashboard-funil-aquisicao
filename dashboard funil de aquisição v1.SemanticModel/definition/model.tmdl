@@ -18,6 +18,7 @@ ref table dim_Etapa
 ref table dim_Calendario
 ref table _Medidas
 ref table dim_Visualizacao
+ref table dim_Comparacao
 
 ref cultureInfo pt-BR
 
