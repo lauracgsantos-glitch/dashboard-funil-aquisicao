@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "6155fe6f34a347fda048",
   "position": {
-    "x": 57.5,
-    "y": 2655,
-    "z": 402,
-    "height": 352.5,
-    "width": 1805,
+    "x": 22.857142857142858,
+    "y": 2640,
+    "z": 7000,
+    "height": 352.85714285714289,
+    "width": 1855.7142857142858,
     "tabOrder": 402
   },
   "visual": {
@@ -1141,6 +1141,36 @@
             "metadata": "_Medidas.Un Compras"
           }
         }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "115.00000660553552D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fato_funil.location_maturity"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "81.28571719754456D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Mat Unidades"
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -1150,7 +1180,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
