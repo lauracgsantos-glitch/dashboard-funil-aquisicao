@@ -52,7 +52,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "visualLink": [
         {
@@ -81,8 +80,10 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   },
   "parentGroupName": "3397a4a763e2992a04c5",
+  "isHidden": true,
   "howCreated": "InsertVisualButton"
 }

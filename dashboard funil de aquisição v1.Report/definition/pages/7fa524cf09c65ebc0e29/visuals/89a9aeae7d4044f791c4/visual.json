@@ -10,7 +10,7 @@
     "tabOrder": 105
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -71,6 +71,24 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fato_funil"
+                  }
+                },
+                "Property": "event_date"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {
@@ -183,5 +201,6 @@
     },
     "drillFilterOtherVisuals": true
   },
-  "parentGroupName": "3397a4a763e2992a04c5"
+  "parentGroupName": "3397a4a763e2992a04c5",
+  "isHidden": true
 }
