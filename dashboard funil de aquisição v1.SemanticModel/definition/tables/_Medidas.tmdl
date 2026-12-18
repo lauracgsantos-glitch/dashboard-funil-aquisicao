@@ -1238,6 +1238,498 @@ table _Medidas
 		displayFolder: Rótulos
 		lineageTag: f37701b4-0227-4304-b08d-34ecd6e80820
 
+	measure 'Nova Compra CPF Validados AA' =
+			IF ( [Filtro Unidade Ativo], BLANK (),
+			     CALCULATE ( [Usuarios AA], fato_funil[event_order] = 5, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Nova compra" ) ) )
+		formatString: #,0
+		displayFolder: Comparações
+		lineageTag: 9e6c4652-a9a7-4b20-bf63-eb2aa97ab1ee
+
+	measure 'Nova Compra Leads AA' =
+			CALCULATE ( [Usuarios AA], fato_funil[event_order] = 6, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Nova compra" ) )
+		formatString: #,0
+		displayFolder: Comparações
+		lineageTag: 16db41d1-4233-4e16-a03d-cfc8f9dcfc88
+
+	measure 'Nova Compra Compras AA' =
+			CALCULATE ( [Usuarios AA], fato_funil[event_order] = 8, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Nova compra" ) )
+		formatString: #,0
+		displayFolder: Comparações
+		lineageTag: 1ecc7bd2-48ca-4d96-834c-9e58134899d7
+
+	measure 'Nova Compra CPF Validados MA' =
+			IF ( [Filtro Unidade Ativo], BLANK (),
+			     CALCULATE ( [Usuarios MA], fato_funil[event_order] = 5, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Nova compra" ) ) )
+		formatString: #,0
+		displayFolder: Comparações
+		lineageTag: 96385015-7e38-4ad5-847c-a43ea5502fb1
+
+	measure 'Nova Compra Leads MA' =
+			CALCULATE ( [Usuarios MA], fato_funil[event_order] = 6, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Nova compra" ) )
+		formatString: #,0
+		displayFolder: Comparações
+		lineageTag: e4d48ece-2a9a-4e73-91ea-a2ff452925a3
+
+	measure 'Nova Compra Compras MA' =
+			CALCULATE ( [Usuarios MA], fato_funil[event_order] = 8, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Nova compra" ) )
+		formatString: #,0
+		displayFolder: Comparações
+		lineageTag: 9f7267f2-49df-49b5-88db-4b6eaf30c10b
+
+	measure 'Recompra CPF Validados AA' =
+			IF ( [Filtro Unidade Ativo], BLANK (),
+			     CALCULATE ( [Usuarios AA], fato_funil[event_order] = 5, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ) ) )
+		formatString: #,0
+		displayFolder: Comparações
+		lineageTag: 4588eae4-0f1d-430b-8ab2-086addc62d3c
+
+	measure 'Recompra Leads AA' =
+			CALCULATE ( [Usuarios AA], fato_funil[event_order] = 6, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ) )
+		formatString: #,0
+		displayFolder: Comparações
+		lineageTag: 207f6c52-cdc3-4ac7-a8bd-0c4a40b69c2f
+
+	measure 'Recompra Compras AA' =
+			CALCULATE ( [Usuarios AA], fato_funil[event_order] = 8, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ) )
+		formatString: #,0
+		displayFolder: Comparações
+		lineageTag: c66a751e-861d-44f6-b2ad-50a56066c543
+
+	measure 'Recompra CPF Validados MA' =
+			IF ( [Filtro Unidade Ativo], BLANK (),
+			     CALCULATE ( [Usuarios MA], fato_funil[event_order] = 5, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ) ) )
+		formatString: #,0
+		displayFolder: Comparações
+		lineageTag: 0a4f3030-fa13-47ab-a716-1da459ae2d4d
+
+	measure 'Recompra Leads MA' =
+			CALCULATE ( [Usuarios MA], fato_funil[event_order] = 6, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ) )
+		formatString: #,0
+		displayFolder: Comparações
+		lineageTag: ff13b121-6673-4bd3-b5b2-de7ee3090c63
+
+	measure 'Recompra Compras MA' =
+			CALCULATE ( [Usuarios MA], fato_funil[event_order] = 8, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ) )
+		formatString: #,0
+		displayFolder: Comparações
+		lineageTag: 340b40a1-f03c-4d2c-a33b-e8e6c4370af2
+
+	measure 'Nova Compra Share CPF Validados AA' =
+			DIVIDE ( [Nova Compra CPF Validados AA], [Nova Compra CPF Validados AA] + [Recompra CPF Validados AA] )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: 7ab7206c-1add-4cda-8a54-3bf26d17ab7e
+
+	measure 'Nova Compra Conversao Digital AA' =
+			DIVIDE ( [Nova Compra Compras AA], [Nova Compra Leads AA] )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: 5568020a-da7a-45f2-b5ab-0c1b440bf461
+
+	measure 'Nova Compra Share CPF Validados MA' =
+			DIVIDE ( [Nova Compra CPF Validados MA], [Nova Compra CPF Validados MA] + [Recompra CPF Validados MA] )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: 67d70c3e-ae2f-46b5-b009-00b660a3e995
+
+	measure 'Nova Compra Conversao Digital MA' =
+			DIVIDE ( [Nova Compra Compras MA], [Nova Compra Leads MA] )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: 30487bb3-9afa-4c3c-8535-b2ce95805a3e
+
+	measure 'Var Nova Compra Leads YoY' =
+			DIVIDE ( [Nova Compra Leads] - [Nova Compra Leads AA], [Nova Compra Leads AA] )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: a6930a85-47f8-40a0-b661-c0f27f8be5ff
+
+	measure 'Var Nova Compra Share CPF Validados YoY pp' =
+			IF ( ISBLANK ( [Nova Compra Share CPF Validados AA] ), BLANK (), ( [Nova Compra Share CPF Validados] - [Nova Compra Share CPF Validados AA] ) * 100 )
+		formatString: 0.0 "pp"
+		displayFolder: Comparações
+		lineageTag: dea149b5-0173-4edb-945e-c6c3f6c27fcb
+
+	measure 'Var Nova Compra Conversao Digital YoY pp' =
+			IF ( ISBLANK ( [Nova Compra Conversao Digital AA] ), BLANK (), ( [Nova Compra Conversao Digital] - [Nova Compra Conversao Digital AA] ) * 100 )
+		formatString: 0.0 "pp"
+		displayFolder: Comparações
+		lineageTag: 0684cead-9c41-4bc6-a637-5cf95cc7bdf9
+
+	measure 'Var Nova Compra Leads MoM' =
+			DIVIDE ( [Nova Compra Leads] - [Nova Compra Leads MA], [Nova Compra Leads MA] )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: 8c868cc5-7a36-492d-8298-2ffa25c06f77
+
+	measure 'Var Nova Compra Share CPF Validados MoM pp' =
+			IF ( ISBLANK ( [Nova Compra Share CPF Validados MA] ), BLANK (), ( [Nova Compra Share CPF Validados] - [Nova Compra Share CPF Validados MA] ) * 100 )
+		formatString: 0.0 "pp"
+		displayFolder: Comparações
+		lineageTag: 6331a253-788d-41c8-ac2a-70a8ded9e181
+
+	measure 'Var Nova Compra Conversao Digital MoM pp' =
+			IF ( ISBLANK ( [Nova Compra Conversao Digital MA] ), BLANK (), ( [Nova Compra Conversao Digital] - [Nova Compra Conversao Digital MA] ) * 100 )
+		formatString: 0.0 "pp"
+		displayFolder: Comparações
+		lineageTag: 6ed10ad9-75a9-4385-98d2-ac83ba71b493
+
+	measure 'Txt Nova Compra Share CPF Validados YoY' =
+			VAR _base = [Nova Compra Share CPF Validados]
+			VAR _v = [Var Nova Compra Share CPF Validados YoY pp]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p."
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 7390d799-bc48-4215-977a-8e93f8dbf567
+
+	measure 'Cor Nova Compra Share CPF Validados YoY' =
+			"#898781"   -- participação: sem leitura de bom/ruim (cinza)
+		displayFolder: Rótulos\KPIs
+		lineageTag: cc559a0d-175f-430d-8e0f-561cec7af076
+
+	measure 'Txt Nova Compra Share CPF Validados MoM' =
+			VAR _base = [Nova Compra Share CPF Validados]
+			VAR _v = [Var Nova Compra Share CPF Validados MoM pp]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p."
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 489c8e63-214f-42c0-a7c0-699fd909033e
+
+	measure 'Cor Nova Compra Share CPF Validados MoM' =
+			"#898781"   -- participação: sem leitura de bom/ruim (cinza)
+		displayFolder: Rótulos\KPIs
+		lineageTag: 6c1d1cda-e984-4424-a957-3c4372c9eb3f
+
+	measure 'Txt Nova Compra Leads YoY' =
+			VAR _base = [Nova Compra Leads]
+			VAR _v = [Var Nova Compra Leads YoY]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0%" ),
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0%" ),
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0%" )
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: d577ff55-c07f-45f3-b8ee-d3a48db13c32
+
+	measure 'Cor Nova Compra Leads YoY' =
+			VAR _v = IF ( ISBLANK ( [Nova Compra Leads] ), BLANK (), [Var Nova Compra Leads YoY] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781",
+			        _v > 0, "#0CA30C",
+			        "#D03B3B"
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: cc6fe25b-b31e-4f2e-9f5e-1264a6c44acc
+
+	measure 'Txt Nova Compra Leads MoM' =
+			VAR _base = [Nova Compra Leads]
+			VAR _v = [Var Nova Compra Leads MoM]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0%" ),
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0%" ),
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0%" )
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: cce4215d-2e99-469f-919d-6810fe6bef9b
+
+	measure 'Cor Nova Compra Leads MoM' =
+			VAR _v = IF ( ISBLANK ( [Nova Compra Leads] ), BLANK (), [Var Nova Compra Leads MoM] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781",
+			        _v > 0, "#0CA30C",
+			        "#D03B3B"
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 5ddfb077-9924-4d2b-b078-48fccfeb863a
+
+	measure 'Txt Nova Compra Conversao Digital YoY' =
+			VAR _base = [Nova Compra Conversao Digital]
+			VAR _v = [Var Nova Compra Conversao Digital YoY pp]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p."
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 4a724b29-c0f3-4b9f-bcfd-db1fe4008df8
+
+	measure 'Cor Nova Compra Conversao Digital YoY' =
+			VAR _v = IF ( ISBLANK ( [Nova Compra Conversao Digital] ), BLANK (), [Var Nova Compra Conversao Digital YoY pp] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781",
+			        _v > 0, "#0CA30C",
+			        "#D03B3B"
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 313b718b-1e3e-402a-87ee-f039c5917e38
+
+	measure 'Txt Nova Compra Conversao Digital MoM' =
+			VAR _base = [Nova Compra Conversao Digital]
+			VAR _v = [Var Nova Compra Conversao Digital MoM pp]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p."
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: c0b379b6-8e75-46b2-8e2f-68064240acad
+
+	measure 'Cor Nova Compra Conversao Digital MoM' =
+			VAR _v = IF ( ISBLANK ( [Nova Compra Conversao Digital] ), BLANK (), [Var Nova Compra Conversao Digital MoM pp] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781",
+			        _v > 0, "#0CA30C",
+			        "#D03B3B"
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 628aef88-db52-47d9-9d8f-bf1c403fe4c8
+
+	measure 'Recompra Share CPF Validados AA' =
+			DIVIDE ( [Recompra CPF Validados AA], [Nova Compra CPF Validados AA] + [Recompra CPF Validados AA] )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: d8a8f3e1-a6db-4260-afa5-6659679a0338
+
+	measure 'Recompra Conversao Digital AA' =
+			DIVIDE ( [Recompra Compras AA], [Recompra Leads AA] )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: f205570a-f5f6-46b5-b160-fda34574fa9a
+
+	measure 'Recompra Share CPF Validados MA' =
+			DIVIDE ( [Recompra CPF Validados MA], [Nova Compra CPF Validados MA] + [Recompra CPF Validados MA] )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: 53f52368-674d-44e3-b9ff-05f9271bee38
+
+	measure 'Recompra Conversao Digital MA' =
+			DIVIDE ( [Recompra Compras MA], [Recompra Leads MA] )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: 8f5f85f8-f1ce-4c9d-8478-727a79224066
+
+	measure 'Var Recompra Leads YoY' =
+			DIVIDE ( [Recompra Leads] - [Recompra Leads AA], [Recompra Leads AA] )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: 36fa0bf6-af63-4786-b28a-7ee2a0151fb7
+
+	measure 'Var Recompra Share CPF Validados YoY pp' =
+			IF ( ISBLANK ( [Recompra Share CPF Validados AA] ), BLANK (), ( [Recompra Share CPF Validados] - [Recompra Share CPF Validados AA] ) * 100 )
+		formatString: 0.0 "pp"
+		displayFolder: Comparações
+		lineageTag: 9af923df-c190-4907-b0ff-e60a82376b6a
+
+	measure 'Var Recompra Conversao Digital YoY pp' =
+			IF ( ISBLANK ( [Recompra Conversao Digital AA] ), BLANK (), ( [Recompra Conversao Digital] - [Recompra Conversao Digital AA] ) * 100 )
+		formatString: 0.0 "pp"
+		displayFolder: Comparações
+		lineageTag: 3f12106f-8422-4378-a9a0-cf98f029d5e8
+
+	measure 'Var Recompra Leads MoM' =
+			DIVIDE ( [Recompra Leads] - [Recompra Leads MA], [Recompra Leads MA] )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: 6175b8d2-ac04-4e30-8d51-7cd5aab862ad
+
+	measure 'Var Recompra Share CPF Validados MoM pp' =
+			IF ( ISBLANK ( [Recompra Share CPF Validados MA] ), BLANK (), ( [Recompra Share CPF Validados] - [Recompra Share CPF Validados MA] ) * 100 )
+		formatString: 0.0 "pp"
+		displayFolder: Comparações
+		lineageTag: 5a7a2121-bda4-45a5-8ab7-21ecaa0db810
+
+	measure 'Var Recompra Conversao Digital MoM pp' =
+			IF ( ISBLANK ( [Recompra Conversao Digital MA] ), BLANK (), ( [Recompra Conversao Digital] - [Recompra Conversao Digital MA] ) * 100 )
+		formatString: 0.0 "pp"
+		displayFolder: Comparações
+		lineageTag: 103c2d36-bea7-4143-9983-58005fac6d2d
+
+	measure 'Txt Recompra Share CPF Validados YoY' =
+			VAR _base = [Recompra Share CPF Validados]
+			VAR _v = [Var Recompra Share CPF Validados YoY pp]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p."
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 5b7d0ff0-e0c9-40cd-9eb5-861221fe9bc4
+
+	measure 'Cor Recompra Share CPF Validados YoY' =
+			"#898781"   -- participação: sem leitura de bom/ruim (cinza)
+		displayFolder: Rótulos\KPIs
+		lineageTag: 10e3629b-74a2-499a-a483-49263fe17bb3
+
+	measure 'Txt Recompra Share CPF Validados MoM' =
+			VAR _base = [Recompra Share CPF Validados]
+			VAR _v = [Var Recompra Share CPF Validados MoM pp]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p."
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 9baecc64-9e28-4f51-a88b-963c3a2be2a5
+
+	measure 'Cor Recompra Share CPF Validados MoM' =
+			"#898781"   -- participação: sem leitura de bom/ruim (cinza)
+		displayFolder: Rótulos\KPIs
+		lineageTag: 486eb564-572b-40c6-8606-0482f188fb27
+
+	measure 'Txt Recompra Leads YoY' =
+			VAR _base = [Recompra Leads]
+			VAR _v = [Var Recompra Leads YoY]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0%" ),
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0%" ),
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0%" )
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: e50131f1-864f-4d7c-b278-59d22cc7b0a3
+
+	measure 'Cor Recompra Leads YoY' =
+			VAR _v = IF ( ISBLANK ( [Recompra Leads] ), BLANK (), [Var Recompra Leads YoY] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781",
+			        _v > 0, "#0CA30C",
+			        "#D03B3B"
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 56538454-327d-4157-8abe-eb826e4fe54d
+
+	measure 'Txt Recompra Leads MoM' =
+			VAR _base = [Recompra Leads]
+			VAR _v = [Var Recompra Leads MoM]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0%" ),
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0%" ),
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0%" )
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: fa1bea2e-ac0c-4eee-8bf3-bed0a3fa0b5a
+
+	measure 'Cor Recompra Leads MoM' =
+			VAR _v = IF ( ISBLANK ( [Recompra Leads] ), BLANK (), [Var Recompra Leads MoM] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781",
+			        _v > 0, "#0CA30C",
+			        "#D03B3B"
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 054bd345-8997-4474-9dd4-6f28505de96b
+
+	measure 'Txt Recompra Conversao Digital YoY' =
+			VAR _base = [Recompra Conversao Digital]
+			VAR _v = [Var Recompra Conversao Digital YoY pp]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p."
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: a46f335e-06b0-48d5-a054-ec8b0f36335d
+
+	measure 'Cor Recompra Conversao Digital YoY' =
+			VAR _v = IF ( ISBLANK ( [Recompra Conversao Digital] ), BLANK (), [Var Recompra Conversao Digital YoY pp] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781",
+			        _v > 0, "#0CA30C",
+			        "#D03B3B"
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 04b1441e-ff35-4409-bdfe-3835b1235bfb
+
+	measure 'Txt Recompra Conversao Digital MoM' =
+			VAR _base = [Recompra Conversao Digital]
+			VAR _v = [Var Recompra Conversao Digital MoM pp]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p."
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 42fed099-04d1-4831-bbdb-1f26ab82ddba
+
+	measure 'Cor Recompra Conversao Digital MoM' =
+			VAR _v = IF ( ISBLANK ( [Recompra Conversao Digital] ), BLANK (), [Var Recompra Conversao Digital MoM pp] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781",
+			        _v > 0, "#0CA30C",
+			        "#D03B3B"
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 0541bdcb-5416-41a5-b967-01c9b200e721
+
 	column Coluna
 		dataType: string
 		isHidden
