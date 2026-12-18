@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "a5633639392ce673d7d9",
   "position": {
-    "x": 414.28571428571433,
-    "y": 334.28571428571433,
+    "x": 468.57142857142861,
+    "y": 331.42857142857144,
     "z": 0,
     "height": 494.28571428571433,
     "width": 1045.7142857142858,
@@ -42,11 +42,11 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Usuarios"
+                  "Property": "Usuarios Etapa"
                 }
               },
-              "queryRef": "_Medidas.Usuarios",
-              "nativeQueryRef": "Usuarios"
+              "queryRef": "_Medidas.Usuarios Etapa",
+              "nativeQueryRef": "Usuarios Etapa"
             }
           ]
         }
@@ -57,7 +57,21 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "0065b34b9bc36bcea0c0",
+        "name": "475e1bdbb753ba1da5e0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Usuarios Etapa"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "89eec54f404735b07891",
         "field": {
           "Column": {
             "Expression": {
@@ -69,20 +83,6 @@
           }
         },
         "type": "Categorical"
-      },
-      {
-        "name": "f5d989e50bb9d5b4424a",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Usuarios"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }
