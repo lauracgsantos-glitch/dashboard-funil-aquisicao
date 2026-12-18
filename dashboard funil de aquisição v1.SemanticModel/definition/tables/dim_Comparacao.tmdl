@@ -3,10 +3,10 @@ table dim_Comparacao
 
 	column Comparação
 		dataType: string
-		sortByColumn: Ordem
 		lineageTag: a81d90db-0655-4316-a87a-ca2c7cf1d3d9
 		summarizeBy: none
 		sourceColumn: [Comparação]
+		sortByColumn: Ordem
 
 		annotation SummarizationSetBy = Automatic
 

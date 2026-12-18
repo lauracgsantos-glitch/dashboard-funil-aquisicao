@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "0d4ec6868f014ebe9129",
   "position": {
-    "x": 107,
-    "y": 2390,
+    "x": 108,
+    "y": 2506,
     "z": 301,
-    "height": 70,
+    "height": 58,
     "width": 1300,
     "tabOrder": 301
   },
@@ -21,9 +21,9 @@
                   {
                     "value": "Desempenho por unidade",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "DM Sans",
                       "fontSize": "16pt",
-                      "fontWeight": "bold",
                       "color": "#111111"
                     }
                   }
@@ -36,7 +36,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
-                      "color": "#52514E"
+                      "color": "#52514e"
                     }
                   }
                 ]

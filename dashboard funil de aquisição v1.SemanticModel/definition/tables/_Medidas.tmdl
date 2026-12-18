@@ -2171,8 +2171,7 @@ table _Medidas
 		displayFolder: Rótulos
 		lineageTag: e68fbe3f-b9b5-4fc3-88e2-3602ee864f73
 
-	measure 'Comparacao Unidades' =
-			SELECTEDVALUE ( dim_Comparacao[Comparação], "Ano anterior" )   -- sem seleção = ano anterior (padrão do mockup)
+	measure 'Comparacao Unidades' = SELECTEDVALUE ( dim_Comparacao[Comparação], "Ano anterior" )   -- sem seleção = ano anterior (padrão do mockup)
 		displayFolder: Unidades
 		lineageTag: d7d50fcd-e547-41b3-83cd-23c7a33c8b70
 
@@ -2182,14 +2181,12 @@ table _Medidas
 		displayFolder: Unidades
 		lineageTag: 7b028e62-1e33-4db1-8778-368119fb849e
 
-	measure 'Un Visualizacoes' =
-			[Usr 01 View Item]
+	measure 'Un Visualizacoes' = [Usr 01 View Item]
 		formatString: #,0
 		displayFolder: Unidades
 		lineageTag: d79ec5a6-38ec-44ce-9bbb-8522bed108e8
 
-	measure 'Un Visualizacoes Part' =
-			DIVIDE ( [Un Visualizacoes], CALCULATE ( [Un Visualizacoes], ALLSELECTED ( fato_funil[location_acronym], fato_funil[location_name] ) ) )
+	measure 'Un Visualizacoes Part' = DIVIDE ( [Un Visualizacoes], CALCULATE ( [Un Visualizacoes], ALLSELECTED ( fato_funil[location_acronym], fato_funil[location_name] ) ) )
 		formatString: 0.0%
 		displayFolder: Unidades
 		lineageTag: 9da9cd3e-ba73-410b-84f4-eecb5671878a
@@ -2208,14 +2205,12 @@ table _Medidas
 		displayFolder: Unidades
 		lineageTag: 2fb90cf0-f3ab-4174-9ead-8c989062b99c
 
-	measure 'Un Leads' =
-			[Usr 06 Add Person Info 2]
+	measure 'Un Leads' = [Usr 06 Add Person Info 2]
 		formatString: #,0
 		displayFolder: Unidades
 		lineageTag: 057a47fe-18d6-4ddc-83d7-131ed295c550
 
-	measure 'Un Leads Part' =
-			DIVIDE ( [Un Leads], CALCULATE ( [Un Leads], ALLSELECTED ( fato_funil[location_acronym], fato_funil[location_name] ) ) )
+	measure 'Un Leads Part' = DIVIDE ( [Un Leads], CALCULATE ( [Un Leads], ALLSELECTED ( fato_funil[location_acronym], fato_funil[location_name] ) ) )
 		formatString: 0.0%
 		displayFolder: Unidades
 		lineageTag: e05890ac-c9fe-4234-b468-6b5a9d5e940a
@@ -2234,14 +2229,12 @@ table _Medidas
 		displayFolder: Unidades
 		lineageTag: ed46dcfb-523e-4dcf-9e0d-bc98abb419c1
 
-	measure 'Un Compras' =
-			[Usr 08 Purchase]
+	measure 'Un Compras' = [Usr 08 Purchase]
 		formatString: #,0
 		displayFolder: Unidades
 		lineageTag: 14930329-62f7-4763-9bbe-3ccfbfb16819
 
-	measure 'Un Compras Part' =
-			DIVIDE ( [Un Compras], CALCULATE ( [Un Compras], ALLSELECTED ( fato_funil[location_acronym], fato_funil[location_name] ) ) )
+	measure 'Un Compras Part' = DIVIDE ( [Un Compras], CALCULATE ( [Un Compras], ALLSELECTED ( fato_funil[location_acronym], fato_funil[location_name] ) ) )
 		formatString: 0.0%
 		displayFolder: Unidades
 		lineageTag: 61d873e2-a54b-4e6c-938e-fc74d78500fe
@@ -2260,8 +2253,7 @@ table _Medidas
 		displayFolder: Unidades
 		lineageTag: 80477949-908f-4cd2-9c93-2588e9cd34a1
 
-	measure 'Un Taxa Vis Leads' =
-			DIVIDE ( [Un Leads], [Un Visualizacoes] )
+	measure 'Un Taxa Vis Leads' = DIVIDE ( [Un Leads], [Un Visualizacoes] )
 		formatString: 0.0%
 		displayFolder: Unidades
 		lineageTag: 2ed9840d-63b8-4d49-9511-7ee02b0c9907
@@ -2273,8 +2265,7 @@ table _Medidas
 		displayFolder: Unidades
 		lineageTag: e2753bf9-4d91-4506-a0ba-bef31889211f
 
-	measure 'Un Taxa Leads Compras' =
-			DIVIDE ( [Un Compras], [Un Leads] )
+	measure 'Un Taxa Leads Compras' = DIVIDE ( [Un Compras], [Un Leads] )
 		formatString: 0.0%
 		displayFolder: Unidades
 		lineageTag: 0a5c3326-d923-4731-a2d6-1f8b7ce198f7
@@ -2286,8 +2277,7 @@ table _Medidas
 		displayFolder: Unidades
 		lineageTag: 92d33487-d76b-45bd-9c4f-850056a05f92
 
-	measure 'Un Taxa Vis Compras' =
-			DIVIDE ( [Un Compras], [Un Visualizacoes] )
+	measure 'Un Taxa Vis Compras' = DIVIDE ( [Un Compras], [Un Visualizacoes] )
 		formatString: 0.0%
 		displayFolder: Unidades
 		lineageTag: 600dcac9-eb93-49d8-a428-0c1594cc3291

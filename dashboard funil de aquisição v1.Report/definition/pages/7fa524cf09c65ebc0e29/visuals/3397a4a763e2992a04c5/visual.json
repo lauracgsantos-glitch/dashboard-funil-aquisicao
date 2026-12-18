@@ -12,5 +12,6 @@
   "visualGroup": {
     "displayName": "Recompra Detalhe",
     "groupMode": "ScaleMode"
-  }
+  },
+  "isHidden": true
 }

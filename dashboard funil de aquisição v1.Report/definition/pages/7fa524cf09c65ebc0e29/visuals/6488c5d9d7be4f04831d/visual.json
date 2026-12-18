@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "6488c5d9d7be4f04831d",
   "position": {
-    "x": 107,
-    "y": 2520,
+    "x": 106,
+    "y": 2562,
     "z": 304,
-    "height": 560,
-    "width": 1771,
+    "height": 552,
+    "width": 1770,
     "tabOrder": 304
   },
   "visual": {
@@ -335,5 +335,285 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "296280bf6524380dcb8d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fato_funil"
+              }
+            },
+            "Property": "location_acronym"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "882f1789bcd238701e13",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Nome Unidade"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "_",
+              "Entity": "_Medidas",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "Comparison": {
+                      "ComparisonKind": 0,
+                      "Left": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "_"
+                            }
+                          },
+                          "Property": "Nome Unidade"
+                        }
+                      },
+                      "Right": {
+                        "Literal": {
+                          "Value": "'Sem unidade'"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "da62b4019d02e2e01193",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Un Visualizacoes"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7b45eee6bc8a05060d03",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Un Visualizacoes Part"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "2941c63c312150a0a46d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Un Visualizacoes Var"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "3a093439ae24725a50be",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Un Leads"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "4070224f0d02cb2cea53",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Un Leads Part"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "18375679ba25c6cde00d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Un Leads Var"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "0582da910356cc950e86",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Un Compras"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "fb65393014e60b068e7e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Un Compras Part"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "012afa9546e7c4c03213",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Un Compras Var"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "2512f52e307040498eb5",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Un Taxa Vis Leads"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "8a5d3e2ad79a0a410a63",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Un Taxa Vis Leads Var pp"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "c0310303a3126c7001e7",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Un Taxa Leads Compras"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "5ed471fa306a08b9ba30",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Un Taxa Leads Compras Var pp"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "9f88c8a1a570aed82309",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Un Taxa Vis Compras"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "911bc110926710300978",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Un Taxa Vis Compras Var pp"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }
