@@ -2825,6 +2825,42 @@ table _Medidas
 		displayFolder: Rótulos\Cores Unidades
 		lineageTag: 5ce89870-cb3d-4d0f-b295-85d215da2130
 
+	/// Técnica. Usuários da etapa anterior no funil geral (01→02→03→05), base da conversão e do abandono por etapa. Usuários únicos (não somar entre dias, semanas ou meses).
+	measure 'Usuarios Etapa Anterior' =
+			SWITCH (
+			    SELECTEDVALUE ( dim_Etapa[event_order] ),
+			    2, [Usr 01 View Item],
+			    3, [Usr 02 Add To Cart],
+			    5, [Usr 03 Begin Checkout]
+			)
+		formatString: #,0
+		displayFolder: Funil
+		lineageTag: 15b45e44-1d99-4ed0-9f2c-bdf9424de4df
+
+	/// Conversão de cada etapa do funil geral sobre a anterior: usuários da etapa ÷ usuários da etapa anterior (01→02→03→05). Em branco na primeira etapa.
+	measure 'Conversao Etapa' =
+			DIVIDE ( [Usuarios Etapa], [Usuarios Etapa Anterior] )
+		formatString: 0.0%
+		displayFolder: Funil
+		lineageTag: 48773e63-f669-41f7-937e-2732f01324b6
+
+	/// Abandono de cada etapa do funil geral sobre a anterior: 1 − conversão da etapa.
+	measure 'Abandono Etapa %' =
+			VAR _c = [Conversao Etapa]
+			RETURN IF ( ISBLANK ( _c ), BLANK (), 1 - _c )
+		formatString: 0.0%
+		displayFolder: Funil
+		lineageTag: d8ae00fe-a327-412d-a7b1-931d781dc145
+
+	/// Abandono em volume no funil geral: usuários da etapa anterior − usuários da etapa. Usuários únicos (não somar entre dias, semanas ou meses).
+	measure 'Abandono Etapa' =
+			VAR _a = [Usuarios Etapa Anterior]
+			VAR _e = [Usuarios Etapa]
+			RETURN IF ( ISBLANK ( _a ) || ISBLANK ( _e ), BLANK (), _a - _e )
+		formatString: #,0
+		displayFolder: Funil
+		lineageTag: 8a6544b6-24cb-40ee-bf89-73cb2d01863b
+
 	column Coluna
 		dataType: string
 		isHidden

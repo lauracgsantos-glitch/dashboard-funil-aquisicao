@@ -3,7 +3,7 @@
   "name": "a5633639392ce673d7d9",
   "position": {
     "x": 22.857142857142858,
-    "y": 448.57142857142861,
+    "y": 448.5714285714286,
     "z": 9000,
     "height": 520,
     "width": 1225,
@@ -46,7 +46,57 @@
                 }
               },
               "queryRef": "_Medidas.Usuarios Etapa",
-              "nativeQueryRef": "Usuarios Etapa"
+              "nativeQueryRef": "Usuarios Etapa",
+              "displayName": "Usuários"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conversao Etapa"
+                }
+              },
+              "queryRef": "_Medidas.Conversao Etapa",
+              "nativeQueryRef": "Conversao Etapa",
+              "displayName": "Conversão da etapa anterior"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Abandono Etapa %"
+                }
+              },
+              "queryRef": "_Medidas.Abandono Etapa %",
+              "nativeQueryRef": "Abandono Etapa %",
+              "displayName": "Abandono %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Abandono Etapa"
+                }
+              },
+              "queryRef": "_Medidas.Abandono Etapa",
+              "nativeQueryRef": "Abandono Etapa",
+              "displayName": "Abandono (usuários)"
             }
           ]
         }
