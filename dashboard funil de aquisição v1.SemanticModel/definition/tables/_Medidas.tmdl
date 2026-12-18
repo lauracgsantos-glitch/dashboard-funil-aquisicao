@@ -2178,7 +2178,7 @@ table _Medidas
 
 	measure 'Nome Unidade' =
 			-- nome exibido ao lado da sigla (a chave é a sigla; SBRSCISJS01 tem 2 nomes)
-			IF ( HASONEVALUE ( fato_funil[location_acronym] ), IF ( ISBLANK ( SELECTEDVALUE ( fato_funil[location_acronym] ) ), "Sem unidade", MAX ( fato_funil[location_name] ) ) )
+			IF ( HASONEVALUE ( fato_funil[location_acronym] ), IF ( SELECTEDVALUE ( fato_funil[location_acronym] ) = BLANK (), "Sem unidade", MAX ( fato_funil[location_name] ) ) )
 		displayFolder: Unidades
 		lineageTag: 7b028e62-1e33-4db1-8778-368119fb849e
 
