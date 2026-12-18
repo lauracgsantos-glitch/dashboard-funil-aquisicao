@@ -2860,71 +2860,35 @@ table _Medidas
 		displayFolder: Funil
 		lineageTag: 8a6544b6-24cb-40ee-bf89-73cb2d01863b
 
-	/// Técnica, só para exibição: HTML do funil geral (01→02→03→05) com usuários, conversão e abandono por etapa, para o visual HTML Content. Não usar para responder perguntas.
-	measure 'HTML Funil Comum' =
-			-- funil geral (01 → 02 → 03 → 05) no formato do mockup; renderizado pelo visual HTML Content
-			VAR _t =
-			    ADDCOLUMNS (
-			        FILTER ( ALL ( dim_Etapa ), dim_Etapa[event_order] IN { 1, 2, 3, 5 } ),
-			        "@u", [Usuarios Etapa],
-			        "@c", [Conversao Etapa],
-			        "@a", [Abandono Etapa %],
-			        "@v", [Abandono Etapa]
+	/// Técnica, só para exibição: cor das barras do funil geral; a etapa com maior abandono % do trecho fica em vermelho. Não usar para responder perguntas.
+	measure 'Cor Funil Etapa' =
+			VAR _ab = [Abandono Etapa %]
+			VAR _max =
+			    CALCULATE (
+			        MAXX ( ADDCOLUMNS ( VALUES ( dim_Etapa[event_order] ), "@ab", [Abandono Etapa %] ), [@ab] ),
+			        REMOVEFILTERS ( dim_Etapa )
 			    )
-			VAR _max = MAXX ( _t, [@u] )
-			VAR _pior = MAXX ( _t, [@a] )
-			VAR _cols = "display:grid;grid-template-columns:minmax(150px,1.2fr) minmax(140px,3fr) 84px 84px 84px;column-gap:12px;align-items:center;padding:0 8px;"
-			VAR _head =
-			    "<div style='" & _cols & "height:22px;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:#6b6b6b;font-weight:700;border-bottom:1px solid #e2e2de'>"
-			        & "<div>Etapa</div><div></div><div style='text-align:right'>Usuários</div><div style='text-align:right'>Conversão</div><div style='text-align:right'>Abandono</div></div>"
-			VAR _rows =
-			    CONCATENATEX (
-			        _t,
-			        VAR _u = [@u]
-			        VAR _c = [@c]
-			        VAR _a = [@a]
-			        VAR _w = NOT ISBLANK ( _a ) && _a = _pior
-			        VAR _first = dim_Etapa[event_order] = 1
-			        VAR _pct = SUBSTITUTE ( FORMAT ( MAX ( 1.5, DIVIDE ( _u, _max ) * 100 ), "0.0" ), ",", "." )
-			        VAR _bar =
-			            IF (
-			                ISBLANK ( _u ),
-			                "<div style='height:100%;width:100%;border-radius:4px;background:repeating-linear-gradient(45deg,rgba(27,27,27,.14) 0 4px,transparent 4px 8px)'></div>",
-			                "<div style='height:100%;width:" & _pct & "%;min-width:4px;border-radius:4px;background:#FFC409'></div>"
-			            )
-			        VAR _cv =
-			            IF ( _first, "<div style='text-align:right;color:#6b6b6b;font-size:11.5px'>base</div>",
-			                IF ( ISBLANK ( _c ), "<div style='text-align:right;color:#6b6b6b;font-size:11.5px'>n/d</div>",
-			                    "<div style='text-align:right;font-weight:600;font-size:13px'>" & FORMAT ( _c, "0.0%" ) & "</div>" ) )
-			        VAR _ab =
-			            IF ( _first, "<div style='text-align:right;color:#6b6b6b;font-size:11.5px'>—</div>",
-			                IF ( ISBLANK ( _a ), "<div style='text-align:right;color:#6b6b6b;font-size:11.5px'>n/d</div>",
-			                    "<div style='text-align:right;font-size:12.5px;" & IF ( _w, "color:#c8312b;font-weight:700", "color:#6b6b6b" ) & "'>" & FORMAT ( _a, "0.0%" ) & "</div>" ) )
-			        VAR _tip =
-			            dim_Etapa[Etapa] & " · " & MID ( dim_Etapa[Evento], 4, 50 ) & " | Usuários: " & IF ( ISBLANK ( _u ), "n/d", FORMAT ( _u, "#,0" ) )
-			                & IF ( _first || ISBLANK ( _a ), "", " | Abandono: −" & FORMAT ( [@v], "#,0" ) & " usuários (" & FORMAT ( _a, "0.0%" ) & ")" & IF ( _w, " · maior perda do trecho", "" ) )
-			        RETURN
-			            "<div title='" & _tip & "' style='" & _cols & "height:30px;border-bottom:1px solid #e2e2de;"
-			                & IF ( _w, "background:rgba(255,196,9,.16);box-shadow:inset 3px 0 0 #FFC409;", "" ) & "'>"
-			                & "<div style='display:flex;align-items:baseline;gap:8px;overflow:hidden;white-space:nowrap'>"
-			                & "<b style='font-size:13px;font-weight:600'>" & dim_Etapa[Etapa] & "</b>"
-			                & "<code style='font-size:10.5px;color:#6b6b6b'>" & MID ( dim_Etapa[Evento], 4, 50 ) & "</code></div>"
-			                & "<div style='display:flex;justify-content:center;align-items:center;height:18px;background:rgba(27,27,27,.05);border-radius:4px'>" & _bar & "</div>"
-			                & "<div style='text-align:right;font-weight:700;font-size:13.5px'>" & IF ( ISBLANK ( _u ), "n/d", FORMAT ( _u, "#,0" ) ) & "</div>"
-			                & _cv & _ab & "</div>",
-			        "",
-			        dim_Etapa[event_order], ASC
-			    )
-			VAR _key =
-			    "<div style='display:flex;gap:6px 14px;flex-wrap:wrap;font-size:11.5px;color:#6b6b6b;margin-bottom:8px'>"
-			        & "<span style='display:inline-flex;align-items:center;gap:5px'><i style='width:11px;height:11px;border-radius:3px;display:inline-block;background:#FFC409'></i>Recorrido comum</span>"
-			        & "<span style='display:inline-flex;align-items:center;gap:5px'><i style='width:11px;height:11px;border-radius:2px;display:inline-block;background:rgba(255,196,9,.22);box-shadow:inset 3px 0 0 #FFC409'></i>Maior abandono do trecho</span></div>"
-			VAR _note =
-			    "<p style='font-size:11.5px;color:#6b6b6b;margin:8px 0 0'>Conversão = usuários da etapa ÷ etapa anterior; abandono = 1 − conversão (o volume aparece ao passar o mouse). Barras proporcionais a Visualizou academia.</p>"
 			RETURN
-			    "<div style='font-family:""Segoe UI"",sans-serif;color:#1b1b1b;font-variant-numeric:tabular-nums'>" & _key & _head & _rows & _note & "</div>"
+			    IF ( NOT ISBLANK ( _ab ) && _ab = _max, "#BF3F00", "#FFC409" )
 		displayFolder: Rótulos
-		lineageTag: e83f2102-c157-4fa9-be00-25b953880306
+		lineageTag: bdb574df-b446-4318-8a27-4e12007170fc
+
+	/// Técnica, texto de rótulo do funil geral: etapa com maior abandono e o percentual. Não usar para responder perguntas.
+	measure 'Rotulo Maior Abandono' =
+			VAR _t =
+			    CALCULATE (
+			        ADDCOLUMNS ( VALUES ( dim_Etapa[Etapa] ), "@ab", [Abandono Etapa %] ),
+			        REMOVEFILTERS ( dim_Etapa )
+			    )
+			VAR _top = TOPN ( 1, FILTER ( _t, NOT ISBLANK ( [@ab] ) ), [@ab], DESC )
+			RETURN
+			    IF (
+			        ISEMPTY ( _top ),
+			        "Conversão e abandono: passe o mouse nas barras",
+			        "Em vermelho, o maior abandono do trecho: " & MAXX ( _top, dim_Etapa[Etapa] ) & " (" & FORMAT ( MAXX ( _top, [@ab] ), "0.0%" ) & " de abandono). Conversão e abandono: passe o mouse nas barras"
+			    )
+		displayFolder: Rótulos
+		lineageTag: d598e451-43d3-4301-a8c7-5db7e538ea89
 
 	column Coluna
 		dataType: string
