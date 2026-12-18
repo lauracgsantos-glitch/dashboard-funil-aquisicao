@@ -74,7 +74,7 @@ Definições:
 Conversão entre etapas = usuários da etapa ÷ usuários da etapa anterior (anterior = a etapa anterior disponível).
 Abandono = etapa anterior − etapa atual (volume) e 1 − conversão (%).
 Conversão por jornada = 08_purchase ÷ 05_document_validation da jornada, com validate = true.
-Conversão geral = 08_purchase (nova + recompra) ÷ 01_view_item. Compras sem jornada ("Não identificado", ~2,5%) ficam fora do cartão de conversão geral e o total aparece ao lado como nota.
+Conversão geral = 08_purchase (todas as compras, inclusive sem jornada) ÷ 01_view_item. [CONFIRMADO pela Laura em 18/12/2026, "por enquanto"]. Compras sem jornada ("Não identificado", ~2,5%) aparecem ao lado do card Compras novos × recompra.
 Leads = usuários em 06_add_person_info_2.
 Compras online = usuários em 08_purchase. Novos × recompra = por journey_negocio.
 3.4 Filtros e disponibilidade de etapas
@@ -145,7 +145,7 @@ Dados / modelo
 Importação crua de cm3_ga4_events_funnel_pbi concluída sem erro de conversão.
 Cartão de reconciliação (mês 2026-11-01, granularity = month, soma de users): etapa 8 = 54.060; etapa 1 = 3.057.194; etapa 5 = 156.310.
 Funil por jornada (nov/2026), validate=true: nova compra 57.973 → 55.995 → 27.302 → 26.849 (etapas 05→08); recompra livre 60.463 → 46.032 → 25.981 → 25.747; recompra bloqueada na 05: 20.426.
-Compras sem jornada = 1.339 em nov/2026, exibidas como nota ao lado da conversão geral.
+Compras sem jornada = 1.339 em nov/2026, exibidas ao lado do card Compras novos × recompra.
 Para um período de mês inteiro, o dashboard usa linhas month e mostra "totais calculados por: mês"; para semanas inteiras, week; senão day.
 Nenhuma medida soma linhas de granularidades diferentes.
 

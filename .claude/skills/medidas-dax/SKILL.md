@@ -130,8 +130,8 @@ Compras Novos = CALCULATE ( [Usr 08 Purchase], fato_funil[journey_negocio] = "No
 Compras Recompra = CALCULATE ( [Usr 08 Purchase], fato_funil[journey_negocio] = "Recompra" )
 Compras Sem Jornada = CALCULATE ( [Usr 08 Purchase], fato_funil[journey_negocio] = "Não identificado" )  -- 1.339 nov/2026
 
-Conversao Geral =   -- sem as compras sem jornada (nota ao lado com [Compras Sem Jornada])
-DIVIDE ( [Compras Novos] + [Compras Recompra], [Usr 01 View Item] )
+Conversao Geral =   -- todas as compras (08) ÷ views (01); inclui sem jornada
+DIVIDE ( [Compras Online], [Usr 01 View Item] )
 
 Conversao Jornada = -- 08 ÷ 05, validate = true, no contexto de jornada
 DIVIDE ( [Usr 08 Validado], [Usr 05 Validado] )

@@ -250,12 +250,12 @@ table _Medidas
 		displayFolder: Comparações
 		lineageTag: 03f76621-2037-43fc-9c7f-393330caa46a
 
-	measure 'Conversao Geral AA' = DIVIDE ( [Compras Novos AA] + [Compras Recompra AA], [Visualizacoes AA] )
+	measure 'Conversao Geral AA' = DIVIDE ( [Compras Online AA], [Visualizacoes AA] )
 		formatString: 0.0%
 		displayFolder: Comparações
 		lineageTag: 0a4592ac-706c-41cf-a3bc-81b8011b313a
 
-	measure 'Conversao Geral MA' = DIVIDE ( [Compras Novos MA] + [Compras Recompra MA], [Visualizacoes MA] )
+	measure 'Conversao Geral MA' = DIVIDE ( [Compras Online MA], [Visualizacoes MA] )
 		formatString: 0.0%
 		displayFolder: Comparações
 		lineageTag: 458da6b3-5a23-41d3-a906-d486523942c5
@@ -335,7 +335,7 @@ table _Medidas
 		displayFolder: KPIs
 		lineageTag: d3be30de-7d57-4c6c-9967-18302df7ba90
 
-	measure 'Conversao Geral' = DIVIDE ( [Compras Novos] + [Compras Recompra], [Usr 01 View Item] )
+	measure 'Conversao Geral' = DIVIDE ( [Compras Online], [Usr 01 View Item] )
 		formatString: 0.0%
 		displayFolder: KPIs
 		lineageTag: a671f1a0-0bc8-42bf-ad5d-6e9994dc547b
@@ -632,6 +632,266 @@ table _Medidas
 			        & "  ·  volumes em %, taxas em p.p."
 		displayFolder: Rótulos
 		lineageTag: 70b701a1-85be-4c2b-8d05-0c470978e7ff
+
+	measure 'Compras Sem Jornada AA' =
+			CALCULATE ( [Usuarios AA], fato_funil[event_order] = 8, fato_funil[journey_negocio] = "Não identificado" )
+		formatString: #,0
+		displayFolder: Comparações
+		lineageTag: 4fd3ce5f-158b-488d-a4df-d8816948fb59
+
+	measure 'Share Recompra AA' =
+			DIVIDE ( [Compras Recompra AA], [Compras Novos AA] + [Compras Recompra AA] )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: f79a4431-15d6-4c6d-bb3f-c77a4401985d
+
+	measure 'Compras Sem Jornada MA' =
+			CALCULATE ( [Usuarios MA], fato_funil[event_order] = 8, fato_funil[journey_negocio] = "Não identificado" )
+		formatString: #,0
+		displayFolder: Comparações
+		lineageTag: d5faaef3-b467-4deb-b846-3c670d1a9907
+
+	measure 'Share Recompra MA' =
+			DIVIDE ( [Compras Recompra MA], [Compras Novos MA] + [Compras Recompra MA] )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: 20b379e4-a5d2-40ab-ae31-06a14e213ea1
+
+	measure 'Var Compras Novos YoY' =
+			DIVIDE ( [Compras Novos] - [Compras Novos AA], [Compras Novos AA] )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: c7c88bf0-70d4-407c-bb8a-c8c3312eb34f
+
+	measure 'Var Compras Novos MoM' =
+			DIVIDE ( [Compras Novos] - [Compras Novos MA], [Compras Novos MA] )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: f6ff93a8-7307-4383-9e66-afa9ff942aab
+
+	measure 'Var Compras Recompra YoY' =
+			DIVIDE ( [Compras Recompra] - [Compras Recompra AA], [Compras Recompra AA] )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: 2e73ad07-01f2-4558-ab74-303edd1311bf
+
+	measure 'Var Compras Recompra MoM' =
+			DIVIDE ( [Compras Recompra] - [Compras Recompra MA], [Compras Recompra MA] )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: 9de3d668-5ca0-4c85-a6e9-8e3db2706d7d
+
+	measure 'Var Compras Sem Jornada YoY' =
+			DIVIDE ( [Compras Sem Jornada] - [Compras Sem Jornada AA], [Compras Sem Jornada AA] )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: 3efb35b1-e414-4807-831b-e60d49907f57
+
+	measure 'Var Compras Sem Jornada MoM' =
+			DIVIDE ( [Compras Sem Jornada] - [Compras Sem Jornada MA], [Compras Sem Jornada MA] )
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: 701771f0-c828-463d-af43-d56e789ed880
+
+	measure 'Var Share Recompra YoY pp' =
+			IF ( ISBLANK ( [Share Recompra AA] ), BLANK (), ( [Share Recompra] - [Share Recompra AA] ) * 100 )
+		formatString: 0.0 "pp"
+		displayFolder: Comparações
+		lineageTag: 6e6b022f-cd6e-4fbd-86fb-10faa4e5ba70
+
+	measure 'Var Share Recompra MoM pp' =
+			IF ( ISBLANK ( [Share Recompra MA] ), BLANK (), ( [Share Recompra] - [Share Recompra MA] ) * 100 )
+		formatString: 0.0 "pp"
+		displayFolder: Comparações
+		lineageTag: a3e2ce7c-453a-496d-8f14-1456b1c2778b
+
+	measure 'Txt Compras Novos YoY' =
+			VAR _base = [Compras Novos]
+			VAR _v = [Var Compras Novos YoY]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0%" ),
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0%" ),
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0%" )
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 5cd047a1-29f6-407b-8526-7a1c6e4638e8
+
+	measure 'Cor Compras Novos YoY' =
+			VAR _v = IF ( ISBLANK ( [Compras Novos] ), BLANK (), [Var Compras Novos YoY] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781",
+			        _v > 0, "#0CA30C",
+			        "#D03B3B"
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 9da3da5c-b2a9-449e-800b-f166b4b9e51a
+
+	measure 'Txt Compras Novos MoM' =
+			VAR _base = [Compras Novos]
+			VAR _v = [Var Compras Novos MoM]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0%" ),
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0%" ),
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0%" )
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 1a0ce671-ea3e-47cc-9475-af0308649672
+
+	measure 'Cor Compras Novos MoM' =
+			VAR _v = IF ( ISBLANK ( [Compras Novos] ), BLANK (), [Var Compras Novos MoM] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781",
+			        _v > 0, "#0CA30C",
+			        "#D03B3B"
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: e0351186-6de8-457b-8013-4d9cc080ceb1
+
+	measure 'Txt Compras Recompra YoY' =
+			VAR _base = [Compras Recompra]
+			VAR _v = [Var Compras Recompra YoY]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0%" ),
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0%" ),
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0%" )
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: ca6e3720-f837-4daf-950a-bd0523ac54c8
+
+	measure 'Cor Compras Recompra YoY' =
+			VAR _v = IF ( ISBLANK ( [Compras Recompra] ), BLANK (), [Var Compras Recompra YoY] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781",
+			        _v > 0, "#0CA30C",
+			        "#D03B3B"
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 07668cea-75ba-4ff6-a3c8-e0c7a775f208
+
+	measure 'Txt Compras Recompra MoM' =
+			VAR _base = [Compras Recompra]
+			VAR _v = [Var Compras Recompra MoM]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0%" ),
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0%" ),
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0%" )
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 5f285893-311b-4675-915b-18beba6a3217
+
+	measure 'Cor Compras Recompra MoM' =
+			VAR _v = IF ( ISBLANK ( [Compras Recompra] ), BLANK (), [Var Compras Recompra MoM] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781",
+			        _v > 0, "#0CA30C",
+			        "#D03B3B"
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 1420496f-6c25-4ad3-94f0-4e097a578bd6
+
+	measure 'Txt Compras Sem Jornada YoY' =
+			VAR _base = [Compras Sem Jornada]
+			VAR _v = [Var Compras Sem Jornada YoY]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0%" ),
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0%" ),
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0%" )
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: b8175380-a2b3-4de7-b48e-3c9052965f0e
+
+	measure 'Cor Compras Sem Jornada YoY' =
+			"#898781"   -- sem leitura de bom/ruim (cinza)
+		displayFolder: Rótulos\KPIs
+		lineageTag: 895cd2da-fbe1-42e8-87cd-982dab88371b
+
+	measure 'Txt Compras Sem Jornada MoM' =
+			VAR _base = [Compras Sem Jornada]
+			VAR _v = [Var Compras Sem Jornada MoM]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0%" ),
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0%" ),
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0%" )
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 0db26cb0-8b12-4234-a313-ed2546191576
+
+	measure 'Cor Compras Sem Jornada MoM' =
+			"#898781"   -- sem leitura de bom/ruim (cinza)
+		displayFolder: Rótulos\KPIs
+		lineageTag: ae0d3390-1207-440f-b9f6-ec7a35cb4a6b
+
+	measure 'Txt Share Recompra YoY' =
+			VAR _base = [Share Recompra]
+			VAR _v = [Var Share Recompra YoY pp]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p."
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 10feacbf-63f8-40c7-9e3b-462281b7176b
+
+	measure 'Cor Share Recompra YoY' =
+			"#898781"   -- sem leitura de bom/ruim (cinza)
+		displayFolder: Rótulos\KPIs
+		lineageTag: 90080337-e2d0-4811-aaab-16e7cad2520b
+
+	measure 'Txt Share Recompra MoM' =
+			VAR _base = [Share Recompra]
+			VAR _v = [Var Share Recompra MoM pp]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p."
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: bdc675f9-3bbc-46f5-b099-df04d3042fe1
+
+	measure 'Cor Share Recompra MoM' =
+			"#898781"   -- sem leitura de bom/ruim (cinza)
+		displayFolder: Rótulos\KPIs
+		lineageTag: 51a4a9b1-d805-4997-847f-81301d1edb75
 
 	column Coluna
 		dataType: string
