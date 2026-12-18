@@ -1,7 +1,7 @@
 {
   "name": "Smart Fit",
   "dataColors": [
-    "#FFC20E",
+    "#FFC409",
     "#111111",
     "#2A78D6",
     "#FF5400",
@@ -11,7 +11,7 @@
     "#52514E",
     "#898781",
     "#F2F2F0",
-    "#FFC20E",
+    "#FFC409",
     "#111111",
     "#2A78D6",
     "#FF5400",
@@ -21,7 +21,7 @@
     "#52514E",
     "#898781",
     "#F2F2F0",
-    "#FFC20E",
+    "#FFC409",
     "#111111",
     "#2A78D6",
     "#FF5400",
@@ -31,7 +31,7 @@
     "#52514E",
     "#898781",
     "#F2F2F0",
-    "#FFC20E",
+    "#FFC409",
     "#111111"
   ],
   "background": "#FFFFFF",
@@ -40,12 +40,12 @@
   "foreground": "#111111",
   "foregroundNeutralSecondary": "#52514E",
   "foregroundNeutralTertiary": "#898781",
-  "tableAccent": "#FFC20E",
+  "tableAccent": "#FFC409",
   "good": "#0CA30C",
-  "neutral": "#FFC20E",
+  "neutral": "#FFC409",
   "bad": "#D03B3B",
   "maximum": "#FF5400",
-  "center": "#FFC20E",
+  "center": "#FFC409",
   "minimum": "#FFFFFF",
   "null": "#898781",
   "textClasses": {
@@ -137,7 +137,7 @@
           {
             "color": {
               "solid": {
-                "color": "#FFC20E"
+                "color": "#FFC409"
               }
             }
           }

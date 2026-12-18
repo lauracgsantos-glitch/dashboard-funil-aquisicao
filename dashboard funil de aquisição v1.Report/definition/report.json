@@ -11,7 +11,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "Smart_Fit11160834470662684.json",
+      "name": "SmartFit_theme",
       "reportVersionAtImport": {
         "visual": "2.12.0",
         "report": "3.4.0",
@@ -52,8 +52,8 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "Smart_Fit11160834470662684.json",
-          "path": "Smart_Fit11160834470662684.json",
+          "name": "SmartFit_theme",
+          "path": "SmartFit_theme.json",
           "type": "CustomTheme"
         }
       ]
