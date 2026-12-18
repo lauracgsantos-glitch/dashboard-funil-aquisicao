@@ -51,8 +51,9 @@ Valores principais:
 | Destaque/amarelo | `#FFC409` |
 | Azul | `#2A78D6` |
 | Laranja | `#FF5400` |
-| Verde positivo | `#0CA30C` |
-| Vermelho negativo | `#D03B3B` |
+| Variação positiva (verde) | `#81B463` |
+| Variação estável / sem comparação (cinza) | `#494949` |
+| Variação negativa (vermelho) | `#BF3F00` |
 | Neutro | `#FAB219` |
 
 Tipografia (Segoe UI nos visuais; DM Sans só em título/subtítulo da página e filtros):
@@ -62,7 +63,8 @@ Tipografia (Segoe UI nos visuais; DM Sans só em título/subtítulo da página e
 | Título de gráficos e cards | Segoe UI Semibold | 14 |
 | Valor principal do card (callout) | Segoe UI Bold | 28–32 |
 | Rótulo do card (nome do KPI) | Segoe UI | 11, `#52514E` |
-| Cabeçalhos de tabela/matriz | Segoe UI Semibold | 12 |
+| Cabeçalhos de tabela/matriz | Segoe UI, sem negrito, `#494949`, centralizado | 12 |
+| Valores e total de tabela/matriz | Segoe UI, `#494949` | 10 |
 | Rótulos de dados, eixos, legendas | Segoe UI | 10 |
 | Segmentadores (cabeçalho, itens, datas) | DM Sans | 12 / 11 |
 | Título e subtítulo da página | DM Sans | definido na caixa de texto do cabeçalho (o tema não alcança caixa de texto) |
@@ -147,6 +149,12 @@ Cards da v1:
 - Laranja para alertas ou segunda série.
 - Verde apenas para resultado positivo.
 - Vermelho apenas para perda ou resultado negativo.
+- Regra das variações (paleta do GRW, aprovada pela Laura em 18/12/2026), aplicada pelas medidas `Cor …`:
+  - Variação %: ≥ +2% verde; de 0% a +2% cinza; qualquer queda vermelho; sem comparação cinza.
+  - Variação absoluta (tabela de unidades): mesma regra sobre a variação relativa.
+  - Variação em p.p.: > +0,05 verde; < −0,05 vermelho; entre os dois cinza.
+  - Participações (shares): sempre cinza.
+- Tabelas e matrizes seguem "Desempenho por Canal Web" do GRW: grade só horizontal (`#E6E6E6`, 2 px), espaçamento 4, fundo branco, título Segoe UI Bold 14, sem fundo/borda/sombra no contêiner e barra de dados amarela (`#FFC409`) no volume principal.
 - Não usar cores de forma decorativa.
 
 ## Rolagem e visualização
