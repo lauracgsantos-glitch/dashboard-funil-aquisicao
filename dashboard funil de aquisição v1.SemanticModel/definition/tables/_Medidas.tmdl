@@ -2316,13 +2316,11 @@ table _Medidas
 		displayFolder: Maturidade
 		lineageTag: ebc28599-088d-498c-b321-58da51e4af8e
 
-	measure 'Mat Nome Unidade' =
-			IF ( ISINSCOPE ( fato_funil[location_acronym] ), [Nome Unidade] )
+	measure 'Mat Nome Unidade' = IF ( ISINSCOPE ( fato_funil[location_acronym] ), [Nome Unidade] )
 		displayFolder: Maturidade
 		lineageTag: 83c88072-3716-493f-8476-a76266942509
 
-	measure 'Mat Visualizacoes Part' =
-			DIVIDE ( [Un Visualizacoes], CALCULATE ( [Un Visualizacoes], ALLSELECTED ( fato_funil[location_maturity], fato_funil[location_acronym], fato_funil[location_name] ) ) )
+	measure 'Mat Visualizacoes Part' = DIVIDE ( [Un Visualizacoes], CALCULATE ( [Un Visualizacoes], ALLSELECTED ( fato_funil[location_maturity], fato_funil[location_acronym], fato_funil[location_name] ) ) )
 		formatString: 0.0%
 		displayFolder: Maturidade
 		lineageTag: 70e47273-730a-4649-812a-98ca67f51b26
@@ -2343,8 +2341,7 @@ table _Medidas
 		displayFolder: Maturidade
 		lineageTag: 88a39c2f-5907-4d9a-81a5-412309e43baf
 
-	measure 'Mat Leads Part' =
-			DIVIDE ( [Un Leads], CALCULATE ( [Un Leads], ALLSELECTED ( fato_funil[location_maturity], fato_funil[location_acronym], fato_funil[location_name] ) ) )
+	measure 'Mat Leads Part' = DIVIDE ( [Un Leads], CALCULATE ( [Un Leads], ALLSELECTED ( fato_funil[location_maturity], fato_funil[location_acronym], fato_funil[location_name] ) ) )
 		formatString: 0.0%
 		displayFolder: Maturidade
 		lineageTag: 87c59676-b589-4d18-b102-016a8cbb856c
@@ -2365,8 +2362,7 @@ table _Medidas
 		displayFolder: Maturidade
 		lineageTag: cdc95203-0d42-4c6c-bb87-156653877a5f
 
-	measure 'Mat Compras Part' =
-			DIVIDE ( [Un Compras], CALCULATE ( [Un Compras], ALLSELECTED ( fato_funil[location_maturity], fato_funil[location_acronym], fato_funil[location_name] ) ) )
+	measure 'Mat Compras Part' = DIVIDE ( [Un Compras], CALCULATE ( [Un Compras], ALLSELECTED ( fato_funil[location_maturity], fato_funil[location_acronym], fato_funil[location_name] ) ) )
 		formatString: 0.0%
 		displayFolder: Maturidade
 		lineageTag: a8705291-678b-439a-8996-fa684d78ba10

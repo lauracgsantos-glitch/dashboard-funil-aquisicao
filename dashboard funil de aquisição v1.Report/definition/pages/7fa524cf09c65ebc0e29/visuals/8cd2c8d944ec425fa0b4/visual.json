@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "8cd2c8d944ec425fa0b4",
   "position": {
-    "x": 1456,
-    "y": 1048,
+    "x": 1430,
+    "y": 1182.5,
     "z": 24000,
-    "height": 248,
-    "width": 422,
+    "height": 267.5,
+    "width": 422.5,
     "tabOrder": 13
   },
   "visual": {
@@ -120,5 +120,65 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a26ef2e42ee579b0a02e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_Etapa"
+              }
+            },
+            "Property": "Etapa"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "44473d7cda3320e9c072",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Recompra Usuarios"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "8efebd278770d30de8d8",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Recompra Conversao Etapa"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "9fc5c6676344e27e7959",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Recompra Abandono Etapa"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

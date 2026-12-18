@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "b190f909ddd9420683d4",
   "position": {
-    "x": 1166,
-    "y": 864,
+    "x": 1154.7291541385903,
+    "y": 998.7018515482896,
     "z": 25000,
     "height": 32,
     "width": 140,
@@ -50,6 +50,27 @@
             "id": "default"
           }
         }
+      ],
+      "fill": [
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 4,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -74,6 +95,26 @@
               "expr": {
                 "Literal": {
                   "Value": "'BookmarkAbrirPendencias'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Expandir'"
                 }
               }
             }

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "430c9bfb418b477cb845",
   "position": {
-    "x": 106,
-    "y": 1048,
+    "x": 80,
+    "y": 1182.5,
     "z": 20000,
-    "height": 248,
-    "width": 436,
+    "height": 267.5,
+    "width": 437.5,
     "tabOrder": 11
   },
   "visual": {
@@ -113,5 +113,37 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "28a9c71da2650deed045",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_Etapa"
+              }
+            },
+            "Property": "Etapa"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "c3b07de7d084c81c40b3",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Nova Compra Usuarios"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

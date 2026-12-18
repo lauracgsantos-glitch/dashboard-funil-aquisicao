@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "6155fe6f34a347fda048",
   "position": {
-    "x": 107,
-    "y": 2480,
+    "x": 57.5,
+    "y": 2655,
     "z": 402,
-    "height": 600,
-    "width": 1771,
+    "height": 352.5,
+    "width": 1805,
     "tabOrder": 402
   },
   "visual": {
@@ -44,6 +44,7 @@
               },
               "queryRef": "fato_funil.location_acronym",
               "nativeQueryRef": "location_acronym",
+              "active": false,
               "displayName": "Sigla"
             }
           ]
@@ -417,6 +418,42 @@
         "isDefaultSort": true
       }
     },
+    "expansionStates": [
+      {
+        "roles": [
+          "Rows"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "fato_funil.location_maturity"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fato_funil"
+                    }
+                  },
+                  "Property": "location_maturity"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "fato_funil.location_acronym"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          }
+        ],
+        "root": {}
+      }
+    ],
     "objects": {
       "rowHeaders": [
         {
@@ -480,5 +517,417 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "ed7dffa783c8147ba004",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fato_funil"
+              }
+            },
+            "Property": "location_maturity"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "fato_funil",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "f"
+                              }
+                            },
+                            "Property": "location_maturity"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "null"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "3397634a9427e4c34d90",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fato_funil"
+              }
+            },
+            "Property": "location_acronym"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "5f51c117359d50b05ae3",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Mat Nome Unidade"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "70c0aa3a17ada02074a4",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Mat Unidades"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7bd2c7374e931a324d48",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Un Visualizacoes"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "617628243d19338cc71e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Mat Visualizacoes Var YoY"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f2b161e72be220e33d70",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Mat Visualizacoes Var MoM"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "db04e26992b85e109303",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Mat Visualizacoes Part"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "e69a4137a003ba74d8c1",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Un Leads"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "aebf5893ac89b05a97be",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Mat Leads Var YoY"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "683b60df5ae201d06275",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Mat Leads Var MoM"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "77065efa34c00d3e0e08",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Mat Leads Part"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "329110d70c1ceb4d71b1",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Un Compras"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "286202037e20c84a8c96",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Mat Compras Var YoY"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "e9a45376a7d02139ce02",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Mat Compras Var MoM"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "a0f166560d09083a7d9a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Mat Compras Part"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "42d0c32f85da78a7c861",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Un Taxa Vis Leads"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "3481ace4c02c58035a64",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Mat Taxa Vis Leads Var YoY pp"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "0dafdad232cd14168cb1",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Mat Taxa Vis Leads Var MoM pp"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "edc9fbcb687e4c508d63",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Un Taxa Leads Compras"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "085287f73003d24d90ee",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Mat Taxa Leads Compras Var YoY pp"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "0593908a0de416803d9e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Mat Taxa Leads Compras Var MoM pp"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "436780a13c2a461b3832",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Un Taxa Vis Compras"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "e4a5c106679a50e71024",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Mat Taxa Vis Compras Var YoY pp"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "fd92279120bedd0e0a53",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Mat Taxa Vis Compras Var MoM pp"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

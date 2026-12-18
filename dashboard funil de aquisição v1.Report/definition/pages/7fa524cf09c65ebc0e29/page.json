@@ -3,7 +3,7 @@
   "name": "7fa524cf09c65ebc0e29",
   "displayName": "Página 1",
   "displayOption": "ActualSize",
-  "height": 3880,
+  "height": 3700,
   "width": 1920,
   "objects": {
     "background": [
@@ -13,6 +13,17 @@
             "expr": {
               "Literal": {
                 "Value": "0D"
+              }
+            }
+          },
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F8F8F8'"
+                  }
+                }
               }
             }
           }

@@ -40,7 +40,7 @@
           "expanded": {
             "expr": {
               "Literal": {
-                "Value": "true"
+                "Value": "false"
               }
             }
           }
@@ -64,6 +64,11 @@
       "name": "RegisteredResources",
       "type": "RegisteredResources",
       "items": [
+        {
+          "name": "5615f1927af0cd106ad2e2d264379b4001658277151501.png",
+          "path": "5615f1927af0cd106ad2e2d264379b4001658277151501.png",
+          "type": "Image"
+        },
         {
           "name": "SmartFit_theme.json",
           "path": "SmartFit_theme.json",
