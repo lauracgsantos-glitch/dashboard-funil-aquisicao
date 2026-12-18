@@ -1,0 +1,124 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "69932b44203f4892a410",
+  "position": {
+    "x": 107.0,
+    "y": 1010,
+    "z": 11,
+    "height": 220,
+    "width": 876.5,
+    "tabOrder": 11
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_Etapa"
+                    }
+                  },
+                  "Property": "Etapa"
+                }
+              },
+              "queryRef": "dim_Etapa.Etapa",
+              "nativeQueryRef": "Etapa",
+              "displayName": "Etapa"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Nova Compra Usuarios"
+                }
+              },
+              "queryRef": "_Medidas.Nova Compra Usuarios",
+              "nativeQueryRef": "Nova Compra Usuarios",
+              "displayName": "Usuários"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Nova Compra Conversao Etapa"
+                }
+              },
+              "queryRef": "_Medidas.Nova Compra Conversao Etapa",
+              "nativeQueryRef": "Nova Compra Conversao Etapa",
+              "displayName": "Conversão"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Nova Compra Abandono Etapa"
+                }
+              },
+              "queryRef": "_Medidas.Nova Compra Abandono Etapa",
+              "nativeQueryRef": "Nova Compra Abandono Etapa",
+              "displayName": "Abandono"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dim_Etapa"
+                  }
+                },
+                "Property": "Etapa"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Nova compra · etapas (base = CPF validado)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -130,15 +130,13 @@ table _Medidas
 		lineageTag: 265d2487-ddaa-4abd-866a-85f951f06e7c
 
 	measure 'Usuarios Etapa' =
+			-- funil geral (parte comum): 01 -> 02 -> 03 -> 05 total; 06-08 ficam nos blocos de jornada
 			SWITCH (
 			    SELECTEDVALUE ( dim_Etapa[event_order] ),
 			    1, [Usr 01 View Item],
 			    2, [Usr 02 Add To Cart],
 			    3, [Usr 03 Begin Checkout],
-			    5, [Usr 05 Validado],
-			    6, [Usr 06 Validado],
-			    7, [Usr 07 Validado],
-			    8, [Usr 08 Validado]
+			    5, [Usr 05 Document Validation]
 			)
 		formatString: #,0
 		displayFolder: Funil
@@ -892,6 +890,322 @@ table _Medidas
 			"#898781"   -- sem leitura de bom/ruim (cinza)
 		displayFolder: Rótulos\KPIs
 		lineageTag: 51a4a9b1-d805-4997-847f-81301d1edb75
+
+	measure 'Usuarios Jornada Etapa' =
+			-- etapas da jornada (validate = true); a jornada entra pela medida de cada bloco
+			SWITCH (
+			    SELECTEDVALUE ( dim_Etapa[event_order] ),
+			    5, [Usr 05 Validado],
+			    6, [Usr 06 Validado],
+			    7, [Usr 07 Validado],
+			    8, [Usr 08 Validado]
+			)
+		formatString: #,0
+		displayFolder: Funil\Jornadas
+		lineageTag: f7029206-fbcc-4bf4-970f-4dddde3f5fee
+
+	measure 'Usuarios Jornada Etapa Anterior' =
+			SWITCH (
+			    SELECTEDVALUE ( dim_Etapa[event_order] ),
+			    6, [Usr 05 Validado],
+			    7, [Usr 06 Validado],
+			    8, [Usr 07 Validado]
+			)
+		formatString: #,0
+		displayFolder: Funil\Jornadas
+		lineageTag: 59397526-ebc5-4173-8086-e01923da6ffc
+
+	measure 'Nova Compra Usuarios' =
+			CALCULATE ( [Usuarios Jornada Etapa], KEEPFILTERS ( fato_funil[journey_negocio] = "Nova compra" ) )
+		formatString: #,0
+		displayFolder: Funil\Jornadas
+		lineageTag: 68ff386c-36bb-42d2-989a-fccb830c4ab2
+
+	measure 'Nova Compra Conversao Etapa' =
+			DIVIDE ( [Nova Compra Usuarios], CALCULATE ( [Usuarios Jornada Etapa Anterior], KEEPFILTERS ( fato_funil[journey_negocio] = "Nova compra" ) ) )
+		formatString: 0.0%
+		displayFolder: Funil\Jornadas
+		lineageTag: e1d6ac47-881f-4673-919d-6f8880f920c9
+
+	measure 'Nova Compra Abandono Etapa' =
+			VAR _c = [Nova Compra Conversao Etapa] RETURN IF ( ISBLANK ( _c ), BLANK (), 1 - _c )
+		formatString: 0.0%
+		displayFolder: Funil\Jornadas
+		lineageTag: 32612a76-c9c9-4c44-84d3-678b16d84628
+
+	measure 'Nova Compra CPF Validados' =
+			CALCULATE ( [Usr 05 Validado], KEEPFILTERS ( fato_funil[journey_negocio] = "Nova compra" ) )
+		formatString: #,0
+		displayFolder: Funil\Jornadas
+		lineageTag: 6e4e8aa7-0024-49b7-88ca-9f957155323c
+
+	measure 'Nova Compra Leads' =
+			CALCULATE ( [Usr 06 Validado], KEEPFILTERS ( fato_funil[journey_negocio] = "Nova compra" ) )
+		formatString: #,0
+		displayFolder: Funil\Jornadas
+		lineageTag: eb972282-02ef-45f4-a790-fefa3094679b
+
+	measure 'Nova Compra Compras' =
+			CALCULATE ( [Usr 08 Validado], KEEPFILTERS ( fato_funil[journey_negocio] = "Nova compra" ) )
+		formatString: #,0
+		displayFolder: Funil\Jornadas
+		lineageTag: 4d939ebb-77ea-4394-9555-11c4184a6676
+
+	measure 'Nova Compra Conversao Jornada' =
+			DIVIDE ( [Nova Compra Compras], [Nova Compra CPF Validados] )
+		formatString: 0.0%
+		displayFolder: Funil\Jornadas
+		lineageTag: 06c0083d-5a67-40a1-b4c4-7528bd806776
+
+	measure 'Nova Compra Conversao Digital' =
+			DIVIDE ( [Nova Compra Compras], [Nova Compra Leads] )   -- compra ÷ leads (Dados pessoais)
+		formatString: 0.0%
+		displayFolder: Funil\Jornadas
+		lineageTag: 0df51755-1ce9-42d9-8018-d3da4d0df3ba
+
+	measure 'Nova Compra Share CPF Validados' =
+			DIVIDE ( [Nova Compra CPF Validados], [Nova Compra CPF Validados] + [Recompra CPF Validados] )
+		formatString: 0.0%
+		displayFolder: Funil\Jornadas
+		lineageTag: e6a1a0c6-971e-49b6-8eaf-4a0ae7cdb75b
+
+	measure 'Nova Compra Conversao Jornada AA' =
+			IF (
+			    [Filtro Unidade Ativo],
+			    BLANK (),
+			    DIVIDE (
+			        CALCULATE ( [Usuarios AA], fato_funil[event_order] = 8, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Nova compra" ) ),
+			        CALCULATE ( [Usuarios AA], fato_funil[event_order] = 5, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Nova compra" ) )
+			    )
+			)
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: f638e862-a7b1-47e1-9164-aa76b3e6230f
+
+	measure 'Nova Compra Conversao Jornada MA' =
+			IF (
+			    [Filtro Unidade Ativo],
+			    BLANK (),
+			    DIVIDE (
+			        CALCULATE ( [Usuarios MA], fato_funil[event_order] = 8, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Nova compra" ) ),
+			        CALCULATE ( [Usuarios MA], fato_funil[event_order] = 5, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Nova compra" ) )
+			    )
+			)
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: 7e246897-de8c-4eca-862f-b9d36d5d5774
+
+	measure 'Var Nova Compra Conversao Jornada YoY pp' =
+			IF ( ISBLANK ( [Nova Compra Conversao Jornada AA] ), BLANK (), ( [Nova Compra Conversao Jornada] - [Nova Compra Conversao Jornada AA] ) * 100 )
+		formatString: 0.0 "pp"
+		displayFolder: Comparações
+		lineageTag: c776f4c8-3787-44a9-adc7-f8f4dfbfbdff
+
+	measure 'Txt Nova Compra Conversao Jornada YoY' =
+			VAR _base = [Nova Compra Conversao Jornada]
+			VAR _v = [Var Nova Compra Conversao Jornada YoY pp]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p."
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: fc89f923-66da-4cab-b01b-f76f437529e3
+
+	measure 'Cor Nova Compra Conversao Jornada YoY' =
+			VAR _v = IF ( ISBLANK ( [Nova Compra Conversao Jornada] ), BLANK (), [Var Nova Compra Conversao Jornada YoY pp] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781",
+			        _v > 0, "#0CA30C",
+			        "#D03B3B"
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 97cd3e64-f9c2-440f-b0b9-b715f770bcf6
+
+	measure 'Var Nova Compra Conversao Jornada MoM pp' =
+			IF ( ISBLANK ( [Nova Compra Conversao Jornada MA] ), BLANK (), ( [Nova Compra Conversao Jornada] - [Nova Compra Conversao Jornada MA] ) * 100 )
+		formatString: 0.0 "pp"
+		displayFolder: Comparações
+		lineageTag: bcf47737-4822-438c-b0b9-fd576bfd061d
+
+	measure 'Txt Nova Compra Conversao Jornada MoM' =
+			VAR _base = [Nova Compra Conversao Jornada]
+			VAR _v = [Var Nova Compra Conversao Jornada MoM pp]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p."
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 5ac08432-1c62-425b-986c-bf519381da0a
+
+	measure 'Cor Nova Compra Conversao Jornada MoM' =
+			VAR _v = IF ( ISBLANK ( [Nova Compra Conversao Jornada] ), BLANK (), [Var Nova Compra Conversao Jornada MoM pp] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781",
+			        _v > 0, "#0CA30C",
+			        "#D03B3B"
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 1bee684c-31e3-469b-87c2-0b24b9450876
+
+	measure 'Recompra Usuarios' =
+			CALCULATE ( [Usuarios Jornada Etapa], KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ) )
+		formatString: #,0
+		displayFolder: Funil\Jornadas
+		lineageTag: e5e9a611-3834-4bb1-97f2-8b77090a5d11
+
+	measure 'Recompra Conversao Etapa' =
+			DIVIDE ( [Recompra Usuarios], CALCULATE ( [Usuarios Jornada Etapa Anterior], KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ) ) )
+		formatString: 0.0%
+		displayFolder: Funil\Jornadas
+		lineageTag: 93eef437-3b6b-49e4-9859-9baab0726e6a
+
+	measure 'Recompra Abandono Etapa' =
+			VAR _c = [Recompra Conversao Etapa] RETURN IF ( ISBLANK ( _c ), BLANK (), 1 - _c )
+		formatString: 0.0%
+		displayFolder: Funil\Jornadas
+		lineageTag: 08452bd4-2bb4-4010-be70-cc920fdc98fb
+
+	measure 'Recompra CPF Validados' =
+			CALCULATE ( [Usr 05 Validado], KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ) )
+		formatString: #,0
+		displayFolder: Funil\Jornadas
+		lineageTag: 8f84097a-ecf7-48d7-ad1a-96334b8d49a4
+
+	measure 'Recompra Leads' =
+			CALCULATE ( [Usr 06 Validado], KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ) )
+		formatString: #,0
+		displayFolder: Funil\Jornadas
+		lineageTag: 3677db55-c573-4685-9c03-5f8dd04bc106
+
+	measure 'Recompra Compras' =
+			CALCULATE ( [Usr 08 Validado], KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ) )
+		formatString: #,0
+		displayFolder: Funil\Jornadas
+		lineageTag: 42530c7c-c238-408c-87dd-9f684969954c
+
+	measure 'Recompra Conversao Jornada' =
+			DIVIDE ( [Recompra Compras], [Recompra CPF Validados] )
+		formatString: 0.0%
+		displayFolder: Funil\Jornadas
+		lineageTag: 1ae9c667-e6af-4838-a8d8-cf57acf23a84
+
+	measure 'Recompra Conversao Digital' =
+			DIVIDE ( [Recompra Compras], [Recompra Leads] )   -- compra ÷ leads (Dados pessoais)
+		formatString: 0.0%
+		displayFolder: Funil\Jornadas
+		lineageTag: 20316622-7409-4e2a-bec4-6c0c705e3270
+
+	measure 'Recompra Share CPF Validados' =
+			DIVIDE ( [Recompra CPF Validados], [Nova Compra CPF Validados] + [Recompra CPF Validados] )
+		formatString: 0.0%
+		displayFolder: Funil\Jornadas
+		lineageTag: 2bf69829-0ff6-4cfe-8a2d-eeb5476a0813
+
+	measure 'Recompra Conversao Jornada AA' =
+			IF (
+			    [Filtro Unidade Ativo],
+			    BLANK (),
+			    DIVIDE (
+			        CALCULATE ( [Usuarios AA], fato_funil[event_order] = 8, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ) ),
+			        CALCULATE ( [Usuarios AA], fato_funil[event_order] = 5, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ) )
+			    )
+			)
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: e50e6605-3645-497e-a3f7-91428a459f0b
+
+	measure 'Recompra Conversao Jornada MA' =
+			IF (
+			    [Filtro Unidade Ativo],
+			    BLANK (),
+			    DIVIDE (
+			        CALCULATE ( [Usuarios MA], fato_funil[event_order] = 8, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ) ),
+			        CALCULATE ( [Usuarios MA], fato_funil[event_order] = 5, fato_funil[validate] = "true", KEEPFILTERS ( fato_funil[journey_negocio] = "Recompra" ) )
+			    )
+			)
+		formatString: 0.0%
+		displayFolder: Comparações
+		lineageTag: 872f14a8-6e88-4278-a2fe-bbad823d79c2
+
+	measure 'Var Recompra Conversao Jornada YoY pp' =
+			IF ( ISBLANK ( [Recompra Conversao Jornada AA] ), BLANK (), ( [Recompra Conversao Jornada] - [Recompra Conversao Jornada AA] ) * 100 )
+		formatString: 0.0 "pp"
+		displayFolder: Comparações
+		lineageTag: 1b721bd7-b7c6-4265-b6cf-36cc47998c57
+
+	measure 'Txt Recompra Conversao Jornada YoY' =
+			VAR _base = [Recompra Conversao Jornada]
+			VAR _v = [Var Recompra Conversao Jornada YoY pp]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p."
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: fc13be2b-cfde-4939-b960-42e80cbfc621
+
+	measure 'Cor Recompra Conversao Jornada YoY' =
+			VAR _v = IF ( ISBLANK ( [Recompra Conversao Jornada] ), BLANK (), [Var Recompra Conversao Jornada YoY pp] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781",
+			        _v > 0, "#0CA30C",
+			        "#D03B3B"
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 89a01195-983f-4327-86d3-e5349bc545f2
+
+	measure 'Var Recompra Conversao Jornada MoM pp' =
+			IF ( ISBLANK ( [Recompra Conversao Jornada MA] ), BLANK (), ( [Recompra Conversao Jornada] - [Recompra Conversao Jornada MA] ) * 100 )
+		formatString: 0.0 "pp"
+		displayFolder: Comparações
+		lineageTag: 5c1a86d1-2216-45d2-81f2-3772d877f8ff
+
+	measure 'Txt Recompra Conversao Jornada MoM' =
+			VAR _base = [Recompra Conversao Jornada]
+			VAR _v = [Var Recompra Conversao Jornada MoM pp]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _base ), "n/d",
+			        ISBLANK ( _v ), "sem comparação",
+			        _v > 0, "▲ +" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        _v < 0, "▼ −" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p.",
+			        "● ±" & FORMAT ( ABS ( _v ), "0.0" ) & " p.p."
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 900a4e9e-c4f6-4b38-92de-7e00cf7b33e3
+
+	measure 'Cor Recompra Conversao Jornada MoM' =
+			VAR _v = IF ( ISBLANK ( [Recompra Conversao Jornada] ), BLANK (), [Var Recompra Conversao Jornada MoM pp] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781",
+			        _v > 0, "#0CA30C",
+			        "#D03B3B"
+			    )
+		displayFolder: Rótulos\KPIs
+		lineageTag: 35a6c30d-d6b7-47aa-8999-47ee17c42e2b
 
 	column Coluna
 		dataType: string

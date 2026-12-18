@@ -1,0 +1,212 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "84ddc7beb52e4978807c",
+  "position": {
+    "x": 1001.5,
+    "y": 880,
+    "z": 12,
+    "height": 120,
+    "width": 876.5,
+    "tabOrder": 12
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Recompra Conversao Jornada"
+                }
+              },
+              "queryRef": "_Medidas.Recompra Conversao Jornada",
+              "nativeQueryRef": "Recompra Conversao Jornada",
+              "displayName": "Conversão da jornada"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Recompra Share CPF Validados"
+                }
+              },
+              "queryRef": "_Medidas.Recompra Share CPF Validados",
+              "nativeQueryRef": "Recompra Share CPF Validados",
+              "displayName": "dos CPFs validados"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Recompra Leads"
+                }
+              },
+              "queryRef": "_Medidas.Recompra Leads",
+              "nativeQueryRef": "Recompra Leads",
+              "displayName": "Leads captados em Dados pessoais"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Recompra Conversao Digital"
+                }
+              },
+              "queryRef": "_Medidas.Recompra Conversao Digital",
+              "nativeQueryRef": "Recompra Conversao Digital",
+              "displayName": "Digital (compra ÷ leads)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "referenceLabel": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Txt Recompra Conversao Jornada YoY"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "_Medidas.Recompra Conversao Jornada",
+            "id": "field-7f5d8ca3-0d19-4af8-acce-64a3ae33184c",
+            "order": 0
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Txt Recompra Conversao Jornada MoM"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "_Medidas.Recompra Conversao Jornada",
+            "id": "field-93d0813f-03d1-4c17-b24d-6641e4fc6f04",
+            "order": 1
+          }
+        }
+      ],
+      "referenceLabelTitle": [
+        {
+          "properties": {
+            "titleContentType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'custom'"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'YoY'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Recompra Conversao Jornada",
+            "id": "field-7f5d8ca3-0d19-4af8-acce-64a3ae33184c"
+          }
+        },
+        {
+          "properties": {
+            "titleContentType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'custom'"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'MoM'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Recompra Conversao Jornada",
+            "id": "field-93d0813f-03d1-4c17-b24d-6641e4fc6f04"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Recompra (rebuy)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

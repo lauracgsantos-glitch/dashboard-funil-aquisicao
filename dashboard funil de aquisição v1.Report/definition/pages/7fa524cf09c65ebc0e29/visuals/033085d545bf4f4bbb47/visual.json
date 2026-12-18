@@ -1,0 +1,212 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "033085d545bf4f4bbb47",
+  "position": {
+    "x": 107.0,
+    "y": 880,
+    "z": 10,
+    "height": 120,
+    "width": 876.5,
+    "tabOrder": 10
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Nova Compra Conversao Jornada"
+                }
+              },
+              "queryRef": "_Medidas.Nova Compra Conversao Jornada",
+              "nativeQueryRef": "Nova Compra Conversao Jornada",
+              "displayName": "Conversão da jornada"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Nova Compra Share CPF Validados"
+                }
+              },
+              "queryRef": "_Medidas.Nova Compra Share CPF Validados",
+              "nativeQueryRef": "Nova Compra Share CPF Validados",
+              "displayName": "dos CPFs validados"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Nova Compra Leads"
+                }
+              },
+              "queryRef": "_Medidas.Nova Compra Leads",
+              "nativeQueryRef": "Nova Compra Leads",
+              "displayName": "Leads captados em Dados pessoais"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Nova Compra Conversao Digital"
+                }
+              },
+              "queryRef": "_Medidas.Nova Compra Conversao Digital",
+              "nativeQueryRef": "Nova Compra Conversao Digital",
+              "displayName": "Digital (compra ÷ leads)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "referenceLabel": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Txt Nova Compra Conversao Jornada YoY"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "_Medidas.Nova Compra Conversao Jornada",
+            "id": "field-f6fab074-e2bf-429e-b2b7-b9b7a27c37a8",
+            "order": 0
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Txt Nova Compra Conversao Jornada MoM"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "_Medidas.Nova Compra Conversao Jornada",
+            "id": "field-142c1010-445a-4561-8eac-43b936b56775",
+            "order": 1
+          }
+        }
+      ],
+      "referenceLabelTitle": [
+        {
+          "properties": {
+            "titleContentType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'custom'"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'YoY'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Nova Compra Conversao Jornada",
+            "id": "field-f6fab074-e2bf-429e-b2b7-b9b7a27c37a8"
+          }
+        },
+        {
+          "properties": {
+            "titleContentType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'custom'"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'MoM'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Nova Compra Conversao Jornada",
+            "id": "field-142c1010-445a-4561-8eac-43b936b56775"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Nova compra (new)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

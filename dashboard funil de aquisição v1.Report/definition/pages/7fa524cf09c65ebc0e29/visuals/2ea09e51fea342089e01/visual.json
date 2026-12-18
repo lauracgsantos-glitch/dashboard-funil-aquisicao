@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "2ea09e51fea342089e01",
+  "position": {
+    "x": 107.0,
+    "y": 1240,
+    "z": 14,
+    "height": 56,
+    "width": 1771.0,
+    "tabOrder": 14
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Conversão = usuários da etapa ÷ etapa anterior; abandono = 1 − conversão. Nos blocos de jornada a base são os CPFs validados (validate = true); “dos CPFs validados” = participação da jornada no total validado de Nova compra + Recompra. A soma das compras dos blocos é menor que Compras online (sem jornada e validate = false ficam fora). Compra física e consolidada: v1.1.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#52514E"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
