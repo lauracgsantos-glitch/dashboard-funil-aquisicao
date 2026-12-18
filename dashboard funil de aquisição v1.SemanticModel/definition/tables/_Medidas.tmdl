@@ -2448,6 +2448,90 @@ table _Medidas
 		displayFolder: Rótulos
 		lineageTag: f44da8c0-1fc7-4a95-8263-4ecb551f766a
 
+	measure 'Cor Mat Visualizacoes Var YoY' =
+			VAR _v = [Mat Visualizacoes Var YoY]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+		displayFolder: Rótulos\Cores Maturidade
+		lineageTag: 9664c80e-4780-42b6-be9c-53e0cda25467
+
+	measure 'Cor Mat Visualizacoes Var MoM' =
+			VAR _v = [Mat Visualizacoes Var MoM]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+		displayFolder: Rótulos\Cores Maturidade
+		lineageTag: 94ccb4d8-33e0-435a-9192-e9777dd5a028
+
+	measure 'Cor Mat Leads Var YoY' =
+			VAR _v = [Mat Leads Var YoY]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+		displayFolder: Rótulos\Cores Maturidade
+		lineageTag: f3c92771-48f6-4d47-9f02-7841b9dbf258
+
+	measure 'Cor Mat Leads Var MoM' =
+			VAR _v = [Mat Leads Var MoM]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+		displayFolder: Rótulos\Cores Maturidade
+		lineageTag: d15a4812-dcb6-4c23-867e-3430ceb10ade
+
+	measure 'Cor Mat Compras Var YoY' =
+			VAR _v = [Mat Compras Var YoY]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+		displayFolder: Rótulos\Cores Maturidade
+		lineageTag: bd472bb3-3bb2-4856-a88c-6b30fb0687ec
+
+	measure 'Cor Mat Compras Var MoM' =
+			VAR _v = [Mat Compras Var MoM]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.0005, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+		displayFolder: Rótulos\Cores Maturidade
+		lineageTag: 4aded3a0-155b-46f4-93d4-3001e15239db
+
+	measure 'Cor Mat Taxa Vis Leads Var YoY pp' =
+			VAR _v = [Mat Taxa Vis Leads Var YoY pp]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+		displayFolder: Rótulos\Cores Maturidade
+		lineageTag: 08417751-e6e7-4a88-9faf-17c2b9bafb84
+
+	measure 'Cor Mat Taxa Vis Leads Var MoM pp' =
+			VAR _v = [Mat Taxa Vis Leads Var MoM pp]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+		displayFolder: Rótulos\Cores Maturidade
+		lineageTag: 20d4a8a8-6487-4dee-88b6-17dda9b8419d
+
+	measure 'Cor Mat Taxa Leads Compras Var YoY pp' =
+			VAR _v = [Mat Taxa Leads Compras Var YoY pp]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+		displayFolder: Rótulos\Cores Maturidade
+		lineageTag: 687db498-0719-4f60-8cb3-943e484110cb
+
+	measure 'Cor Mat Taxa Leads Compras Var MoM pp' =
+			VAR _v = [Mat Taxa Leads Compras Var MoM pp]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+		displayFolder: Rótulos\Cores Maturidade
+		lineageTag: 25b0c289-db17-48d0-b884-0eb9b4cf02af
+
+	measure 'Cor Mat Taxa Vis Compras Var YoY pp' =
+			VAR _v = [Mat Taxa Vis Compras Var YoY pp]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+		displayFolder: Rótulos\Cores Maturidade
+		lineageTag: aaf8a6be-1358-49fc-afc4-ad12d1560bae
+
+	measure 'Cor Mat Taxa Vis Compras Var MoM pp' =
+			VAR _v = [Mat Taxa Vis Compras Var MoM pp]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( _v ) || ABS ( _v ) < 0.05, "#898781", _v > 0, "#0CA30C", "#D03B3B" )
+		displayFolder: Rótulos\Cores Maturidade
+		lineageTag: 7cf36331-9746-4a5f-8678-5ede13d47c20
+
 	column Coluna
 		dataType: string
 		isHidden
